@@ -50,6 +50,25 @@ body{margin:0;color:var(--ink);font-family:var(--body);line-height:1.6;font-size
 .controls select:hover,.controls .pdfbtn:hover:not(:disabled),.controls a.pdfbtn:hover{background:var(--soft)}
 .controls input[type=date]{font:inherit;font-size:12px;color:var(--ink);background:transparent;border:1px solid var(--rule);padding:3px 6px;border-radius:0;cursor:pointer;min-width:0}
 .controls :disabled{opacity:.55;cursor:progress}
+
+/* Dropdown bahasa kustom: pencarian + bendera SVG (select asli disembunyikan, tetap jadi sumber nilai) */
+.controls select#lang{display:none}
+.langbox{position:relative}
+.langbox .lb-btn{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:12px;color:var(--ink);background:transparent;
+  border:1px solid var(--rule);padding:4px 8px;border-radius:0;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.langbox .lb-btn:hover,.langbox .lb-btn[aria-expanded="true"]{background:var(--soft)}
+.langbox img{width:20px;height:14px;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.25);flex:none}
+.langbox .lb-panel{position:absolute;right:0;top:calc(100% + 4px);z-index:50;width:260px;background:var(--paper);border:1px solid var(--rule);
+  box-shadow:0 8px 24px rgba(0,0,0,.25);text-transform:none;letter-spacing:0}
+[dir="rtl"] .langbox .lb-panel{right:auto;left:0}
+.langbox .lb-panel[hidden]{display:none}
+.langbox .lb-input{width:100%;box-sizing:border-box;font:inherit;font-size:13px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--rule);padding:8px 10px;outline:0}
+.langbox .lb-list{list-style:none;margin:0;padding:4px 0;max-height:280px;overflow:auto}
+.langbox .lb-item{display:flex;align-items:center;gap:10px;padding:6px 10px;font-size:13px;cursor:pointer}
+.langbox .lb-item.active{background:var(--soft)}
+.langbox .lb-item[aria-selected="true"]{font-weight:700}
+.langbox .lb-code{margin-left:auto;font-size:11px;color:var(--muted);text-transform:uppercase}
+.langbox .lb-empty{padding:8px 10px;font-size:13px;color:var(--muted)}
 /* Toggle geser mode gelap */
 .controls .switch{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--rule);padding:4px 8px;
   letter-spacing:.06em;text-transform:uppercase;cursor:pointer;user-select:none;position:relative}
@@ -1245,7 +1264,7 @@ function render(){
   $('#dateText').textContent = new Intl.DateTimeFormat(L.locale,{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(d.date);
   const vv = d.y-2000, nn = dayOfYear(d.date);
   $('#vol').textContent = L.volFmt ? L.volFmt.replace('{v}',vv).replace('{n}',nn) : `${L.vol} ${vv} · ${L.no} ${nn}`;
-  $('#lang').value = state.lang;
+  $('#lang').value = state.lang; langSync();
   /* PDF memakai font Roboto (Latin/Yunani/Sirilik); aksara lain belum didukung sehingga tombolnya dinonaktifkan dengan keterangan */
   if(!pdfBusy){ $('#pdf').textContent = L.ui.pdf; $('#pdf').disabled = !!L.nopdf; }
   $('#pdfnote').hidden = !L.nopdf; $('#pdfnote').textContent = L.nopdf ? L.ui.pdfNo : '';
@@ -2046,6 +2065,71 @@ window.addEventListener('hashchange',()=>{
   const h = location.hash.replace('#','');
   if(LANGS[h] && h!==state.lang){ state.lang = h; render(); }
 });
+
+
+/* ---------- Dropdown bahasa: pencarian + bendera ---------- */
+const LANG_FLAG = { id:'id', en:'us', ms:'my', ko:'kr', es:'es', fr:'fr', de:'de', ja:'jp', zh:'cn', ar:'sa', nl:'nl', ru:'ru', th:'th', hi:'in', vi:'vn', it:'it', pt:'pt', pl:'pl', tr:'tr', uk:'ua', he:'il', sv:'se', cs:'cz', fa:'ir', fi:'fi', hu:'hu', no:'no', ur:'pk', bn:'bd', el:'gr' };
+const LANG_EN = { id:'Indonesian', en:'English', ms:'Malay', ko:'Korean', es:'Spanish', fr:'French', de:'German', ja:'Japanese', zh:'Chinese', ar:'Arabic', nl:'Dutch', ru:'Russian', th:'Thai', hi:'Hindi', vi:'Vietnamese', it:'Italian', pt:'Portuguese', pl:'Polish', tr:'Turkish', uk:'Ukrainian', he:'Hebrew', sv:'Swedish', cs:'Czech', fa:'Persian', fi:'Finnish', hu:'Hungarian', no:'Norwegian', ur:'Urdu', bn:'Bengali', el:'Greek' };
+const langSel = $('#lang');
+const langOpts = [...langSel.options].map(o => [o.value, o.textContent]);
+const flagUrl = c => 'https://flagcdn.com/' + (LANG_FLAG[c] || 'un') + '.svg';
+const normQ = x => (x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const lb = document.createElement('div'); lb.className = 'langbox';
+lb.innerHTML = '<button type="button" class="lb-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Bahasa / Language"><img alt="" width="20" height="14"><span class="lb-label"></span></button>'
+  + '<div class="lb-panel" hidden><input type="search" class="lb-input" placeholder="Search…" autocomplete="off" spellcheck="false" aria-label="Search language"><ul class="lb-list" role="listbox"></ul></div>';
+langSel.after(lb);
+const lbBtn = lb.querySelector('.lb-btn'), lbPanel = lb.querySelector('.lb-panel'), lbInput = lb.querySelector('.lb-input'), lbList = lb.querySelector('.lb-list');
+let lbItems = [], lbActive = 0;
+function langSync(){
+  const o = langOpts.find(x => x[0] === langSel.value) || langOpts[0];
+  lbBtn.querySelector('img').src = flagUrl(o[0]);
+  const lab = lbBtn.querySelector('.lb-label'); lab.textContent = o[1]; lab.lang = o[0];
+}
+function lbSetActive(i){
+  const lis = [...lbList.querySelectorAll('.lb-item')];
+  if(!lis.length){ lbActive = -1; return; }
+  lbActive = (i + lis.length) % lis.length;
+  lis.forEach((li,k) => li.classList.toggle('active', k === lbActive));
+  lis[lbActive].scrollIntoView({block:'nearest'});
+}
+function lbRender(q){
+  const nq = normQ((q||'').trim());
+  lbItems = langOpts.filter(o => !nq || normQ(o[0]+' '+o[1]+' '+LANG_EN[o[0]]).includes(nq));
+  lbList.innerHTML = '';
+  if(!lbItems.length){ const li = document.createElement('li'); li.className = 'lb-empty'; li.setAttribute('role','presentation'); li.textContent = 'No match found'; lbList.appendChild(li); lbActive = -1; return; }
+  lbItems.forEach((o,i) => {
+    const li = document.createElement('li'); li.className = 'lb-item'; li.setAttribute('role','option'); li.dataset.i = i; li.lang = o[0];
+    li.setAttribute('aria-selected', o[0] === langSel.value);
+    const f = document.createElement('img'); f.src = flagUrl(o[0]); f.alt = ''; f.width = 20; f.height = 14; f.loading = 'lazy';
+    const n = document.createElement('span'); n.textContent = o[1];
+    const c = document.createElement('span'); c.className = 'lb-code'; c.textContent = o[0];
+    li.append(f,n,c); lbList.appendChild(li);
+  });
+  lbSetActive(nq ? 0 : Math.max(0, lbItems.findIndex(o => o[0] === langSel.value)));
+}
+function lbOpen(seed){ if(!lbPanel.hidden) return; lbPanel.hidden = false; lbBtn.setAttribute('aria-expanded','true'); lbInput.value = seed || ''; lbRender(lbInput.value); lbInput.focus(); }
+function lbClose(refocus){ if(lbPanel.hidden) return; lbPanel.hidden = true; lbBtn.setAttribute('aria-expanded','false'); if(refocus) lbBtn.focus(); }
+function lbChoose(i){
+  if(!lbItems[i]) return;
+  langSel.value = lbItems[i][0]; langSync(); lbClose(true);
+  langSel.dispatchEvent(new Event('change'));
+}
+lbBtn.addEventListener('click', () => lbPanel.hidden ? lbOpen() : lbClose(true));
+lbBtn.addEventListener('keydown', e => {
+  if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); lbOpen(); }
+  else if(e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && e.key !== ' '){ e.preventDefault(); lbOpen(e.key); }
+});
+lbInput.addEventListener('input', () => lbRender(lbInput.value));
+lbInput.addEventListener('keydown', e => {
+  if(e.key === 'ArrowDown'){ e.preventDefault(); lbSetActive(lbActive+1); }
+  else if(e.key === 'ArrowUp'){ e.preventDefault(); lbSetActive(lbActive-1); }
+  else if(e.key === 'Enter'){ e.preventDefault(); const li = lbList.querySelectorAll('.lb-item')[lbActive]; if(li) lbChoose(Number(li.dataset.i)); }
+  else if(e.key === 'Escape'){ e.preventDefault(); lbClose(true); }
+  else if(e.key === 'Tab') lbClose(false);
+});
+lbList.addEventListener('mousemove', e => { const li = e.target.closest('.lb-item'); if(li) lbSetActive([...lbList.querySelectorAll('.lb-item')].indexOf(li)); });
+lbList.addEventListener('click', e => { const li = e.target.closest('.lb-item'); if(li) lbChoose(Number(li.dataset.i)); });
+document.addEventListener('pointerdown', e => { if(!lb.contains(e.target)) lbClose(false); });
 
 loadPrefs();
 syncDark();
