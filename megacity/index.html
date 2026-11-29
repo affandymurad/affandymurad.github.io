@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>User:Affandy Murad/Megacity - Wikivoyage</title>
+  <title>Megacity - Wikivoyage</title>
 
   <style>
     * { box-sizing: border-box; }
@@ -25,6 +25,12 @@
       border-right: 1px solid #eaecf0;
       padding: 20px 28px 40px;
     }
+
+    /* Standalone page: the map app fills the whole window (no side margins) */
+    .mw-page-container { max-width: none; padding: 0 !important; border: 0; min-height: 0; }
+    .mw-parser-output { max-width: none !important; }
+    #megacity-root { border: 0 !important; border-radius: 0 !important; min-height: 0 !important; }
+    @media (min-width: 769px) { #wv-lb-app { height: 100vh !important; min-height: 560px; } }
 
     .mw-first-heading {
       font-family: "Linux Libertine", "Georgia", "Times", serif;
@@ -145,6 +151,8 @@
 
     .mw-parser-output code { white-space: normal; overflow-wrap: anywhere; word-break: break-all; }
     html, body { overflow-x: hidden; }
+    .wiki-switcher-host { position: relative; z-index: 3000; }
+    [hidden] { display: none !important; }
     /* Wikilokal reference card */
     .wl-card {
       display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
@@ -179,8 +187,7 @@
 <body>
 
   <div class="mw-page-container">
-    <h1 class="mw-first-heading">
-      <span>User:Affandy Murad/Megacity</span>
+    <div class="wiki-switcher-host">
       <div class="wiki-switcher" title="Language of the travel guide. Where the guide has no article yet, the English one is used. On a real wiki the edition is detected from the address.">
         <span><strong>Guide language:</strong></span>
         <select id="sim-wiki-domain" title="Choose a Wikivoyage language edition">
@@ -200,9 +207,17 @@
           <option value="bn.wikivoyage.org" data-flag="bd">Bengali guide (English where missing)</option>
         </select>
       </div>
-    </h1>
+    </div>
 
     <div class="mw-parser-output" style="max-width: 1200px; margin: 0 auto;">
+      <div id="megacity-root" style="min-height: 620px; border: 1px solid #c8ccd1; border-radius: 8px; background: #ffffff; overflow: hidden;">
+        <div style="padding: 40px; text-align: center; color: #54595d;">
+          <p><strong>Loading Megacity...</strong></p>
+        </div>
+      </div>
+
+
+      <div id="megacity-info" hidden>
       <div style="background: #f8f9fa; border: 1px solid #eaecf0; border-radius: 8px; padding: 14px 18px; margin-bottom: 16px;">
         <h2 style="margin: 0 0 6px; border-bottom: none; font-size: 1.25em;" data-i18n="h">Explore Destinations &amp; Attractions on Wikivoyage</h2>
         <p style="margin: 0; font-size: 13.5px; color: #202122;" data-i18n="intro">
@@ -210,13 +225,6 @@
           On a non-English Wikivoyage (for example <em>id.wikivoyage.org</em>), articles that do not exist yet are filled in from the English Wikivoyage.
         </p>
       </div>
-
-      <div id="megacity-root" style="min-height: 620px; border: 1px solid #c8ccd1; border-radius: 8px; background: #ffffff; overflow: hidden;">
-        <div style="padding: 40px; text-align: center; color: #54595d;">
-          <p><strong>Loading Megacity...</strong></p>
-        </div>
-      </div>
-
 
       <!-- URL query -->
       <div data-i18n="urlq" style="background: #f8f9fa; border: 1px solid #eaecf0; border-radius: 8px; padding: 12px 18px; margin: 16px 0; font-size: 13px; overflow-wrap: anywhere; word-break: break-word; max-width: 100%; box-sizing: border-box;">
@@ -242,6 +250,7 @@
         </div>
         <a class="wl-btn" data-i18n="wbtn" href="https://wikilokal.web.app" target="_blank" rel="noopener">Try Wikilokal ↗</a>
       </div>
+
 
       <!-- ============================ Installation ============================ -->
       <div class="mw-install" id="installation">
@@ -501,6 +510,8 @@
           <p><strong>উইকির বাইরে:</strong> <code>Megacity.js</code> আপনার HTML পাতার পাশে রাখুন এবং <code>&lt;div id="megacity-root"&gt;&lt;/div&gt;</code> ও <code>&lt;script src="Megacity.js"&gt;&lt;/script&gt;</code> যোগ করুন। উইকির বাইরে ওই div-এর <code>data-wiki-host="id.wikivoyage.org"</code> অ্যাট্রিবিউট দিয়ে ডেটার সংস্করণ বেছে নেওয়া হয় (ডিফল্ট: <em>en.wikivoyage.org</em>)।</p>
         </div>
       </div>
+      </div><!-- /#megacity-info -->
+
     </div>
   </div>
 
@@ -803,6 +814,7 @@
     ".wv-lb-chip-toggle { border-style: dashed; }",
     ".wv-lb-layers.collapsed button[data-layer] { display: none; }",
     ".wv-lb-layers-toggle { cursor: pointer; }",
+    ".wv-lb-layers-row { display: flex; gap: 4px; justify-content: flex-end; flex-wrap: wrap; }",
     ".wv-lb-controls {",
     "  display: flex;",
     "  flex-wrap: wrap;",
@@ -875,11 +887,15 @@
     "}",
     ".wv-lb-filters {",
     "  display: flex;",
+    "  flex-wrap: nowrap;",
     "  gap: 6px;",
     "  overflow-x: auto;",
+    "  scrollbar-width: none;",
     "  padding: 10px 12px;",
     "  border-bottom: 1px solid #eaecf0;",
     "}",
+    ".wv-lb-filters::-webkit-scrollbar { display: none; }",
+    ".wv-lb-chip { flex: none; }",
     ".wv-lb-chip {",
     "  padding: 4px 10px;",
     "  border-radius: 14px;",
@@ -1073,6 +1089,34 @@
     "  font-size: 12px;",
     "  box-shadow: 0 2px 6px rgba(0,0,0,0.12);",
     "}",
+    "/* Info button + modal (installation, guide, URL query, legend) */",
+    ".wv-lb-info-btn { flex: 0 0 36px; width: 36px; min-width: 36px; max-width: 36px; padding: 0; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 700; font-size: 16px; }",
+    ".wv-lb-info-modal { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(32, 33, 34, 0.55); }",
+    ".wv-lb-info-modal[hidden] { display: none; }",
+    ".wv-lb-info-dialog { display: flex; flex-direction: column; width: min(860px, 100%); max-height: 100%; background: #fff; color: #202122; border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,0.35); overflow: hidden; }",
+    ".wv-lb-info-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #c8ccd1; background: #f8f9fa; }",
+    ".wv-lb-info-head h2 { margin: 0; padding: 0; border: 0; font-size: 18px; font-weight: 700; font-family: inherit; }",
+    ".wv-lb-info-close { width: 34px; height: 34px; border: 1px solid #a2a9b1; border-radius: 50%; background: #fff; font-size: 20px; line-height: 1; cursor: pointer; }",
+    ".wv-lb-info-close:hover { border-color: #3366cc; color: #3366cc; }",
+    ".wv-lb-info-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 16px 20px 24px; }",
+    ".wv-lb-info-body .wv-lb-map-legend { position: static; max-width: none; margin: 0 0 16px; box-shadow: none; font-size: 13px; padding: 10px 14px; }",
+    "html.wv-lb-info-open, html.wv-lb-info-open body { overflow: hidden; }",
+    "@media (max-width: 768px) { .wv-lb-info-modal { padding: 0; } .wv-lb-info-dialog { width: 100%; height: 100%; border-radius: 0; } .wv-lb-info-body { padding: 12px; } }",
+    "/* Wikilokal full-screen overlay */",
+    ".wv-lb-wl-overlay { position: fixed; inset: 0; z-index: 100000; display: flex; flex-direction: column; background: #fff; color: #202122; }",
+    ".wv-lb-wl-overlay[hidden] { display: none; }",
+    ".wv-lb-wl-head { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 12px; padding-top: max(8px, env(safe-area-inset-top)); border-bottom: 1px solid #c8ccd1; background: #f8f9fa; }",
+    ".wv-lb-wl-titles { flex: 1; min-width: 0; }",
+    ".wv-lb-wl-titles h2 { margin: 0; padding: 0; border: 0; font-size: 17px; font-weight: 700; font-family: inherit; }",
+    ".wv-lb-wl-sub { font-size: 12px; color: #54595d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
+    ".wv-lb-wl-newtab { text-decoration: none; white-space: nowrap; }",
+    ".wv-lb-wl-back { display: none; }",
+    ".wv-lb-wl-stage { position: relative; flex: 1; min-height: 0; background: #f0f2f5; }",
+    ".wv-lb-wl-loading { position: absolute; inset: 0; display: grid; place-items: center; color: #54595d; font-size: 14px; }",
+    ".wv-lb-wl-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; opacity: 0; transition: opacity .2s; }",
+    ".wv-lb-wl-ready .wv-lb-wl-frame { opacity: 1; }",
+    "@media (max-width: 768px) { .wv-lb-wl-back { display: inline-block; } .wv-lb-wl-x { display: none; } .wv-lb-wl-newtab { padding: 6px 8px; font-size: 12px; } }",
+    "@media (prefers-reduced-motion: reduce) { .wv-lb-wl-frame { transition: none; } }",
     ".wv-lb-status {",
     "  padding: 8px 12px;",
     "  font-size: 12px;",
@@ -1111,6 +1155,11 @@
     "  border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.45); cursor: pointer;",
     "}",
     ".wv-lb-pin.ic { font-size: 13px; }",
+    "#wv-lb-app .maplibregl-popup .maplibregl-popup-close-button { top: 6px; right: 6px; width: 32px; height: 32px; padding: 0; border-radius: 50%; font-size: 24px; line-height: 30px; color: #202122; background-color: #eaecf0; }",
+    "#wv-lb-app .maplibregl-popup .maplibregl-popup-close-button:hover { background-color: #c8ccd1; }",
+    ".maplibregl-popup-content { padding: 14px 14px 12px; }",
+    ".maplibregl-popup-content > div > :first-child { padding-right: 32px; }",
+    ".wv-lb-pin.wv-lb-pin-active { border-color: #fff; box-shadow: 0 0 0 3px #202122, 0 0 0 6px rgba(255,255,255,0.95), 0 4px 14px rgba(0,0,0,0.55); }",
     "#wv-lb-map .maplibregl-map, .maplibregl-map { font: inherit; }",
     "#wv-listing-browser-root, #wv-listing-browser-root * { box-sizing: border-box; }",
     "",
@@ -1192,6 +1241,89 @@
     "  .wv-lb-bar-btns { width: 100%; }",
     "  .wv-lb-bar-btns > * { flex: 1 1 auto; }",
     "  .wv-lb-map-wrap { height: 360px; min-height: 360px; }",
+    "}",
+    "",
+    "/* Phone: Map / List / Plan modes with a bottom bar (the map and the list never share the screen) */",
+    ".wv-lb-mnav, .wv-lb-pincard { display: none; }",
+    "@media (max-width: 768px) {",
+    "  #wv-lb-app { height: calc(100vh - 24px); height: calc(100dvh - 24px); min-height: 520px; }",
+    "  #wv-lb-app .wv-lb-topbar { position: relative; flex: none; padding: 8px 10px; gap: 6px; }",
+    "  #wv-lb-app .wv-lb-search-box { gap: 6px; }",
+    "  #wv-lb-app .wv-lb-search-box .wv-lb-input-wrap { flex: 1 1 calc(100% - 76px); }",
+    "  #wv-lb-app .wv-lb-search-box .wv-lb-btn { flex: 0 0 auto; padding: 6px 10px; }",
+    "  #wv-lb-app .wv-lb-body { flex: 1; min-height: 0; position: relative; }",
+    "  #wv-lb-app .wv-lb-sidebar { position: absolute; inset: 0; width: 100%; height: auto; border: 0; z-index: 5; }",
+    "  #wv-lb-app .wv-lb-map-wrap { position: absolute; inset: 0; height: auto; min-height: 0; }",
+    "  #wv-lb-app .wv-lb-tabs, #wv-lb-app .wv-lb-collapse, #wv-lb-app .wv-lb-map-legend { display: none; }",
+    "  /* Map mode: only the category chips float over the map */",
+    "  #wv-lb-app.wv-lb-m-map .wv-lb-sidebar { bottom: auto; background: transparent; pointer-events: none; }",
+    "  #wv-lb-app.wv-lb-m-map .wv-lb-sidebar > *:not(.wv-lb-filters) { display: none !important; }",
+    "  #wv-lb-app.wv-lb-m-map .wv-lb-filters { pointer-events: auto; flex-wrap: nowrap; overflow-x: auto; background: transparent; border: 0; padding: 8px 10px; }",
+    "  #wv-lb-app.wv-lb-m-map .wv-lb-chip { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.25); flex: none; }",
+    "  #wv-lb-app.wv-lb-m-map .wv-lb-chip.active { background: #3366cc; }",
+    "  #wv-lb-app:not(.wv-lb-m-map) .wv-lb-map-wrap { visibility: hidden; }",
+    "  #wv-lb-app .wv-lb-layers { top: auto; bottom: 10px; left: 10px; right: 56px; }",
+    "  #wv-lb-app .maplibregl-ctrl-bottom-left { bottom: 44px; }",
+    "  #wv-lb-app.wv-lb-pc-on .wv-lb-layers { bottom: 118px; }",
+    "  #wv-lb-app.wv-lb-pc-on .maplibregl-ctrl-bottom-right, #wv-lb-app.wv-lb-pc-on .maplibregl-ctrl-bottom-left { transform: translateY(-108px); }",
+    "  .wv-lb-mnav { display: flex; flex: none; background: #fff; border-top: 1px solid #c8ccd1; padding-bottom: env(safe-area-inset-bottom); }",
+    "  .wv-lb-mnav button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 4px; border: 0; background: none; font: inherit; font-size: 11.5px; color: #54595d; cursor: pointer; }",
+    "  .wv-lb-mnav button .wv-lb-mnav-ic { font-size: 19px; line-height: 1.2; }",
+    "  .wv-lb-mnav button.on { color: #3366cc; font-weight: 700; }",
+    "  .wv-lb-pincard { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 8; background: #fff; border-radius: 12px; padding: 10px 12px; box-shadow: 0 4px 18px rgba(0,0,0,0.3); }",
+    "  .wv-lb-pincard:not([hidden]) { display: block; }",
+    "  .wv-lb-pincard .wv-lb-pc-top { display: flex; align-items: flex-start; gap: 8px; }",
+    "  .wv-lb-pincard .wv-lb-pc-name { flex: 1; min-width: 0; margin: 0; font-size: 15px; font-weight: 700; line-height: 1.25; }",
+    "  .wv-lb-pincard .wv-lb-pc-x { flex: none; width: 28px; height: 28px; border: 0; border-radius: 50%; background: #eaecf0; font-size: 17px; line-height: 1; cursor: pointer; }",
+    "  .wv-lb-pincard .wv-lb-pc-meta { margin: 4px 0 8px; font-size: 12.5px; color: #54595d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
+    "  .wv-lb-pincard .wv-lb-pc-acts { display: flex; gap: 8px; }",
+    "  .wv-lb-pincard .wv-lb-pc-acts button { flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid #a2a9b1; background: #fff; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }",
+    "  .wv-lb-pincard .wv-lb-pc-acts .wv-lb-pc-detail { background: #3366cc; border-color: #3366cc; color: #fff; }",
+    "  .wv-lb-pincard .wv-lb-pc-acts .saved { border-color: #2e7d32; background: #e8f5e9; color: #2e7d32; }",
+    "  .wv-lb-pincard .wv-lb-pc-acts .wv-lb-pc-remove { border-color: #d33; background: #fff; color: #b32424; }",
+    "}",
+    "/* Desktop: the same compact card (Trip Planner pins) floats at the bottom of the map, right of the panel */",
+    "@media (min-width: 769px) {",
+    "  .wv-lb-pincard { position: absolute; left: 436px; bottom: 14px; width: 340px; max-width: calc(100% - 460px); z-index: 8; background: #fff; border-radius: 12px; padding: 10px 12px; box-shadow: 0 4px 18px rgba(0,0,0,0.3); }",
+    "  .wv-lb-pincard:not([hidden]) { display: block; }",
+    "  .wv-lb-pincard .wv-lb-pc-top { display: flex; align-items: flex-start; gap: 8px; }",
+    "  .wv-lb-pincard .wv-lb-pc-name { flex: 1; min-width: 0; margin: 0; font-size: 15px; font-weight: 700; line-height: 1.25; }",
+    "  .wv-lb-pincard .wv-lb-pc-x { flex: none; width: 28px; height: 28px; border: 0; border-radius: 50%; background: #eaecf0; font-size: 17px; line-height: 1; cursor: pointer; }",
+    "  .wv-lb-pincard .wv-lb-pc-meta { margin: 4px 0 8px; font-size: 12.5px; color: #54595d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }",
+    "  .wv-lb-pincard .wv-lb-pc-acts { display: flex; gap: 8px; }",
+    "  .wv-lb-pincard .wv-lb-pc-acts button { flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid #a2a9b1; background: #fff; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }",
+    "  .wv-lb-pincard .wv-lb-pc-acts .wv-lb-pc-detail { background: #3366cc; border-color: #3366cc; color: #fff; }",
+    "  .wv-lb-pincard .wv-lb-pc-acts .saved { border-color: #2e7d32; background: #e8f5e9; color: #2e7d32; }",
+    "  .wv-lb-pincard .wv-lb-pc-acts .wv-lb-pc-remove { border-color: #d33; background: #fff; color: #b32424; }",
+    "  #wv-lb-app.wv-lb-collapsed .wv-lb-pincard { left: 14px; }",
+    "  #wv-lb-app.wv-lb-pc-on .maplibregl-ctrl-bottom-left { transform: translateY(-96px); }",
+    "}",
+    "/* Place detail (full-screen) */",
+    ".wv-lb-detail-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px calc(24px + env(safe-area-inset-bottom)); }",
+    ".wv-lb-detail-body .wv-lb-card { border: 0; padding: 0; box-shadow: none; max-width: 720px; margin: 0 auto; }",
+    ".wv-lb-detail-body .wv-lb-card:hover { box-shadow: none; }",
+    "",
+    "/* Desktop: the map fills the whole area; the search and the results float in a panel on the left (like Google Maps) */",
+    "@media (min-width: 769px) {",
+    "  #wv-lb-app { height: clamp(620px, calc(100vh - 150px), 880px); }",
+    "  #wv-lb-app .wv-lb-body { position: relative; }",
+    "  #wv-lb-app .wv-lb-map-wrap { position: absolute; inset: 0; }",
+    "  #wv-lb-app .wv-lb-sidebar { position: absolute; top: 12px; left: 12px; bottom: 12px; width: 400px; max-width: calc(100% - 24px); border: 0; border-radius: 12px; box-shadow: 0 2px 14px rgba(0,0,0,0.3); z-index: 10; }",
+    "  #wv-lb-app .wv-lb-sidebar > .wv-lb-topbar { position: relative; flex: none; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 8px; padding: 10px 12px; border-radius: 12px 12px 0 0; border-bottom: 1px solid #eaecf0; background: #fff; }",
+    "  #wv-lb-app .wv-lb-sidebar .wv-lb-search-box { flex: none; min-width: 0; flex-wrap: wrap; gap: 6px; }",
+    "  #wv-lb-app .wv-lb-sidebar .wv-lb-input-wrap { flex: 1 1 100%; }",
+    "  #wv-lb-app .wv-lb-sidebar .wv-lb-input { padding: 10px 34px 10px 14px; border-radius: 24px; font-size: 15px; }",
+    "  #wv-lb-app .wv-lb-sidebar .wv-lb-search-box .wv-lb-btn { flex: 0 0 auto; padding: 6px 10px; font-size: 13px; }",
+    "  #wv-lb-app .wv-lb-sidebar .wv-lb-langdd { margin-left: auto; }",
+    "  #wv-lb-app .wv-lb-sidebar > .wv-lb-list { border-radius: 0 0 12px 12px; }",
+    "  #wv-lb-app .wv-lb-collapse { left: 412px; top: 24px; transform: none; z-index: 11; height: 40px; }",
+    "  #wv-lb-app.wv-lb-collapsed .wv-lb-sidebar { display: flex; bottom: auto; }",
+    "  #wv-lb-app.wv-lb-collapsed .wv-lb-sidebar > *:not(.wv-lb-topbar):not(.wv-lb-filters) { display: none !important; }",
+    "  #wv-lb-app.wv-lb-collapsed .wv-lb-sidebar > .wv-lb-filters { position: absolute; left: 436px; top: 6px; width: max-content; max-width: clamp(160px, calc(100vw - 740px), 640px); flex-wrap: nowrap; overflow-x: auto; padding: 4px; background: transparent; border: 0; }",
+    "  #wv-lb-app.wv-lb-collapsed .wv-lb-chip { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.25); flex: none; }",
+    "  #wv-lb-app.wv-lb-collapsed .wv-lb-chip.active { background: #3366cc; }",
+    "  #wv-lb-app.wv-lb-collapsed .wv-lb-sidebar > .wv-lb-topbar { border-radius: 12px; border-bottom: 0; }",
+    "  #wv-lb-app .maplibregl-ctrl-bottom-left { left: 412px; }",
     "}"
   ].join('\n');
 
@@ -1528,9 +1660,12 @@
     'Includes travel-guide places and landmarks with photos.': 'Termasuk tempat dari panduan wisata dan landmark dengan foto.',
     'Landmarks with photos only.': 'Hanya landmark dengan foto.',
     'Your browser does not support geolocation.': 'Browser Anda tidak mendukung geolokasi.',
-    'Map legend (Search Results):': 'Legenda peta (Hasil Pencarian):', 'Map legend (Largest Cities):': 'Legenda peta (Kota Terbesar):'
+    'Map legend (Search Results):': 'Legenda peta (Hasil Pencarian):', 'Map legend (Largest Cities):': 'Legenda peta (Kota Terbesar):',
+    'About & installation': 'Tentang & instalasi', 'Close': 'Tutup',
+    'Wikilokal: Wikipedia articles, Commons photos and Wikivoyage guides around this area': 'Wikilokal: artikel Wikipedia, foto Commons, dan panduan Wikivoyage di sekitar area ini', 'Stop': 'Titik', 'Day': 'Hari', 'Remove from plan': 'Hapus dari rencana', 'Map': 'Peta', 'List': 'Daftar', 'Plan': 'Rencana', 'Details': 'Detail', 'View': 'Tampilan',
+    'Want to know this area a little better?': 'Ingin mengenal area ini lebih jauh?', 'Open in a new tab ↗': 'Buka di tab baru ↗', 'Loading Wikilokal…': 'Memuat Wikilokal…'
   };
-  (function () { var x = {"Latitude, longitude in decimal degrees (e.g. copied from a map).": "Lintang, bujur dalam derajat desimal (mis. disalin dari peta).", "Reset": "Atur ulang", "Custom": "Kustom", "Map legend (Trip Planner):": "Legenda peta (Rencana Perjalanan):", "Numbered pin = visiting order & route (one colour per day)": "Pin bernomor = urutan kunjungan & rute (satu warna per hari)", "Number of days of the trip (at least 1). Sorting splits the stops over the days.": "Jumlah hari perjalanan (minimal 1). Pengurutan membagi titik ke seluruh hari.", "One day less": "Kurangi satu hari", "One day more": "Tambah satu hari", "Reorder the stops and split them over the days": "Urutkan ulang titik dan bagi ke beberapa hari", "Reorder stops to shorten the total route (the first stop stays as the starting point)": "Urutkan ulang titik untuk memperpendek total rute (titik pertama tetap sebagai titik awal)", "Save the trip plan as a PDF (map + table)": "Simpan rencana perjalanan sebagai PDF (peta + tabel)", "Add a stop by typing its name and coordinates": "Tambah titik dengan mengetik nama dan koordinatnya", "Remove all stops from the plan": "Hapus semua titik dari rencana", "Drag to reorder": "Seret untuk mengubah urutan", "Show the Trip Planner route along walkable roads and paths. Off: dashed straight lines between stops. Legs without a road link stay dashed.": "Tampilkan rute Rencana Perjalanan menyusuri jalan dan jalur yang bisa dilalui pejalan kaki. Nonaktif: garis lurus putus-putus antartitik. Ruas tanpa sambungan jalan tetap putus-putus.", "3D terrain + hillshade (drag with right mouse / two fingers to tilt)": "Medan 3D + bayangan perbukitan (seret dengan klik kanan / dua jari untuk memiringkan)", "3D buildings (zoom in to a city)": "Gedung 3D (perbesar ke kota)", "Photo: Wikimedia Commons (open the file page for author and licence)": "Foto: Wikimedia Commons (buka halaman berkas untuk pencipta dan lisensi)", "Finding area…": "Mencari area…", "Area unknown": "Area tidak diketahui", "No stops yet — drag a stop here or use Sort": "Belum ada titik — seret titik ke sini atau gunakan Urutkan", "Please enter a place name.": "Silakan masukkan nama tempat.", "Enter coordinates as \"latitude, longitude\", e.g. -6.1754, 106.8272.": "Masukkan koordinat sebagai \"lintang, bujur\", mis. -6.1754, 106.8272.", "Language of the travel guide. Where the guide has no article yet, the English one is used. On a real wiki the edition is detected from the address.": "Bahasa panduan wisata. Jika panduan belum punya artikelnya, panduan bahasa Inggris dipakai. Pada wiki sungguhan, edisi dideteksi dari alamat.", "Detecting your device location... (allow the permission prompt if your browser asks)": "Mendeteksi lokasi perangkat Anda... (izinkan permintaan izin jika browser menanyakan)", "There is an empty day": "Ada hari yang kosong"}; Object.keys(x).forEach(function (k) { ID_DICT[k] = x[k]; }); })();
+  (function () { var x = {"Latitude, longitude in decimal degrees (e.g. copied from a map).": "Lintang, bujur dalam derajat desimal (mis. disalin dari peta).", "Reset": "Reset", "Custom": "Kustom", "Map legend (Trip Planner):": "Legenda peta (Rencana Perjalanan):", "Numbered pin = visiting order & route (one colour per day)": "Pin bernomor = urutan kunjungan & rute (satu warna per hari)", "Number of days of the trip (at least 1). Sorting splits the stops over the days.": "Jumlah hari perjalanan (minimal 1). Pengurutan membagi titik ke seluruh hari.", "One day less": "Kurangi satu hari", "One day more": "Tambah satu hari", "Reorder the stops and split them over the days": "Urutkan ulang titik dan bagi ke beberapa hari", "Reorder stops to shorten the total route (the first stop stays as the starting point)": "Urutkan ulang titik untuk memperpendek total rute (titik pertama tetap sebagai titik awal)", "Save the trip plan as a PDF (map + table)": "Simpan rencana perjalanan sebagai PDF (peta + tabel)", "Add a stop by typing its name and coordinates": "Tambah titik dengan mengetik nama dan koordinatnya", "Remove all stops from the plan": "Hapus semua titik dari rencana", "Drag to reorder": "Seret untuk mengubah urutan", "Show the Trip Planner route along walkable roads and paths. Off: dashed straight lines between stops. Legs without a road link stay dashed.": "Tampilkan rute Rencana Perjalanan menyusuri jalan dan jalur yang bisa dilalui pejalan kaki. Nonaktif: garis lurus putus-putus antartitik. Ruas tanpa sambungan jalan tetap putus-putus.", "3D terrain + hillshade (drag with right mouse / two fingers to tilt)": "Medan 3D + bayangan perbukitan (seret dengan klik kanan / dua jari untuk memiringkan)", "3D buildings (zoom in to a city)": "Gedung 3D (perbesar ke kota)", "Photo: Wikimedia Commons (open the file page for author and licence)": "Foto: Wikimedia Commons (buka halaman berkas untuk pencipta dan lisensi)", "Finding area…": "Mencari area…", "Area unknown": "Area tidak diketahui", "No stops yet — drag a stop here or use Sort": "Belum ada titik — seret titik ke sini atau gunakan Urutkan", "Please enter a place name.": "Silakan masukkan nama tempat.", "Enter coordinates as \"latitude, longitude\", e.g. -6.1754, 106.8272.": "Masukkan koordinat sebagai \"lintang, bujur\", mis. -6.1754, 106.8272.", "Language of the travel guide. Where the guide has no article yet, the English one is used. On a real wiki the edition is detected from the address.": "Bahasa panduan wisata. Jika panduan belum punya artikelnya, panduan bahasa Inggris dipakai. Pada wiki sungguhan, edisi dideteksi dari alamat.", "Detecting your device location... (allow the permission prompt if your browser asks)": "Mendeteksi lokasi perangkat Anda... (izinkan permintaan izin jika browser menanyakan)", "There is an empty day": "Ada hari yang kosong"}; Object.keys(x).forEach(function (k) { ID_DICT[k] = x[k]; }); })();
 
   var ID_PATTERNS = [
     [/^Showing the 85 largest cities in the world\. Click a city to explore places within (\d+) km\.$/, function (m) { return 'Menampilkan 85 kota terbesar di dunia. Klik kota untuk menjelajahi tempat dalam radius ' + m[1] + ' km.'; }],
@@ -1901,12 +2036,28 @@
     return added;
   }
 
+  // Keep the selected category chip visible in the horizontally scrolling chip row
+  // (it can end up off-screen after switching Map / List / Plan or collapsing the panel).
+  function revealActiveChip() {
+    var fe = document.getElementById('wv-lb-filters');
+    if (!fe) return;
+    var go = function () {
+      var c = fe.querySelector('.wv-lb-chip.active');
+      if (!c || !fe.clientWidth) return;
+      var fr = fe.getBoundingClientRect(), cr = c.getBoundingClientRect();
+      var cl = cr.left - fr.left + fe.scrollLeft;
+      fe.scrollLeft = Math.max(0, cl - Math.max(8, (fe.clientWidth - cr.width) / 2));
+    };
+    go();
+    setTimeout(go, 120);
+  }
+
   function setChipActive(key) {
     document.querySelectorAll('#wv-lb-filters .wv-lb-chip').forEach(function (c) {
       c.classList.toggle('active', c.getAttribute('data-cat') === key);
     });
+    revealActiveChip();
     var fe = document.getElementById('wv-lb-filters');
-    if (fe && !PRIMARY_CATS[key] && fe.classList.contains('collapsed')) toggleMoreChips();
   }
 
   function toggleMoreChips() {
@@ -2622,6 +2773,8 @@
   function updatePlannerBadge() {
     var badge = document.getElementById('wv-lb-planner-count');
     if (badge) badge.textContent = state.tripPlan.length;
+    var mb = document.getElementById('wv-lb-mnav-count');
+    if (mb) mb.textContent = state.tripPlan.length;
   }
 
   function updateClearButtonVisibility() {
@@ -2859,7 +3012,13 @@
   // Smoothly move the map. `zoom` uses the familiar web-map scale (city ≈ 13, street ≈ 15).
   function viewTo(lat, lng, zoom) {
     if (!state.map) return;
-    state.map.easeTo({ center: [lng, lat], zoom: Math.max(0, zoom - 1), duration: 600 });
+    state.map.easeTo({ center: [lng, lat], zoom: Math.max(0, zoom - 1), padding: { left: panelPad(), top: 0, right: 0, bottom: 0 }, duration: 600 });
+  }
+
+  // On desktop the results panel floats over the left of the map: keep the target in the visible part
+  function panelPad() {
+    var app = document.getElementById('wv-lb-app');
+    return (!isMobile() && app && !app.classList.contains('wv-lb-collapsed')) ? 424 : 0;
   }
 
   // Fit the whole search circle in the map
@@ -2867,7 +3026,7 @@
     if (!state.map) return;
     var dLat = km / 111.32;
     var dLng = km / (111.32 * Math.max(0.01, Math.cos(lat * Math.PI / 180)));
-    state.map.fitBounds([[lng - dLng, lat - dLat], [lng + dLng, lat + dLat]], { padding: 20, maxZoom: 15, duration: 600 });
+    state.map.fitBounds([[lng - dLng, lat - dLat], [lng + dLng, lat + dLat]], { padding: { top: 20, bottom: 20, right: 20, left: 20 + panelPad() }, maxZoom: 15, duration: 600 });
   }
 
   function openMarkerPopup(marker) {
@@ -2910,8 +3069,16 @@
       state.markers.forEach(function (m) {
         var p = m.getPopup();
         if (m !== marker && p && p.isOpen()) p.remove();
-        m.getElement().style.zIndex = m === marker ? '5' : '';
       });
+      setActivePin(marker);
+      // desktop: bring the pin to the upper part of the free map area so the whole popup fits below it
+      if (!isMobile() && state.map && !state.map.isMoving()) {
+        var ll = marker.getLngLat(), mh = state.map.getContainer().clientHeight;
+        state.map.easeTo({ center: [ll.lng, ll.lat], offset: [Math.round(panelPad() / 2), -Math.round(mh * 0.24)], duration: 300 });
+      }
+    });
+    popup.on('close', function () {
+      if (state.pinMarker === marker && !state.pinItem) setActivePin(null);
     });
     return marker;
   }
@@ -2952,10 +3119,25 @@
       state.map = map;
       state.mapStyle = style;
       state.mapBasic = basic;
-      map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: basic ? '' : '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }), 'bottom-left');
+      var attribCtl = new maplibregl.AttributionControl({ compact: true, customAttribution: basic ? '' : '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' });
+      map.addControl(attribCtl, 'bottom-left');
+      // only the small "i" button by default; the text opens when it is tapped
+      var collapseAttrib = function () { var c = attribCtl._container; if (c) { c.removeAttribute('open'); c.classList.remove('maplibregl-compact-show'); } };
+      collapseAttrib();
+      map.once('load', collapseAttrib);
       map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: 'metric' }), 'bottom-left');
       map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
-      map.addControl(new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: false }), 'bottom-right');
+      // The map's locate button runs the same action as the "Near me" button (find places around me)
+      var geoCtl = new maplibregl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: false });
+      map.addControl(geoCtl, 'bottom-right');
+      if (geoCtl._container) {
+        geoCtl._container.title = 'Near me';
+        geoCtl._container.addEventListener('click', function (e) {
+          e.stopPropagation(); e.preventDefault();
+          var nb = document.getElementById('wv-lb-geo-btn');
+          if (nb) nb.click();
+        }, true);
+      }
       if (typeof ResizeObserver !== 'undefined') new ResizeObserver(function () { if (state.map) state.map.resize(); }).observe(document.getElementById('wv-lb-map'));
 
       map.on('load', function () {
@@ -3237,6 +3419,11 @@
 
       item._marker = addMapMarker(el, item.lat, item.lng, popupHtml);
       item._marker.getPopup().on('open', function () {
+        if (!isMobile()) return;
+        var p = item._marker.getPopup();
+        setTimeout(function () { p.remove(); showPinCard(item); }, 0); // phones: compact card instead of the popup
+      });
+      item._marker.getPopup().on('open', function () {
         var pe = item._marker.getPopup().getElement(), b = pe && pe.querySelector('.wv-lb-pop-add');
         if (!b) return;
         b.addEventListener('click', function () {
@@ -3246,6 +3433,7 @@
       });
     });
 
+    reapplyActivePin();
     updateMapLegend('explore');
   }
 
@@ -3273,19 +3461,31 @@
       el.title = (state.days > 1 ? 'Day ' + day + ' · ' : '') + item.name;
 
       var url = item.custom ? '' : itemUrl(item);
-      var popupHtml =
-        '<div style="min-width:200px;font-family:sans-serif;">' +
-          '<div style="font-size:11px;font-weight:700;color:' + color + ';">🎒 ' + (state.days > 1 ? 'DAY ' + day + ' · ' : '') + 'STOP #' + stepNumber + (item.custom ? ' · 📌 CUSTOM' : '') + '</div>' +
-          '<div style="font-weight:700;font-size:14px;margin:2px 0;">' + esc(item.name) + '</div>' +
-          (item.custom
-            ? '<div style="font-size:12px;color:#54595d;">' + (item.area ? esc(item.area) + '<br>' : '') + item.lat.toFixed(5) + ', ' + item.lng.toFixed(5) + '</div>'
-            : thumbHtml(item, 110) + '<div style="font-size:12px;color:#54595d;margin-bottom:6px;">' + srcLabel(item) + '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(item.article) + '</a></div>' +
-              '<a href="' + esc(url) + '" target="_blank" rel="noopener" style="display:inline-block;padding:4px 9px;background:' + color + ';color:#fff;border-radius:4px;text-decoration:none;font-size:12px;font-weight:600;">Open article ↗</a>') +
-        '</div>';
+      var catInfo = item.custom ? { icon: '📌', label: 'Custom', color: color } : (CATEGORIES[item.category] || CATEGORIES.see);
+      var desc = item.description || '';
+      var popupHtml = [
+        '<div style="min-width:210px;font-family:sans-serif;">',
+        '<div style="font-size:11px;font-weight:700;color:' + color + ';text-transform:uppercase;">🎒 ' + (state.days > 1 ? 'Day ' + day + ' · ' : '') + 'Stop #' + stepNumber + (item.custom ? '' : ' · ' + catInfo.icon + ' ' + catInfo.label) + (item.custom ? ' · 📌 Custom' : '') + '</div>',
+        '<div style="font-weight:700;font-size:14px;margin:2px 0;">' + esc(item.name) + '</div>',
+        item.custom ? '' : thumbHtml(item, 110),
+        item.custom
+          ? '<div style="font-size:12px;color:#54595d;margin-bottom:6px;">' + (item.area ? esc(item.area) + '<br>' : '') + item.lat.toFixed(5) + ', ' + item.lng.toFixed(5) + '</div>'
+          : '<div style="font-size:12px;color:#54595d;margin-bottom:6px;">' + (isFinite(item.distanceKm) ? item.distanceKm.toFixed(1) + ' km • ' : '') + '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(item.article) + '</a>' + esc(editionTag(item)) + '</div>',
+        desc ? '<div style="font-size:12px;margin-bottom:8px;line-height:1.35;">' + esc(desc.slice(0, 140)) + (desc.length > 140 ? '...' : '') + '</div>' : '',
+        item.custom ? '' : '<a href="' + esc(url) + '" target="_blank" rel="noopener" style="display:inline-block;padding:4px 9px;background:' + color + ';color:#fff;border-radius:4px;text-decoration:none;font-size:12px;font-weight:600;">Open article ↗</a>',
+        '<div style="margin-top:6px;"><a href="' + esc(gmapsPlaceUrl(item)) + '" target="_blank" rel="noopener" style="font-size:12px;">🗺️ Google Maps ↗</a></div>',
+        '</div>'
+      ].join('');
 
       item._tripMarker = addMapMarker(el, item.lat, item.lng, popupHtml);
+      item._tripMarker.getPopup().on('open', function () {
+        if (!isMobile()) return;
+        var p = item._tripMarker.getPopup();
+        setTimeout(function () { p.remove(); showPinCard(item); }, 0); // phones: compact card instead of the popup
+      });
     });
 
+    reapplyActivePin();
     routeLegs(groups);
 
     if (coords.length === 1) {
@@ -3321,6 +3521,7 @@
    * ------------------------------------------------------------------ */
 
   function selectCity(city) {
+    if (isMobile()) setMobileMode('map');
     var inputEl = document.getElementById('wv-lb-search-input');
     if (inputEl) {
       inputEl.value = city.name;
@@ -3537,7 +3738,7 @@
           ((state.days > 1 ? state.tripPlan.length < 1 : state.tripPlan.length < 3) ? ' disabled' : '') + '>⚡ Sort stops efficiently</button>' +
         '<button type="button" class="wv-lb-btn" id="wv-lb-pdf-btn" title="Save the trip plan as a PDF (map + table)">📄 PDF</button>' : '') +
         '<button type="button" class="wv-lb-btn" id="wv-lb-addmanual-btn" title="Add a stop by typing its name and coordinates">➕ Add manually</button>' +
-        (has ? '<button type="button" class="wv-lb-btn" id="wv-lb-reset-btn" title="Remove all stops from the plan">↺ Reset</button>' : '') +
+        (has ? '<button type="button" class="wv-lb-btn" id="wv-lb-reset-btn" title="Remove all stops from the plan">🗑️ Reset</button>' : '') +
       '</span>';
     bar.querySelector('#wv-lb-addmanual-btn').addEventListener('click', function () { setAddPanelOpen(!state.addOpen); });
     function changeDays(delta) {
@@ -3562,7 +3763,7 @@
         resetBtn.textContent = 'Click again to clear all';
         resetBtn.style.borderColor = '#d33';
         resetBtn.style.color = '#d33';
-        resetTimer = setTimeout(function () { resetTimer = null; resetBtn.textContent = '↺ Reset'; resetBtn.style.borderColor = ''; resetBtn.style.color = ''; }, 3000);
+        resetTimer = setTimeout(function () { resetTimer = null; resetBtn.textContent = '🗑️ Reset'; resetBtn.style.borderColor = ''; resetBtn.style.color = ''; }, 3000);
         return;
       }
       clearTimeout(resetTimer);
@@ -3671,8 +3872,9 @@
           '</div>';
 
         card.querySelector('.btn-zoom').addEventListener('click', function () {
+          if (isMobile()) { showItemOnMap(item); return; }
           if (state.map) {
-            viewTo(item.lat, item.lng, 15);
+            viewTo(item.lat, item.lng, FOCUS_ZOOM + 1);
             openMarkerPopup(item._tripMarker);
           }
         });
@@ -3751,49 +3953,50 @@
     }
 
     filteredItems.forEach(function (item) {
-      var catInfo = CATEGORIES[item.category] || CATEGORIES.see;
-      var saved = isSaved(item.id);
-      var url = itemUrl(item);
-
-      var card = document.createElement('div');
-      card.className = 'wv-lb-card';
-
-      var metaText = item.distanceKm.toFixed(1) + ' km • ' + srcLabel(item) + item.article;
-      if (item.section && item.category !== 'article') metaText += ' › ' + item.section;
-      metaText += editionTag(item);
-      if (item.approx) metaText += ' • ≈ approximate location';
-      if (item.sitelinks >= 15) metaText += ' • ⭐ Popular';
-
-      card.innerHTML =
-        '<div class="wv-lb-card-header">' +
-          '<h4 class="wv-lb-card-title">' + esc(item.name) + '</h4>' +
-          '<span class="wv-lb-badge" style="background:' + catInfo.color + ';">' + catInfo.icon + ' ' + catInfo.label + '</span>' +
-        '</div>' +
-        '<div class="wv-lb-card-meta">' + esc(metaText) + '</div>' +
-        thumbHtml(item, 140) +
-        buildDetailsHtml(item) +
-        (item.description ? '<div class="wv-lb-card-desc">' + esc(item.description) + '</div>' : '') +
-        '<div class="wv-lb-card-actions">' +
-          '<button type="button" class="wv-lb-card-btn btn-zoom">📍 Show on map</button>' +
-          '<button type="button" class="wv-lb-card-btn btn-save ' + (saved ? 'saved' : '') + '">' + (saved ? '✓ Added' : '+ Add to plan') + '</button>' +
-          '<a class="wv-lb-card-btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + openLabel(item) + '</a>' +
-          gmapsLinkHtml(item) +
-        '</div>' +
-        improveLinkHtml(item);
-
+      var card = buildPlaceCard(item);
       card.querySelector('.btn-zoom').addEventListener('click', function () {
+        if (isMobile()) { showItemOnMap(item); return; }
         if (state.map) {
-          viewTo(item.lat, item.lng, 15);
+          viewTo(item.lat, item.lng, FOCUS_ZOOM + 1);
           openMarkerPopup(item._marker);
         }
       });
-
       card.querySelector('.btn-save').addEventListener('click', function () {
         toggleTripItem(item);
       });
-
       listEl.appendChild(card);
     });
+  }
+
+  // The full card of a place (list entry and the detail screen)
+  function buildPlaceCard(item) {
+    var catInfo = CATEGORIES[item.category] || CATEGORIES.see;
+    var saved = isSaved(item.id);
+    var url = itemUrl(item);
+    var card = document.createElement('div');
+    card.className = 'wv-lb-card';
+    var metaText = item.distanceKm.toFixed(1) + ' km • ' + srcLabel(item) + item.article;
+    if (item.section && item.category !== 'article') metaText += ' › ' + item.section;
+    metaText += editionTag(item);
+    if (item.approx) metaText += ' • ≈ approximate location';
+    if (item.sitelinks >= 15) metaText += ' • ⭐ Popular';
+    card.innerHTML =
+      '<div class="wv-lb-card-header">' +
+        '<h4 class="wv-lb-card-title">' + esc(item.name) + '</h4>' +
+        '<span class="wv-lb-badge" style="background:' + catInfo.color + ';">' + catInfo.icon + ' ' + catInfo.label + '</span>' +
+      '</div>' +
+      '<div class="wv-lb-card-meta">' + esc(metaText) + '</div>' +
+      thumbHtml(item, 140) +
+      buildDetailsHtml(item) +
+      (item.description ? '<div class="wv-lb-card-desc">' + esc(item.description) + '</div>' : '') +
+      '<div class="wv-lb-card-actions">' +
+        '<button type="button" class="wv-lb-card-btn btn-zoom">📍 Show on map</button>' +
+        '<button type="button" class="wv-lb-card-btn btn-save ' + (saved ? 'saved' : '') + '">' + (saved ? '✓ Added' : '+ Add to plan') + '</button>' +
+        '<a class="wv-lb-card-btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + openLabel(item) + '</a>' +
+        gmapsLinkHtml(item) +
+      '</div>' +
+      improveLinkHtml(item);
+    return card;
   }
 
   // keep = true: leave the category and text filter as they are (used when the state comes from the URL query)
@@ -3911,6 +4114,361 @@
     if (state.map) setTimeout(function () { state.map.resize(); }, 50);
   }
 
+  /* ------------------------------------------------------------------
+   * Phone layout (<= 768 px): one thing at a time. Map / List / Plan modes with a bottom bar,
+   * a compact card when a pin is tapped, and a full-screen detail screen for a place.
+   * ------------------------------------------------------------------ */
+  var mqPhone = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+  function isMobile() { return !!(mqPhone && mqPhone.matches); }
+
+  function appEl() { return document.getElementById('wv-lb-app'); }
+
+  function setMobileMode(mode) {
+    var app = appEl();
+    if (!app) return;
+    app.classList.remove('wv-lb-m-map', 'wv-lb-m-list', 'wv-lb-m-plan');
+    app.classList.add('wv-lb-m-' + mode);
+    Array.prototype.forEach.call(app.querySelectorAll('#wv-lb-mnav button'), function (b) {
+      var on = b.getAttribute('data-mode') === mode;
+      b.classList.toggle('on', on);
+      if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    var wantTab = mode === 'plan' ? 'planner' : (mode === 'list' ? 'explore' : null);
+    if (wantTab && state.activeTab !== wantTab) {
+      var t = app.querySelector('.wv-lb-tab[data-tab="' + wantTab + '"]');
+      if (t) t.click();
+    }
+    if (mode !== 'map') hidePinCard();
+    else if (state.map) setTimeout(function () { state.map.resize(); }, 30);
+    var list = document.getElementById('wv-lb-list');
+    if (list && mode !== 'map') list.scrollTop = 0;
+  }
+
+  var FOCUS_ZOOM = 17; // "Show on map" zooms to street level
+
+  // The pin whose card / popup is open stands out (white + dark ring, on top of the others)
+  function setActivePin(marker) {
+    state.markers.forEach(function (m) {
+      var el = m.getElement(), on = m === marker;
+      el.classList.toggle('wv-lb-pin-active', on);
+      el.style.zIndex = on ? '9' : '';
+    });
+    state.pinMarker = marker || null;
+  }
+  function reapplyActivePin() {
+    if (!state.pinItem) return;
+    setActivePin(state.activeTab === 'planner' ? state.pinItem._tripMarker : state.pinItem._marker);
+  }
+
+  function hidePinCard() {
+    var c = document.getElementById('wv-lb-pincard'), app = appEl();
+    if (c) { c.hidden = true; c.innerHTML = ''; }
+    if (app) app.classList.remove('wv-lb-pc-on');
+    if (state.pinItem && state.map) { try { state.map.easeTo({ padding: { top: 0, right: 0, bottom: 0, left: panelPad() }, duration: 200 }); } catch (e) {} }
+    state.pinItem = null;
+    setActivePin(null);
+  }
+
+  // Compact card for a tapped pin (search results and Trip Planner stops alike)
+  function showPinCard(item, opts) {
+    var c = document.getElementById('wv-lb-pincard'), app = appEl();
+    if (!c || !app) return;
+    var trip = state.activeTab === 'planner';
+    state.pinItem = item;
+    var catInfo = CATEGORIES[item.category] || { icon: '📌', label: '' };
+    var meta;
+    if (trip) {
+      var same = state.tripPlan.filter(function (x) { return x.day === item.day; });
+      meta = '🎒 ' + (state.days > 1 ? '<span>Day</span> ' + esc(item.day) + ' · ' : '') + '<span>Stop</span> #' + (same.indexOf(item) + 1) +
+        (item.custom ? ' · 📌 <span>Custom</span>' : (isFinite(item.distanceKm) ? ' • ' + item.distanceKm.toFixed(1) + ' km' : ''));
+    } else {
+      meta = item.distanceKm.toFixed(1) + ' km • ' + catInfo.icon + ' ' + esc(catInfo.label) + (item.article ? ' • ' + esc(item.article) : '');
+    }
+    var saved = isSaved(item.id);
+    var acts = trip
+      ? (item.custom ? '' : '<button type="button" class="wv-lb-pc-detail">Details</button>') +
+        '<button type="button" class="wv-lb-pc-remove saved">✕ Remove from plan</button>'
+      : '<button type="button" class="wv-lb-pc-detail">Details</button>' +
+        '<button type="button" class="wv-lb-pc-save ' + (saved ? 'saved' : '') + '">' + (saved ? '✓ Added' : '+ Add to plan') + '</button>';
+    c.innerHTML =
+      '<div class="wv-lb-pc-top"><h4 class="wv-lb-pc-name">' + esc(item.name) + '</h4>' +
+      '<button type="button" class="wv-lb-pc-x" aria-label="Close" title="Close">×</button></div>' +
+      '<div class="wv-lb-pc-meta">' + meta + '</div>' +
+      '<div class="wv-lb-pc-acts">' + acts + '</div>';
+    c.hidden = false;
+    app.classList.add('wv-lb-pc-on');
+    setActivePin(trip ? item._tripMarker : item._marker);
+    if (state.map) { // one move: centre the pin above the card (and zoom in when asked to)
+      var cam = { center: [item.lng, item.lat], padding: { top: 0, right: 0, bottom: 150, left: panelPad() }, duration: 350 };
+      if (opts && opts.zoom) cam.zoom = opts.zoom;
+      try { state.map.easeTo(cam); } catch (e) {}
+    }
+    c.querySelector('.wv-lb-pc-x').addEventListener('click', hidePinCard);
+    var d = c.querySelector('.wv-lb-pc-detail');
+    if (d) d.addEventListener('click', function () { openPlaceDetail(item); });
+    var sv = c.querySelector('.wv-lb-pc-save');
+    if (sv) sv.addEventListener('click', function () {
+      toggleTripItem(item); // redraws the pins; keep the card and refresh its button
+      showPinCard(item);
+    });
+    var rm = c.querySelector('.wv-lb-pc-remove');
+    if (rm) rm.addEventListener('click', function () {
+      hidePinCard();
+      toggleTripItem(item);
+    });
+  }
+
+  // "Show on map" / "Focus stop" from a list or the detail screen
+  function showItemOnMap(item) {
+    setMobileMode('map');
+    showPinCard(item, { zoom: FOCUS_ZOOM });
+  }
+
+  var detailUi = null;
+  function openPlaceDetail(item) {
+    var root = document.getElementById(ROOT_ID);
+    if (!root) return;
+    if (!detailUi) {
+      var ov = document.createElement('div');
+      ov.className = 'wv-lb-wl-overlay wv-lb-detail';
+      ov.hidden = true;
+      ov.setAttribute('role', 'dialog');
+      ov.setAttribute('aria-modal', 'true');
+      ov.tabIndex = -1;
+      ov.innerHTML =
+        '<div class="wv-lb-wl-head">' +
+          '<button type="button" class="wv-lb-info-close wv-lb-detail-back" aria-label="Close" title="Close">‹</button>' +
+          '<div class="wv-lb-wl-titles"><h2 class="wv-lb-detail-title"></h2></div>' +
+        '</div><div class="wv-lb-detail-body"></div>';
+      root.appendChild(ov);
+      detailUi = { ov: ov, body: ov.querySelector('.wv-lb-detail-body'), title: ov.querySelector('.wv-lb-detail-title'), pushed: false, last: null };
+      ov.querySelector('.wv-lb-detail-back').addEventListener('click', function () { closePlaceDetail(false); });
+      ov.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); closePlaceDetail(false); } });
+      window.addEventListener('popstate', function () { if (!detailUi.ov.hidden) closePlaceDetail(true); });
+    }
+    var card = buildPlaceCard(item);
+    card.querySelector('.wv-lb-card-header').remove(); // the title is in the header bar
+    detailUi.title.textContent = item.name;
+    detailUi.body.innerHTML = '';
+    var catInfo = CATEGORIES[item.category] || CATEGORIES.see;
+    var badge = document.createElement('div');
+    badge.style.cssText = 'max-width:720px;margin:0 auto 8px;';
+    badge.innerHTML = '<span class="wv-lb-badge" style="background:' + catInfo.color + ';">' + catInfo.icon + ' ' + catInfo.label + '</span>';
+    detailUi.body.appendChild(badge);
+    detailUi.body.appendChild(card);
+    card.querySelector('.btn-zoom').addEventListener('click', function () {
+      closePlaceDetail(false);
+      showItemOnMap(item);
+    });
+    var saveBtn = card.querySelector('.btn-save');
+    saveBtn.addEventListener('click', function () {
+      toggleTripItem(item);
+      var s = isSaved(item.id);
+      saveBtn.classList.toggle('saved', s);
+      saveBtn.textContent = s ? '✓ Added' : '+ Add to plan';
+      if (state.pinItem === item) showPinCard(item);
+    });
+    detailUi.last = document.activeElement;
+    detailUi.ov.hidden = false;
+    document.documentElement.classList.add('wv-lb-info-open');
+    detailUi.body.scrollTop = 0;
+    detailUi.ov.focus();
+    try { history.pushState({ megacityDetail: 1 }, '', location.href); detailUi.pushed = true; } catch (e) { detailUi.pushed = false; }
+  }
+
+  function closePlaceDetail(fromPop) {
+    if (!detailUi || detailUi.ov.hidden) return;
+    detailUi.ov.hidden = true;
+    document.documentElement.classList.remove('wv-lb-info-open');
+    if (detailUi.last && detailUi.last.focus) { try { detailUi.last.focus(); } catch (e) {} }
+    if (detailUi.pushed && !fromPop) { detailUi.pushed = false; try { history.back(); } catch (e) {} }
+    else detailUi.pushed = false;
+  }
+
+  // Desktop: the search bar lives at the top of the left panel; phone: above the map (the DOM node is moved on resize)
+  function placeTopbar() {
+    var app = appEl();
+    if (!app) return;
+    var top = app.querySelector('.wv-lb-topbar'), side = app.querySelector('.wv-lb-sidebar'), body = app.querySelector('.wv-lb-body');
+    if (!top || !side || !body) return;
+    if (isMobile()) { if (top.parentNode !== app) app.insertBefore(top, body); }
+    else if (top.parentNode !== side) side.insertBefore(top, side.firstChild);
+  }
+
+  function setupMobileUI(root) {
+    var app = appEl();
+    if (!app) return;
+    placeTopbar();
+    if (!app.className.match(/wv-lb-m-/)) app.classList.add('wv-lb-m-map');
+    Array.prototype.forEach.call(app.querySelectorAll('#wv-lb-mnav button'), function (b) {
+      b.addEventListener('click', function () { setMobileMode(b.getAttribute('data-mode')); });
+    });
+    var onChange = function () {
+      placeTopbar();
+      if (isMobile()) { // desktop-only state must not leak into the phone layout
+        setSidebarCollapsed(false);
+        if (state.map) { try { state.map.easeTo({ padding: { left: 0, top: 0, right: 0, bottom: 0 }, duration: 0 }); } catch (e) {} }
+      }
+      if (state.map) setTimeout(function () {
+        state.map.resize();
+        if (isMobile() && state.center) fitRadius(state.center.lat, state.center.lng, state.radiusKm); // re-centre once the canvas has its new size
+      }, 80);
+      if (!isMobile()) hidePinCard();
+    };
+    if (mqPhone) { if (mqPhone.addEventListener) mqPhone.addEventListener('change', onChange); else if (mqPhone.addListener) mqPhone.addListener(onChange); }
+  }
+
+  /* "i" button: opens a scrollable modal with the page's #megacity-info content (guide text, URL query,
+   * installation) plus the map legend. Without #megacity-info on the page the button stays hidden. */
+  function setupInfoModal(root) {
+    var btn = document.getElementById('wv-lb-info-btn');
+    var info = document.getElementById('megacity-info');
+    if (!btn || !info) return;
+    var modal = document.createElement('div');
+    modal.className = 'wv-lb-info-modal';
+    modal.hidden = true;
+    modal.innerHTML =
+      '<div class="wv-lb-info-dialog" role="dialog" aria-modal="true" aria-labelledby="wv-lb-info-title" tabindex="-1">' +
+        '<div class="wv-lb-info-head"><h2 id="wv-lb-info-title">About &amp; installation</h2>' +
+        '<button type="button" class="wv-lb-info-close" aria-label="Close" title="Close">×</button></div>' +
+        '<div class="wv-lb-info-body"></div>' +
+      '</div>';
+    root.appendChild(modal);
+    var body = modal.querySelector('.wv-lb-info-body');
+    var dialog = modal.querySelector('.wv-lb-info-dialog');
+    var legend = document.getElementById('wv-lb-map-legend');
+    if (legend) body.appendChild(legend); // the legend lives in the modal instead of covering the map
+    info.removeAttribute('hidden');
+    info.style.display = '';
+    body.appendChild(info);
+    btn.hidden = false;
+    var pushed = false;
+    function open() {
+      modal.hidden = false;
+      document.documentElement.classList.add('wv-lb-info-open');
+      body.scrollTop = 0;
+      dialog.focus();
+      try { history.pushState({ megacityModal: 1 }, '', location.href); pushed = true; } catch (e) { pushed = false; }
+    }
+    function close(fromPop) {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      document.documentElement.classList.remove('wv-lb-info-open');
+      btn.focus();
+      if (pushed && !fromPop) { pushed = false; try { history.back(); } catch (e) {} }
+      else pushed = false;
+    }
+    state.closeInfo = function () { close(true); };
+    btn.addEventListener('click', open);
+    modal.querySelector('.wv-lb-info-close').addEventListener('click', function () { close(false); });
+    modal.addEventListener('mousedown', function (e) { if (e.target === modal) close(false); });
+    document.addEventListener('keydown', function (e) {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(false); return; }
+      if (e.key === 'Tab') { // keep the focus inside the dialog
+        var f = dialog.querySelectorAll('a[href], button:not([disabled]), select, input, [tabindex]:not([tabindex="-1"])');
+        f = Array.prototype.filter.call(f, function (n) { return n.offsetParent !== null; });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog)) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    window.addEventListener('popstate', function () { if (!modal.hidden) close(true); });
+  }
+
+  /* Wikilokal: any link to https://wikilokal.web.app on the page (the "From Wikilokal" card) opens a full-screen
+   * overlay with Wikilokal itself, centred on the searched place (or the map centre). Ctrl/Cmd/Shift/middle-click
+   * and the "new tab" link still open it normally. */
+  function setupWikilokalOverlay(root) {
+    var BASE = 'https://wikilokal.web.app/';
+    var ov = null, frame, newTab, pushed = false, lastFocus = null;
+
+    function targetUrl() {
+      var p = [], c = null;
+      if (state.center) c = { lat: state.center.lat, lng: state.center.lng };
+      else if (state.map && state.map.getZoom && state.map.getZoom() >= 6) { var m = state.map.getCenter(); c = { lat: m.lat, lng: m.lng }; }
+      if (c) { p.push('lat=' + c.lat.toFixed(5)); p.push('lon=' + c.lng.toFixed(5)); }
+      p.push('ui=' + encodeURIComponent(UI_LANG));
+      p.push('wiki=' + encodeURIComponent(UI_LANG));
+      return BASE + '?' + p.join('&');
+    }
+    function build() {
+      ov = document.createElement('div');
+      ov.className = 'wv-lb-wl-overlay';
+      ov.hidden = true;
+      ov.setAttribute('role', 'dialog');
+      ov.setAttribute('aria-modal', 'true');
+      ov.setAttribute('aria-labelledby', 'wv-lb-wl-title');
+      ov.tabIndex = -1;
+      ov.innerHTML =
+        '<div class="wv-lb-wl-head">' +
+          '<button type="button" class="wv-lb-info-close wv-lb-wl-back" aria-label="Close" title="Close">‹</button>' +
+          '<div class="wv-lb-wl-titles"><h2 id="wv-lb-wl-title">Wikilokal</h2>' +
+          '<div class="wv-lb-wl-sub">Want to know this area a little better?</div></div>' +
+          '<a class="wv-lb-btn wv-lb-wl-newtab" target="_blank" rel="noopener" href="' + BASE + '">Open in a new tab ↗</a>' +
+          '<button type="button" class="wv-lb-info-close wv-lb-wl-x" aria-label="Close" title="Close">×</button>' +
+        '</div>' +
+        '<div class="wv-lb-wl-stage"><div class="wv-lb-wl-loading">Loading Wikilokal…</div>' +
+        '<iframe class="wv-lb-wl-frame" title="Wikilokal" allow="geolocation; fullscreen" loading="lazy"></iframe></div>';
+      root.appendChild(ov);
+      frame = ov.querySelector('.wv-lb-wl-frame');
+      newTab = ov.querySelector('.wv-lb-wl-newtab');
+      Array.prototype.forEach.call(ov.querySelectorAll('.wv-lb-info-close'), function (b) { b.addEventListener('click', function () { close(false); }); });
+      ov.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { e.preventDefault(); close(false); }
+        else if (e.key === 'Tab') { // focus ring: the dialog buttons and the frame
+          var f = Array.prototype.filter.call(ov.querySelectorAll('a[href], button, iframe'), function (n) { return n.offsetParent !== null; });
+          if (!f.length) return;
+          var first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && (document.activeElement === first || document.activeElement === ov)) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
+      document.addEventListener('keydown', function (e) { if (ov && !ov.hidden && e.key === 'Escape') { e.preventDefault(); close(false); } });
+      window.addEventListener('popstate', function () { if (ov && !ov.hidden) close(true); });
+    }
+    // location.replace adds no history entry, so one Back press closes the overlay (a plain src change would take two)
+    function setFrame(url) {
+      try { frame.contentWindow.location.replace(url); } catch (e) { frame.src = url; }
+    }
+    function open() {
+      if (state.closeInfo) state.closeInfo(); // opened from the info modal: close that one first
+      if (!ov) build();
+      var url = targetUrl();
+      lastFocus = document.activeElement;
+      newTab.href = url;
+      ov.classList.remove('wv-lb-wl-ready');
+      frame.onload = function () { ov.classList.add('wv-lb-wl-ready'); };
+      ov.hidden = false;
+      setFrame(url);
+      document.documentElement.classList.add('wv-lb-info-open');
+      ov.focus();
+      try { history.pushState({ megacityWl: 1 }, '', location.href); pushed = true; } catch (e) { pushed = false; }
+    }
+    function close(fromPop) {
+      if (!ov || ov.hidden) return;
+      ov.hidden = true;
+      frame.onload = null;
+      setFrame('about:blank'); // stop the page (and its geolocation) when closed
+      document.documentElement.classList.remove('wv-lb-info-open');
+      if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+      if (pushed && !fromPop) { pushed = false; try { history.back(); } catch (e) {} }
+      else pushed = false;
+    }
+    var wlb = document.getElementById('wv-lb-wl-btn');
+    if (wlb) wlb.addEventListener('click', open);
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || (ov && ov.contains(a))) return;
+      var href = a.getAttribute('href') || '';
+      if (href.indexOf('https://wikilokal.web.app') !== 0) return;
+      e.preventDefault();
+      open();
+    });
+  }
+
   function buildUI(root) {
     root.innerHTML =
       '<div id="wv-lb-app">' +
@@ -3924,6 +4482,7 @@
             '<button type="button" class="wv-lb-btn" id="wv-lb-geo-btn" title="Use your device\'s GPS location">🎯 Near me</button>' +
             '<button type="button" class="wv-lb-btn" id="wv-lb-opt-btn" aria-expanded="false" aria-controls="wv-lb-optpanel">⚙ Options<span id="wv-lb-opt-badge"></span></button>' +
             '<div class="wv-lb-langdd" id="wv-lb-langtoggle"><button type="button" class="wv-lb-btn wv-lb-langdd-btn" aria-haspopup="listbox" aria-label="Language"></button><ul class="wv-lb-langdd-list" role="listbox"></ul></div>' +
+            '<button type="button" class="wv-lb-btn wv-lb-info-btn" id="wv-lb-info-btn" aria-haspopup="dialog" title="About &amp; installation" aria-label="About &amp; installation" hidden>i</button>' +
           '</form>' +
           '<div class="wv-lb-optpanel" id="wv-lb-optpanel" hidden>' +
             '<div class="wv-lb-optrow"><strong>Radius:</strong>' +
@@ -3974,15 +4533,24 @@
             '<button type="button" class="wv-lb-collapse" id="wv-lb-collapse" title="Hide the list" aria-label="Hide the list" aria-expanded="true"><span class="wv-lb-arr">‹</span></button>' +
             '<div class="wv-lb-map-legend" id="wv-lb-map-legend"></div>' +
             '<div class="wv-lb-layers collapsed" id="wv-lb-layers">' +
+              '<div class="wv-lb-layers-row">' +
               '<button type="button" class="wv-lb-layers-toggle" id="wv-lb-layers-toggle" aria-expanded="false" title="Map layers: walking route, 3D terrain, contours, 3D buildings">🗺️ Layers</button>' +
+              '<button type="button" class="wv-lb-wl-btn" id="wv-lb-wl-btn" aria-haspopup="dialog" title="Wikilokal: Wikipedia articles, Commons photos and Wikivoyage guides around this area">🧭 Wikilokal</button>' +
+              '</div>' +
               '<button type="button" data-layer="walk" title="Show the Trip Planner route along walkable roads and paths. Off: dashed straight lines between stops. Legs without a road link stay dashed.">🚶 Walk</button>' +
               '<button type="button" data-layer="terrain" title="3D terrain + hillshade (drag with right mouse / two fingers to tilt)">⛰️ 3D</button>' +
               '<button type="button" data-layer="contour" title="Contour lines">〰️ Contour</button>' +
               '<button type="button" data-layer="buildings" title="3D buildings (zoom in to a city)">🏢 Buildings 3D</button>' +
               '<div class="wv-lb-lstat" id="wv-lb-lstat" style="display:none;"></div>' +
             '</div>' +
+            '<div class="wv-lb-pincard" id="wv-lb-pincard" hidden></div>' +
           '</div>' +
         '</div>' +
+        '<nav class="wv-lb-mnav" id="wv-lb-mnav" aria-label="View">' +
+          '<button type="button" data-mode="map" class="on"><span class="wv-lb-mnav-ic" aria-hidden="true">🗺️</span><span>Map</span></button>' +
+          '<button type="button" data-mode="list"><span class="wv-lb-mnav-ic" aria-hidden="true">☰</span><span>List</span></button>' +
+          '<button type="button" data-mode="plan"><span class="wv-lb-mnav-ic" aria-hidden="true">🎒</span><span><span>Plan</span> (<span id="wv-lb-mnav-count">' + state.tripPlan.length + '</span>)</span></button>' +
+        '</nav>' +
       '</div>';
 
     var inputEl = document.getElementById('wv-lb-search-input');
@@ -3990,11 +4558,17 @@
     var filtersEl = document.getElementById('wv-lb-filters');
     var filterInput = document.getElementById('wv-lb-filter-input');
 
+    try {
+      var appNode = document.getElementById('wv-lb-app');
+      if (appNode && window.MutationObserver) new MutationObserver(function () { revealActiveChip(); }).observe(appNode, { attributes: true, attributeFilter: ['class'] });
+      window.addEventListener('resize', revealActiveChip);
+    } catch (e) {}
+
     Object.keys(CATEGORIES).forEach(function (key) {
       var cat = CATEGORIES[key];
       var chip = document.createElement('button');
       chip.type = 'button';
-      chip.className = 'wv-lb-chip' + (key === state.activeCategory ? ' active' : '') + (PRIMARY_CATS[key] ? '' : ' wv-lb-chip-more');
+      chip.className = 'wv-lb-chip' + (key === state.activeCategory ? ' active' : '');
       chip.textContent = cat.icon + ' ' + cat.label;
       chip.setAttribute('data-cat', key);
       chip.addEventListener('click', function () {
@@ -4005,15 +4579,7 @@
       });
       filtersEl.appendChild(chip);
     });
-    var moreBtn = document.createElement('button');
-    moreBtn.type = 'button';
-    moreBtn.className = 'wv-lb-chip wv-lb-chip-toggle';
-    moreBtn.id = 'wv-lb-chip-toggle';
-    moreBtn.textContent = 'More ▾';
-    moreBtn.setAttribute('aria-expanded', 'false');
-    moreBtn.addEventListener('click', toggleMoreChips);
-    filtersEl.appendChild(moreBtn);
-    filtersEl.classList.add('collapsed');
+    revealActiveChip();
 
     // Options panel: radius, what to show, guide language
     var optBtn = document.getElementById('wv-lb-opt-btn'), optPanel = document.getElementById('wv-lb-optpanel');
@@ -4117,6 +4683,7 @@
     tabs.forEach(function (tabEl) {
       tabEl.addEventListener('click', function () {
         var tab = tabEl.getAttribute('data-tab');
+        if (state.activeTab !== tab) hidePinCard();
         state.activeTab = tab;
         tabs.forEach(function (t) { t.classList.remove('active'); });
         tabEl.classList.add('active');
@@ -4503,6 +5070,9 @@
       injectStyles();
       state.primaryHost = getHosts()[0];
       buildUI(root);
+      setupInfoModal(root);
+      setupWikilokalOverlay(root);
+      setupMobileUI(root);
       var radiusSel = document.getElementById('wv-lb-radius');
       if (radiusSel) radiusSel.value = String(state.radiusKm);
       startTranslator(root);
@@ -4561,6 +5131,7 @@
     ensureMapLibre().then(function (ok) {
       return ok ? initMap() : mapFail('maplibre-gl failed to load (CDN blocked/offline)');
     }).then(function () {
+      if (state.map && state.map.on) state.map.on('click', hidePinCard); // tap on an empty spot closes the pin card
       renderCurrentView(); // draw the pins now that the map exists
     }).then(finishStartup, finishStartup);
   }
@@ -4573,7 +5144,6 @@
   }
   if (window.mw && mw.hook) mw.hook('wikipage.content').add(init); // wiki page (re)rendered, e.g. live preview
 })(window, document);
-
 </script>
   <script>
   // Put the data-source menu next to the radius menu (inside the Megacity toolbar)
