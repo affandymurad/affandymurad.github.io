@@ -73,6 +73,14 @@
     .flag-dd-list li { display: flex; align-items: center; gap: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
     .flag-dd-list li:hover, .flag-dd-list li[aria-selected="true"] { background: #eaf3ff; }
     .flag-dd img { width: 20px; height: 15px; object-fit: cover; border: 1px solid rgba(0,0,0,.2); border-radius: 2px; flex: none; }
+    .wiki-switcher { background: #fff4e0; border: 2px solid #d97706; color: #7a3e00; font-size: 13px; padding: 5px 12px; }
+    .wv-lb-source .wiki-switcher { background: none; border: 0; padding: 0; margin: 0; gap: 6px; font-size: 13px; color: #202122; min-width: 0; max-width: 100%; flex: 1 1 auto; flex-wrap: nowrap; }
+    .wv-lb-source .wiki-switcher > span:first-child { white-space: nowrap; }
+    .wv-lb-source .flag-dd { min-width: 0; flex: 1 1 auto; }
+    .wv-lb-source .flag-dd-btn { max-width: 100%; width: 100%; padding: 4px 8px; }
+    .wv-lb-source .flag-dd-btn > span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1 1 auto; text-align: left; }
+    .wv-lb-source .flag-dd-list { left: auto; right: 0; min-width: 100%; width: max-content; max-width: calc(100vw - 32px); white-space: normal; }
+    #source-hint { display: block; margin: 0 0 12px; padding: 6px 10px; border-left: 4px solid #d97706; background: #fff9ef; border-radius: 4px; font-size: 13px; color: #202122; }
     .wiki-switcher select {
       border: 1px solid #3366cc;
       border-radius: 4px;
@@ -167,8 +175,8 @@
   <div class="mw-page-container">
     <h1 class="mw-first-heading">
       <span>User:Affandy Murad/Megacity</span>
-      <div class="wiki-switcher" title="Demo only. On a real wiki the edition is detected from the address (id.wikivoyage.org, en.wikivoyage.org, ...).">
-        <span>Wikivoyage data source:</span>
+      <div class="wiki-switcher" title="Choose where the places come from: a Wikivoyage edition (listings: See, Do, Buy, Eat, Drink, Sleep, ...) or Wikidata + Wikivoyage (adds tourist objects with photos). On a real wiki the edition is detected from the address.">
+        <span><strong>📚 Data source:</strong></span>
         <select id="sim-wiki-domain" title="Choose a Wikivoyage language edition">
           <option value="en.wikivoyage.org" data-flag="us" selected>en.wikivoyage.org (English – most complete)</option>
           <option value="id.wikivoyage.org" data-flag="id">id.wikivoyage.org (Indonesian, English fallback)</option>
@@ -184,12 +192,10 @@
           <option value="sv.wikivoyage.org" data-flag="se">sv.wikivoyage.org (Swedish, English fallback)</option>
           <option value="he.wikivoyage.org" data-flag="il">he.wikivoyage.org (Hebrew, English fallback)</option>
           <option value="bn.wikivoyage.org" data-flag="bd">bn.wikivoyage.org (Bengali, English fallback)</option>
+          <option value="wikidata" data-flag="wikidata">Wikidata + Wikivoyage (with photos)</option>
         </select>
       </div>
     </h1>
-    <div class="mw-subtitle">
-      <span>From Wikivoyage — the free worldwide travel guide (default radius: <strong>10 km</strong>)</span>
-    </div>
 
     <div class="mw-parser-output" style="max-width: 1200px; margin: 0 auto;">
       <div style="background: #f8f9fa; border: 1px solid #eaecf0; border-radius: 8px; padding: 14px 18px; margin-bottom: 16px;">
@@ -199,6 +205,8 @@
           On a non-English Wikivoyage (for example <em>id.wikivoyage.org</em>), articles that do not exist yet are filled in from the English Wikivoyage.
         </p>
       </div>
+
+      <div id="source-hint" role="status"></div>
 
       <div id="megacity-root" style="min-height: 620px; border: 1px solid #c8ccd1; border-radius: 8px; background: #ffffff; overflow: hidden;">
         <div style="padding: 40px; text-align: center; color: #54595d;">
@@ -212,7 +220,7 @@
         <strong>URL query</strong> &mdash; the address follows the map, so any view can be shared or bookmarked:
         <code>?wiki=id.wikivoyage.org&amp;q=Jakarta&amp;lat=-6.17540&amp;lng=106.82720&amp;cat=see&amp;radius=5&amp;filter=museum&amp;tab=plan</code>
         <ul style="margin: 6px 0 0 18px; padding: 0;">
-          <li><code>wiki</code>: data source (edition), e.g. <code>en.wikivoyage.org</code>, <code>id</code>, <code>de</code></li>
+          <li><code>wiki</code>: data source, e.g. <code>en.wikivoyage.org</code>, <code>id</code>, <code>de</code>, or <code>wikidata</code> (English Wikivoyage plus the nearest 300 tourist objects from Wikidata, with photos)</li>
           <li><code>q</code>, <code>lat</code>, <code>lng</code>: searched place (<code>q</code> alone is looked up by name)</li>
           <li><code>cat</code>: <code>all</code>, <code>see</code>, <code>do</code>, <code>buy</code>, <code>eat</code>, <code>drink</code>, <code>sleep</code>, <code>go</code>, <code>info</code>, <code>embassy</code>, <code>article</code></li>
           <li><code>radius</code>: <code>2</code>, <code>5</code> or <code>10</code> (km)</li>
@@ -506,17 +514,27 @@
       }
       tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.getAttribute('data-lang')); }); });
       var sel = document.getElementById('sim-wiki-domain');
-      if (sel) sel.addEventListener('change', function () { show(sel.value.split('.')[0]); });
+      function langOf(v) { return v === 'wikidata' ? 'en' : v.split('.')[0]; }
+      if (sel) sel.addEventListener('change', function () { show(langOf(sel.value)); });
       // ?wiki=id (or id.wikivoyage.org) preselects the data source
       try {
         var qw = (new URLSearchParams(location.search).get('wiki') || '').trim().toLowerCase();
-        if (/^[a-z][a-z-]*$/.test(qw)) qw += '.wikivoyage.org';
+        if (/^[a-z][a-z-]*$/.test(qw) && qw !== 'wikidata') qw += '.wikivoyage.org';
         if (sel && qw) {
           for (var i = 0; i < sel.options.length; i++) {
-            if (sel.options[i].value === qw) { sel.selectedIndex = i; show(qw.split('.')[0]); break; }
+            if (sel.options[i].value === qw) { sel.selectedIndex = i; show(langOf(qw)); break; }
           }
         }
       } catch (e) {}
+      var hint = document.getElementById('source-hint');
+      function paintHint() {
+        if (!hint || !sel) return;
+        hint.innerHTML = sel.value === 'wikidata'
+          ? '<strong>Data source: Wikidata + Wikivoyage.</strong> Shows the English Wikivoyage listings (See, Do, Buy, Eat, Drink, Sleep, embassies, city guides) <em>plus</em> the nearest 300 tourist objects from Wikidata, with photos. A place that is already a Wikivoyage listing is shown once. Choose a Wikivoyage edition in the Data source menu to browse in another language.'
+          : '<strong>Data source: ' + sel.value.split('.')[0].toUpperCase() + ' Wikivoyage.</strong> Listings written by travellers: See, Do, Buy, Eat, Drink, Sleep, embassies and city guides (default radius: <strong>10 km</strong>). Want photos of tourist objects? Choose <strong>Wikidata</strong> in the Data source menu above.';
+      }
+      if (sel) sel.addEventListener('change', paintHint);
+      paintHint();
       document.querySelectorAll('.mw-install .copy').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var text = btn.parentNode.querySelector('.snippet').textContent;
@@ -540,7 +558,11 @@
     btn.type = 'button'; btn.className = 'flag-dd-btn'; btn.setAttribute('aria-haspopup', 'listbox');
     var list = document.createElement('ul');
     list.className = 'flag-dd-list'; list.setAttribute('role', 'listbox');
-    function flag(o) { return '<img alt="" loading="lazy" src="https://flagcdn.com/w40/' + o.getAttribute('data-flag') + '.png" width="20" height="15">'; }
+    function flag(o) {
+      var f = o.getAttribute('data-flag');
+      var src = f === 'wikidata' ? 'https://commons.wikimedia.org/wiki/Special:FilePath/Wikidata-logo.svg?width=40' : 'https://flagcdn.com/w40/' + f + '.png';
+      return '<img alt="" loading="lazy" src="' + src + '" width="20" height="15">';
+    }
     function paint() {
       var o = sel.options[sel.selectedIndex];
       btn.innerHTML = flag(o) + '<span>' + o.textContent + '</span><span aria-hidden="true">▾</span>';
@@ -719,11 +741,21 @@
     "  background: #b45f04;",
     "  border-color: #b45f04;",
     "}",
+    ".wv-lb-sk { border-radius: 4px; background: linear-gradient(90deg, #eceef1 25%, #f7f8fa 45%, #eceef1 65%); background-size: 200% 100%; animation: wv-lb-shimmer 1.3s linear infinite; }",
+    "@keyframes wv-lb-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }",
+    "@media (prefers-reduced-motion: reduce) { .wv-lb-sk { animation: none; } }",
     ".wv-lb-controls {",
     "  display: flex;",
+    "  flex-wrap: wrap;",
     "  align-items: center;",
-    "  gap: 8px;",
+    "  gap: 8px 14px;",
     "  font-size: 13px;",
+    "}",
+    ".wv-lb-source { display: flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; }",
+    ".wv-lb-source:empty { display: none; }",
+    "@media (max-width: 768px) {",
+    "  .wv-lb-controls { width: 100%; }",
+    "  .wv-lb-source { flex: 1 1 100%; }",
     "}",
     ".wv-lb-select {",
     "  padding: 7px 10px;",
@@ -1407,24 +1439,30 @@
    * ------------------------------------------------------------------ */
 
   var HOST_RE = /^([a-z][a-z-]*)(?:\.m)?\.wikivoyage\.org$/i;
+  var WD_HOST = 'wikidata'; // pseudo edition: places from Wikidata instead of Wikivoyage
 
   // The edition to read first. Order: demo selector (#sim-wiki-domain) > data-wiki-host on the root div >
   // the wiki the script is running on > English.
   function getPrimaryHost() {
     var sel = document.getElementById('sim-wiki-domain');
     var m;
+    if (sel && sel.value === WD_HOST) return WD_HOST;
     if (sel && sel.value && (m = HOST_RE.exec(sel.value))) return m[1].toLowerCase() + '.wikivoyage.org';
     var qw = queryWiki();
     if (qw) return qw;
     var root = document.getElementById(ROOT_ID);
     var attr = root && root.getAttribute('data-wiki-host');
+    if (attr === WD_HOST) return WD_HOST;
     if (attr && (m = HOST_RE.exec(attr))) return m[1].toLowerCase() + '.wikivoyage.org';
     if ((m = HOST_RE.exec(window.location.hostname))) return m[1].toLowerCase() + '.wikivoyage.org';
     return CONFIG.FALLBACK_HOST;
   }
 
+  function isWikidata() { return getPrimaryHost() === WD_HOST; }
+
   function getHosts() {
     var primary = getPrimaryHost();
+    if (primary === WD_HOST) return [CONFIG.FALLBACK_HOST]; // Wikidata mode: English Wikivoyage listings + Wikidata items
     return primary === CONFIG.FALLBACK_HOST ? [primary] : [primary, CONFIG.FALLBACK_HOST];
   }
 
@@ -1445,6 +1483,7 @@
   function queryWiki() {
     try {
       var w = (new URLSearchParams(window.location.search).get('wiki') || '').trim().toLowerCase();
+      if (w === WD_HOST) return WD_HOST;
       if (/^[a-z][a-z-]*$/.test(w)) w += '.wikivoyage.org';
       var m = HOST_RE.exec(w);
       return m ? m[1].toLowerCase() + '.wikivoyage.org' : '';
@@ -1735,7 +1774,9 @@
       var url = (params.url || '').trim();
       if (!/^https?:\/\//i.test(url)) url = '';
 
+      var wdId = /^Q\d+$/i.test((params.wikidata || '').trim()) ? params.wikidata.trim().toUpperCase() : '';
       results.push({
+        wikidata: wdId,
         id: host + '::' + pageTitle + '::' + norm.name + '::' + (approx ? 'approx' : lat.toFixed(4)) + '::' + tIdx,
         name: norm.name,
         rawName: rawName,
@@ -1944,7 +1985,133 @@
    * Primary edition first; whatever it lacks is filled in from the English Wikivoyage.
    * Resolves to { items, fallbackCount, notes }.
    */
+  /* ------------------------------------------------------------------
+   * Wikidata as a data source (?wiki=wikidata): the 300 nearest tourist objects with coordinates (types and their subclasses, 2 levels),
+   * with a thumbnail from Wikimedia Commons (P18) when there is one.
+   * ------------------------------------------------------------------ */
+
+  var WD_MAX_ITEMS = 300;
+  var WD_DO_TYPES = { Q483110: 1, Q43501: 1, Q194195: 1, Q24354: 1 }; // stadium, zoo, amusement park, theatre -> Do; all other types -> See
+  var WD_TYPES = ['Q33506', 'Q4989906', 'Q22698', 'Q16970', 'Q32815', 'Q2977', 'Q44539', 'Q5393308', 'Q570116', 'Q839954', 'Q16560', 'Q23413',
+    'Q179700', 'Q860861', 'Q1007870', 'Q2065736', 'Q1081138', 'Q39715', 'Q24354', 'Q483110', 'Q43501', 'Q194195'];
+
+  // All category chips stay available: Wikivoyage listings (Eat, Sleep, ...) are shown in Wikidata mode too
+  function updateChipsForSource() {
+    document.querySelectorAll('#wv-lb-filters .wv-lb-chip').forEach(function (c) { c.style.display = ''; });
+  }
+
+  function wdLabelLangs() {
+    var l = String(navigator.language || 'en').split('-')[0].toLowerCase();
+    return l === 'en' || !/^[a-z]{2,3}$/.test(l) ? 'en' : l + ',en';
+  }
+
+  function fetchWikidataItems(lat, lng, radiusKm) {
+    var q = 'SELECT ?item ?itemLabel ?itemDescription ?typeLabel ?coord ?img ?dist ?type WHERE {' +
+      ' { SELECT ?item (SAMPLE(?c) AS ?coord) (SAMPLE(?i) AS ?img) (SAMPLE(?t) AS ?type) (MIN(?d) AS ?dist) WHERE {' +
+      ' SERVICE wikibase:around { ?item wdt:P625 ?c . bd:serviceParam wikibase:center "Point(' + lng + ' ' + lat + ')"^^geo:wktLiteral .' +
+      ' bd:serviceParam wikibase:radius "' + radiusKm + '" . bd:serviceParam wikibase:distance ?d . }' +
+      ' VALUES ?t { ' + WD_TYPES.map(function (t) { return 'wd:' + t; }).join(' ') + ' }' +
+      ' { ?item wdt:P31 ?t } UNION { ?item wdt:P31/wdt:P279 ?t } UNION { ?item wdt:P31/wdt:P279/wdt:P279 ?t }' + // the type itself and its subclasses (2 levels)
+      ' OPTIONAL { ?item wdt:P18 ?i } } GROUP BY ?item ORDER BY ?dist LIMIT ' + WD_MAX_ITEMS + ' }' +
+      ' SERVICE wikibase:label { bd:serviceParam wikibase:language "' + wdLabelLangs() + '". } } ORDER BY ?dist';
+    return fetch('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(q))
+      .then(function (r) {
+        if (!r.ok) throw new Error('Wikidata Query Service HTTP ' + r.status + (r.status === 429 ? ' (too many requests, try again in a minute)' : ''));
+        return r.json();
+      })
+      .then(function (data) {
+        var items = [];
+        (data.results.bindings || []).forEach(function (b) {
+          var qid = b.item.value.split('/').pop();
+          var name = b.itemLabel && b.itemLabel.value;
+          var m = /^Point\(([-\d.eE]+) ([-\d.eE]+)\)$/.exec(b.coord.value);
+          if (!name || name === qid || !m) return; // unnamed items are not useful
+          var it = {
+            id: WD_HOST + '::' + qid, name: name, rawName: name,
+            category: WD_DO_TYPES[b.type.value.split('/').pop()] ? 'do' : 'see',
+            host: WD_HOST, article: qid, section: (b.typeLabel && b.typeLabel.value) || '',
+            lat: parseFloat(m[2]), lng: parseFloat(m[1]), approx: false,
+            distanceKm: parseFloat(b.dist.value) || 0,
+            address: '', phone: '', hours: '', url: '',
+            description: (b.itemDescription && b.itemDescription.value) || ''
+          };
+          if (b.img) setCommonsThumb(it, b.img.value);
+          items.push(it);
+        });
+        var notes = data.results.bindings.length >= WD_MAX_ITEMS ? ['The nearest ' + WD_MAX_ITEMS + ' items are shown.'] : [];
+        return { items: items, fallbackCount: 0, notes: notes };
+      });
+  }
+
+  function setCommonsThumb(it, fileValue) {
+    var file = String(fileValue || '').split('/Special:FilePath/')[1];
+    if (!file) return false;
+    it.thumb = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + file + '?width=300';
+    it.fileUrl = 'https://commons.wikimedia.org/wiki/File:' + file;
+    return true;
+  }
+
+  // Wikivoyage listings that name a Wikidata item (wikidata=Q...) get that item's photo (P18). Resolves to true when something was added.
+  function enrichThumbs(items, token) {
+    var ids = [], seen = {};
+    items.forEach(function (it) { if (it.wikidata && !it.thumb && !seen[it.wikidata]) { seen[it.wikidata] = true; ids.push(it.wikidata); } });
+    if (!ids.length) return Promise.resolve(false);
+    var jobs = [];
+    for (var i = 0; i < ids.length; i += 120) {
+      var q = 'SELECT ?item (SAMPLE(?i) AS ?img) WHERE { VALUES ?item { ' + ids.slice(i, i + 120).map(function (x) { return 'wd:' + x; }).join(' ') + ' } ?item wdt:P18 ?i } GROUP BY ?item';
+      jobs.push(fetch('https://query.wikidata.org/sparql?format=json&query=' + encodeURIComponent(q))
+        .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }));
+    }
+    return Promise.all(jobs).then(function (rs) {
+      if (token !== state.searchToken) return false;
+      var map = {}, added = false;
+      rs.forEach(function (d) { if (d) d.results.bindings.forEach(function (b) { map[b.item.value.split('/').pop()] = b.img.value; }); });
+      items.forEach(function (it) { if (it.wikidata && map[it.wikidata] && setCommonsThumb(it, map[it.wikidata])) added = true; });
+      return added;
+    });
+  }
+
+  // Shimmering placeholder cards while the places are loading
+  function skeletonHtml() {
+    var card = '<div class="wv-lb-card" aria-hidden="true">' +
+      '<div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:10px;"><div class="wv-lb-sk" style="height:16px;width:58%;"></div><div class="wv-lb-sk" style="height:16px;width:60px;border-radius:10px;"></div></div>' +
+      '<div class="wv-lb-sk" style="height:11px;width:42%;margin-bottom:10px;"></div>' +
+      '<div class="wv-lb-sk" style="height:70px;margin-bottom:10px;"></div>' +
+      '<div class="wv-lb-sk" style="height:11px;width:92%;margin-bottom:6px;"></div><div class="wv-lb-sk" style="height:11px;width:70%;margin-bottom:12px;"></div>' +
+      '<div style="display:flex;gap:8px;"><div class="wv-lb-sk" style="height:26px;width:96px;"></div><div class="wv-lb-sk" style="height:26px;width:104px;"></div></div></div>';
+    return '<div role="status" aria-busy="true" aria-label="Loading places" style="display:flex;flex-direction:column;gap:10px;">' + new Array(7).join(card) + '</div>';
+  }
+
+  function thumbHtml(item, maxH) {
+    if (!item.thumb) return '';
+    return '<a href="' + esc(item.fileUrl || item.thumb) + '" target="_blank" rel="noopener" title="Photo: Wikimedia Commons (open the file page for author and licence)">' +
+      '<img src="' + esc(item.thumb) + '" alt="" loading="lazy" style="display:block;width:100%;max-height:' + maxH + 'px;object-fit:cover;border-radius:6px;margin:6px 0;"></a>';
+  }
+
+  function srcLabel(item) { return item.host === WD_HOST ? 'Wikidata: ' : 'Guide: '; }
+  function openLabel(item) { return item.host === WD_HOST ? 'Open on Wikidata ↗' : 'Read guide ↗'; }
+
+  // Wikidata mode: English Wikivoyage listings + Wikidata tourist objects; Wikidata items whose ID a listing already uses are hidden
   function fetchNearbyListings(lat, lng, radiusKm, label) {
+    if (!isWikidata()) return fetchWikivoyageListings(lat, lng, radiusKm, label);
+    setStatus('Searching Wikivoyage and Wikidata within ' + radiusKm + ' km...', true);
+    function guard(name, p) {
+      return p.then(function (r) { return r; }, function (e) { return { items: [], fallbackCount: 0, notes: [name + ' could not be read (' + e.message + ').'], err: e }; });
+    }
+    return Promise.all([
+      guard('Wikivoyage', fetchWikivoyageListings(lat, lng, radiusKm, label)),
+      guard('Wikidata', fetchWikidataItems(lat, lng, radiusKm))
+    ]).then(function (rs) {
+      if (rs[0].err && rs[1].err) throw rs[1].err;
+      var used = {};
+      rs[0].items.forEach(function (it) { if (it.wikidata) used[it.wikidata] = true; });
+      var items = rs[0].items.concat(rs[1].items.filter(function (it) { return !used[it.article]; }));
+      items.sort(function (a, b) { return a.distanceKm - b.distanceKm; });
+      return { items: items, fallbackCount: 0, notes: rs[0].notes.concat(rs[1].notes) };
+    });
+  }
+
+  function fetchWikivoyageListings(lat, lng, radiusKm, label) {
     var hosts = getHosts();
     var primary = hosts[0];
     setStatus('Searching Wikivoyage articles and listings within ' + radiusKm + ' km...', true);
@@ -2081,13 +2248,14 @@
   }
 
   function itemUrl(item) {
+    if (item.host === WD_HOST) return 'https://www.wikidata.org/wiki/' + encodeURIComponent(item.article);
     return articleUrl(itemHost(item), item.article);
   }
 
   // " • from the English Wikivoyage" when an item does not come from the edition that is being browsed
   function editionTag(item) {
     var h = itemHost(item);
-    if (h === state.primaryHost) return '';
+    if (h === state.primaryHost || h === WD_HOST || state.primaryHost === WD_HOST) return '';
     return ' • ' + languageName(hostLang(h)) + ' Wikivoyage (fallback)';
   }
 
@@ -2109,6 +2277,7 @@
       ? 'Showing ' + total + ' places'
       : 'Showing ' + filteredCount + ' of ' + total + ' places') +
       ' around ' + state.center.label + ' (' + state.radiusKm + ' km radius).';
+    if (isWikidata()) s += ' Source: English Wikivoyage + Wikidata (CC0) tourist objects.';
     if (state.fallbackCount) {
       var hosts = getHosts();
       s += ' ' + state.fallbackCount + ' come from the English Wikivoyage because ' + languageName(hostLang(hosts[0])) + ' articles are missing.';
@@ -2646,6 +2815,7 @@
         '<div style="min-width:210px;font-family:sans-serif;">',
         '<div style="font-size:11px;font-weight:700;color:' + catInfo.color + ';text-transform:uppercase;">' + catInfo.icon + ' ' + catInfo.label + '</div>',
         '<div style="font-weight:700;font-size:14px;margin:2px 0;">' + esc(item.name) + '</div>',
+        thumbHtml(item, 110),
         '<div style="font-size:12px;color:#54595d;margin-bottom:6px;">' + item.distanceKm.toFixed(1) + ' km • <a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(item.article) + '</a>' + esc(editionTag(item)) + '</div>',
         item.approx ? '<div style="font-size:11px;color:#9a5b00;margin-bottom:6px;">≈ Approximate location (this listing has no coordinates, so the article\'s centre is used)</div>' : '',
         item.phone ? '<div style="font-size:12px;margin-bottom:4px;">☏ ' + esc(item.phone) + '</div>' : '',
@@ -2699,7 +2869,7 @@
           '<div style="font-weight:700;font-size:14px;margin:2px 0;">' + esc(item.name) + '</div>' +
           (item.custom
             ? '<div style="font-size:12px;color:#54595d;">' + (item.area ? esc(item.area) + '<br>' : '') + item.lat.toFixed(5) + ', ' + item.lng.toFixed(5) + '</div>'
-            : '<div style="font-size:12px;color:#54595d;margin-bottom:6px;">Guide: <a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(item.article) + '</a></div>' +
+            : thumbHtml(item, 110) + '<div style="font-size:12px;color:#54595d;margin-bottom:6px;">' + srcLabel(item) + '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(item.article) + '</a></div>' +
               '<a href="' + esc(url) + '" target="_blank" rel="noopener" style="display:inline-block;padding:4px 9px;background:' + color + ';color:#fff;border-radius:4px;text-decoration:none;font-size:12px;font-weight:600;">Open article ↗</a>') +
         '</div>';
 
@@ -2777,6 +2947,7 @@
       updateClearButtonVisibility();
     }
     state.searchToken++;
+    state.loading = false;
     if (userMarker) { userMarker.remove(); userMarker = null; }
     state.center = null;
     state.items = [];
@@ -3060,7 +3231,7 @@
 
         var metaHtml = item.custom
           ? (item.area ? esc(item.area) : (item.areaPending ? '<em>Finding area…</em>' : 'Area unknown')) + ' • ' + item.lat.toFixed(5) + ', ' + item.lng.toFixed(5)
-          : 'Guide: ' + esc(item.article) + esc(editionTag(item)) + (item.approx ? ' • ≈ approximate location' : '');
+          : srcLabel(item) + esc(item.article) + esc(editionTag(item)) + (item.approx ? ' • ≈ approximate location' : '');
 
         card.innerHTML =
           '<div class="wv-lb-card-header">' +
@@ -3072,12 +3243,12 @@
             '<span class="wv-lb-badge" style="background:' + catInfo.color + ';">' + catInfo.icon + ' ' + catInfo.label + '</span>' +
           '</div>' +
           '<div class="wv-lb-card-meta">' + metaHtml + '</div>' +
-          (item.custom ? '' : buildDetailsHtml(item)) +
+          (item.custom ? '' : thumbHtml(item, 120) + buildDetailsHtml(item)) +
           (!item.custom && item.description ? '<div class="wv-lb-card-desc">' + esc(item.description) + '</div>' : '') +
           '<div class="wv-lb-card-actions">' +
             '<button type="button" class="wv-lb-card-btn btn-zoom">📍 Focus stop #' + stopNo + '</button>' +
             '<button type="button" class="wv-lb-card-btn saved btn-remove">✕ Remove</button>' +
-            (item.custom ? '' : '<a class="wv-lb-card-btn" href="' + esc(url) + '" target="_blank" rel="noopener">Read guide ↗</a>') +
+            (item.custom ? '' : '<a class="wv-lb-card-btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + openLabel(item) + '</a>') +
           '</div>';
 
         card.querySelector('.btn-zoom').addEventListener('click', function () {
@@ -3124,6 +3295,13 @@
     // 3. SEARCH RESULTS TAB — PLACES AROUND THE SELECTED CITY
     setExploreControlsVisible(true);
 
+    if (state.loading && !state.items.length) {
+      renderExploreMarkers([]);
+      updateFilterCount(0, 0);
+      listEl.innerHTML = skeletonHtml();
+      return;
+    }
+
     var filteredItems = state.items.filter(function (item) {
       return (state.activeCategory === 'all' || item.category === state.activeCategory) &&
         itemMatchesFilter(item, state.filterText);
@@ -3150,7 +3328,7 @@
       var card = document.createElement('div');
       card.className = 'wv-lb-card';
 
-      var metaText = item.distanceKm.toFixed(1) + ' km • Guide: ' + item.article;
+      var metaText = item.distanceKm.toFixed(1) + ' km • ' + srcLabel(item) + item.article;
       if (item.section && item.category !== 'article') metaText += ' › ' + item.section;
       metaText += editionTag(item);
       if (item.approx) metaText += ' • ≈ approximate location';
@@ -3161,12 +3339,13 @@
           '<span class="wv-lb-badge" style="background:' + catInfo.color + ';">' + catInfo.icon + ' ' + catInfo.label + '</span>' +
         '</div>' +
         '<div class="wv-lb-card-meta">' + esc(metaText) + '</div>' +
+        thumbHtml(item, 140) +
         buildDetailsHtml(item) +
         (item.description ? '<div class="wv-lb-card-desc">' + esc(item.description) + '</div>' : '') +
         '<div class="wv-lb-card-actions">' +
           '<button type="button" class="wv-lb-card-btn btn-zoom">📍 Show on map</button>' +
           '<button type="button" class="wv-lb-card-btn btn-save ' + (saved ? 'saved' : '') + '">' + (saved ? '✓ Added' : '+ Add to plan') + '</button>' +
-          '<a class="wv-lb-card-btn" href="' + esc(url) + '" target="_blank" rel="noopener">Read guide ↗</a>' +
+          '<a class="wv-lb-card-btn" href="' + esc(url) + '" target="_blank" rel="noopener">' + openLabel(item) + '</a>' +
         '</div>';
 
       card.querySelector('.btn-zoom').addEventListener('click', function () {
@@ -3203,6 +3382,7 @@
     state.items = [];
     state.fallbackCount = 0;
     state.notes = [];
+    state.loading = true;
     fitRadius(lat, lng, state.radiusKm);
     renderCurrentView();
     syncUrl();
@@ -3211,14 +3391,23 @@
     fetchNearbyListings(lat, lng, state.radiusKm, label)
       .then(function (res) {
         if (token !== state.searchToken) return; // a newer search has started
+        state.loading = false;
         state.items = res.items;
         state.fallbackCount = res.fallbackCount;
         state.notes = res.notes;
         setStatus(res.items.length ? exploreStatus() : 'No Wikivoyage places found within ' + state.radiusKm + ' km of ' + label + '. Try a bigger radius or search a nearby city.', false);
         if (state.activeTab === 'explore') renderCurrentView();
+        enrichThumbs(res.items, token).then(function (changed) {
+          if (!changed || token !== state.searchToken || state.activeTab !== 'explore') return;
+          var le = document.getElementById('wv-lb-list'), top = le ? le.scrollTop : 0;
+          renderCurrentView();
+          if (le) le.scrollTop = top;
+        });
       })
       .catch(function (err) {
         if (token !== state.searchToken) return;
+        state.loading = false;
+        renderCurrentView();
         setStatus('Failed to load data from the Wikimedia API (' + err.message + ').', false);
       });
   }
@@ -3307,6 +3496,7 @@
               '<option value="5">5 km</option>' +
               '<option value="10" selected>10 km (default)</option>' +
             '</select>' +
+            '<div id="wv-lb-source-slot" class="wv-lb-source"></div>' + // the demo page moves its data-source menu in here
           '</div>' +
         '</div>' +
         '<div class="wv-lb-body">' +
@@ -3460,6 +3650,7 @@
     if (sim) {
       sim.addEventListener('change', function () {
         state.primaryHost = getHosts()[0];
+        updateChipsForSource();
         if (state.center) executeSearchAt(state.center.lat, state.center.lng, state.center.label, true);
         else syncUrl();
       });
@@ -3590,8 +3781,58 @@
     }
   }
 
+  // Thumbnail -> JPEG data URL for the PDF (null when it cannot be loaded; Commons images allow cross-origin use)
+  function loadThumbData(url) {
+    return new Promise(function (resolve) {
+      var img = new Image(), done = false;
+      function end(v) { if (!done) { done = true; resolve(v); } }
+      setTimeout(function () { end(null); }, 8000);
+      img.crossOrigin = 'anonymous';
+      img.onload = function () {
+        try {
+          var c = document.createElement('canvas');
+          c.width = img.naturalWidth; c.height = img.naturalHeight;
+          var x = c.getContext('2d');
+          x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0);
+          end({ data: c.toDataURL('image/jpeg', 0.8), w: c.width, h: c.height });
+        } catch (e) { end(null); }
+      };
+      img.onerror = function () { end(null); };
+      img.src = url;
+    });
+  }
+
   async function buildPdf() {
     var groups = dayGroups(), plan = state.tripPlan.slice();
+    var thumbs = {};
+    // Direct upload.wikimedia.org thumbnail URLs from the Commons API (the Special:FilePath redirect has no CORS headers)
+    var withFile = plan.filter(function (it) { return it.thumb && it.fileUrl; });
+    var directUrl = {};
+    try {
+      for (var c0 = 0; c0 < withFile.length; c0 += 50) {
+        var chunk = withFile.slice(c0, c0 + 50);
+        var titles = chunk.map(function (it) { return 'File:' + decodeURIComponent(it.fileUrl.split('/File:')[1] || ''); });
+        var res = await fetch('https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=url&iiurlwidth=160&redirects=1&format=json&origin=*&titles=' + encodeURIComponent(titles.join('|')));
+        var data = await res.json(), q = data.query || {}, alias = {};
+        (q.normalized || []).forEach(function (n) { alias[n.from] = n.to; });
+        (q.redirects || []).forEach(function (r) { alias[r.from] = r.to; });
+        var byTitle = {};
+        Object.keys(q.pages || {}).forEach(function (k) {
+          var pg = q.pages[k];
+          if (pg.imageinfo && pg.imageinfo[0]) byTitle[pg.title] = pg.imageinfo[0].thumburl || pg.imageinfo[0].url;
+        });
+        chunk.forEach(function (it, i) {
+          var t = titles[i];
+          t = alias[alias[t] || t] || alias[t] || t;
+          if (byTitle[t]) directUrl[it.id] = byTitle[t];
+        });
+      }
+    } catch (e) { if (window.console) console.warn('PDF thumbnails skipped:', e); }
+    await Promise.all(Object.keys(directUrl).map(function (id) {
+      return loadThumbData(directUrl[id]).then(function (d) { if (d) thumbs[id] = d; });
+    }));
+    var hasWd = plan.some(function (it) { return it.host === WD_HOST; });
+    var hasWv = plan.some(function (it) { return it.host !== WD_HOST; });
     var C = PDF_C;
     var doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
     var W = doc.internal.pageSize.width, H = doc.internal.pageSize.height, M = 14;
@@ -3629,7 +3870,9 @@
         var meta = it.custom ? ['Custom', it.area, it.lat.toFixed(5) + ', ' + it.lng.toFixed(5)].filter(Boolean).join(' · ') : [cat.label, it.section, it.article].filter(Boolean).join(' · ');
         var details = [it.address && it.category !== 'article' ? it.address : '', it.phone, it.hours, it.description ? it.description.slice(0, 220) + (it.description.length > 220 ? '…' : '') : ''].filter(Boolean).join('\n');
         var next = k < g.length - 1 ? formatKm(getDistanceKm(it.lat, it.lng, g[k + 1].lat, g[k + 1].lng)) + ' km' : '';
-        body.push([String(k + 1), it.name + '\n' + meta, details, next]);
+        var place = it.name + '\n' + meta;
+        if (thumbs[it.id]) place = { content: place, styles: { cellPadding: { top: 2.4, right: 20, bottom: 2.4, left: 2.4 }, minCellHeight: 19 } };
+        body.push([String(k + 1), place, details, next]);
         rowItems.push(it);
       });
     });
@@ -3653,6 +3896,11 @@
         if (h.column.index === 1) {
           var it = rowItems[h.row.index];
           if (it && !it.custom) doc.link(h.cell.x, h.cell.y, h.cell.width, h.cell.height, { url: itemUrl(it) });
+          var th = it && thumbs[it.id];
+          if (th) {
+            var k0 = Math.min(16 / th.w, 16 / th.h), iw = th.w * k0, ih = th.h * k0;
+            doc.addImage(th.data, 'JPEG', h.cell.x + h.cell.width - 18 + (16 - iw) / 2, h.cell.y + 1.5 + (16 - ih) / 2, iw, ih);
+          }
         }
       }
     });
@@ -3661,11 +3909,11 @@
     for (var p = 1; p <= n; p++) {
       doc.setPage(p);
       fnt('normal', 8); txt(C.muted); doc.setDrawColor.apply(doc, C.line); doc.line(M, H - 13, W - M, H - 13);
-      doc.text('Made with Megacity · data: Wikivoyage (CC BY-SA 4.0)', M, H - 9);
+      doc.text('Made with Megacity · data: ' + (hasWv || !hasWd ? 'Wikivoyage (CC BY-SA 4.0)' : '') + (hasWv && hasWd ? ', ' : '') + (hasWd ? 'Wikidata (CC0) · photos: Wikimedia Commons' : ''), M, H - 9);
       doc.text('Page ' + p + ' of ' + n, W - M, H - 9, { align: 'right' });
       fnt('normal', 7.6);
       var cxp = M;
-      [['Megacity', 'https://en.wikivoyage.org/wiki/User:Affandy_Murad/Megacity'], [' · ', null], ['Affandy Murad', 'https://meta.wikimedia.org/wiki/User:Affandy_Murad']].forEach(function (part) {
+      [['Megacity', 'https://affandymurad.github.io/megacity/'], [' · ', null], ['Affandy Murad', 'https://meta.wikimedia.org/wiki/User:Affandy_Murad']].forEach(function (part) {
         var w0 = doc.getTextWidth(part[0]);
         txt(part[1] ? C.brand : C.muted);
         doc.text(part[0], cxp, H - 4.6);
@@ -3775,6 +4023,7 @@
 
     // Category and text filter from the query
     if (Q.cat) { state.activeCategory = Q.cat; setChipActive(Q.cat); }
+    updateChipsForSource();
     if (Q.filter) {
       state.filterText = Q.filter;
       var fi = document.getElementById('wv-lb-filter-input');
@@ -3827,6 +4076,16 @@
   }
   if (window.mw && mw.hook) mw.hook('wikipage.content').add(init); // wiki page (re)rendered, e.g. live preview
 })(window, document);
+  </script>
+  <script>
+  // Put the data-source menu next to the radius menu (inside the Megacity toolbar)
+  (function () {
+    function move() {
+      var slot = document.getElementById('wv-lb-source-slot'), sw = document.querySelector('.wiki-switcher');
+      if (slot && sw && !slot.contains(sw)) slot.appendChild(sw);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', move); else move();
+  })();
   </script>
 </body>
 </html>
