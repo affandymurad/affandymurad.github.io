@@ -522,6 +522,7 @@
       var sel = document.getElementById('sim-wiki-domain');
       function langOf(v) { return v === 'wikidata' ? 'en' : v.split('.')[0]; }
       if (sel) sel.addEventListener('change', function () { show(langOf(sel.value)); });
+      if (sel) sel.addEventListener('mgsync', function () { show(langOf(sel.value)); });
       // Guide language: ?wiki=... > the saved choice > the browser language (English where there is no such edition)
       try {
         var prefs = {}; try { prefs = JSON.parse(localStorage.getItem('megacity_prefs_v1') || '{}') || {}; } catch (e) {}
@@ -595,6 +596,7 @@
     btn.addEventListener('click', function (e) { e.stopPropagation(); wrap.classList.toggle('open'); });
     document.addEventListener('click', function () { wrap.classList.remove('open'); });
     sel.addEventListener('change', paint);
+    sel.addEventListener('mgsync', paint);
     wrap.appendChild(btn); wrap.appendChild(list);
     sel.style.display = 'none';
     sel.parentNode.insertBefore(wrap, sel.nextSibling);
@@ -1732,10 +1734,51 @@
 
   // The edition to read first. Order: demo selector (#sim-wiki-domain) > data-wiki-host on the root div >
   // the wiki the script is running on > English.
+  var geoHostOverride = ''; // set by "Near me": the guide edition of the country the user is in
+
+  // Country (ISO code) -> Wikivoyage edition. Countries that are not listed use the English edition.
+  var COUNTRY_EDITION = (function () {
+    var m = {}, add = function (ed, codes) { codes.split(' ').forEach(function (c) { m[c] = ed; }); };
+    add('id', 'id'); add('de', 'de at li'); add('fr', 'fr lu mc'); add('it', 'it sm va'); add('nl', 'nl sr'); add('pt', 'pt br ao mz cv');
+    add('es', 'es mx ar co cl pe ve ec bo py uy cr pa gt hn ni do cu gq'); add('ru', 'ru by'); add('zh', 'cn tw hk mo');
+    add('ja', 'jp'); add('sv', 'se'); add('he', 'il'); add('bn', 'bd');
+    return m;
+  })();
+
+  // Which country is this point in? (Nominatim, country level only.) Resolves to an edition code, or '' when unknown.
+  function detectEditionAt(lat, lng) {
+    return new Promise(function (resolve) {
+      var done = false, finish = function (v) { if (!done) { done = true; resolve(v); } };
+      setTimeout(function () { finish(''); }, 4000);
+      fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=3&addressdetails=1&accept-language=en&lat=' + encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lng))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          var cc = j && j.address && j.address.country_code ? String(j.address.country_code).toLowerCase() : '';
+          finish(cc ? (COUNTRY_EDITION[cc] || 'en') : '');
+        })
+        .catch(function () { finish(''); });
+    });
+  }
+
+  function useEdition(ed) {
+    if (!ed) return;
+    var host = ed + '.wikivoyage.org', sel = document.getElementById('sim-wiki-domain');
+    if (sel) {
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === host) { sel.selectedIndex = i; try { sel.dispatchEvent(new Event('mgsync')); } catch (e) {} break; }
+      }
+    } else {
+      geoHostOverride = host;
+    }
+    state.primaryHost = getHosts()[0];
+    updateChipsForSource();
+  }
+
   function getPrimaryHost() {
     var sel = document.getElementById('sim-wiki-domain');
     var m;
     if (sel && sel.value && (m = HOST_RE.exec(sel.value))) return m[1].toLowerCase() + '.wikivoyage.org';
+    if (geoHostOverride) return geoHostOverride;
     var qw = queryWiki();
     if (qw) return qw;
     var root = document.getElementById(ROOT_ID);
@@ -3842,7 +3885,8 @@
       inputEl.value = 'My Location';
       updateClearButtonVisibility();
       showUserMarker(lat, lng);
-      executeSearchAt(lat, lng, 'My Location');
+      // The guide edition follows the country the user is in (English where that country has no edition of its own)
+      detectEditionAt(lat, lng).then(function (ed) { useEdition(ed); executeSearchAt(lat, lng, 'My Location'); });
     }
     // Quick network/Wi-Fi fix first (works indoors and on desktops); GPS-accurate fix as a second attempt
     navigator.geolocation.getCurrentPosition(ok, function (err1) {
@@ -4096,6 +4140,7 @@
     var sim = document.getElementById('sim-wiki-domain');
     if (sim) {
       sim.addEventListener('change', function () {
+        geoHostOverride = '';
         state.primaryHost = getHosts()[0];
         updateChipsForSource();
         if (state.center) executeSearchAt(state.center.lat, state.center.lng, state.center.label, true);
