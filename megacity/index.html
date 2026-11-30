@@ -902,6 +902,13 @@
     "  border-bottom: 1px solid #eaecf0;",
     "}",
     ".wv-lb-filters::-webkit-scrollbar { display: none; }",
+    ".wv-lb-chip-arr { display: none; position: sticky; z-index: 3; flex: none; width: 0; align-self: stretch; }",
+    ".wv-lb-chip-arr.l { left: 0; } .wv-lb-chip-arr.r { right: 0; }",
+    ".wv-lb-chip-arr button { position: absolute; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; padding: 0; border: 1px solid #a2a9b1; border-radius: 50%; background: #fff; color: #202122; font-size: 16px; line-height: 1; cursor: pointer; box-shadow: 0 1px 5px rgba(0,0,0,0.3); }",
+    ".wv-lb-chip-arr.l button { left: 0; } .wv-lb-chip-arr.r button { right: 0; }",
+    ".wv-lb-chip-arr button:hover { background: #eaf3ff; border-color: #3366cc; }",
+    ".wv-lb-chip-arr.show { display: block; }",
+    "@media (hover: none) { .wv-lb-chip-arr.show { display: none; } }",
     ".wv-lb-chip { flex: none; }",
     ".wv-lb-chip {",
     "  padding: 4px 10px;",
@@ -2075,6 +2082,44 @@
     });
     revealActiveChip();
     var fe = document.getElementById('wv-lb-filters');
+  }
+
+  // Mouse users: wheel scrolls the chip row sideways, and ‹ › buttons appear when chips are cut off
+  function setupChipScroll() {
+    var fe = document.getElementById('wv-lb-filters');
+    if (!fe) return;
+    var L = document.createElement('div'), R = document.createElement('div');
+    L.className = 'wv-lb-chip-arr l'; R.className = 'wv-lb-chip-arr r';
+    L.innerHTML = '<button type="button" aria-label="Scroll left">‹</button>';
+    R.innerHTML = '<button type="button" aria-label="Scroll right">›</button>';
+    function step(d) { fe.scrollBy({ left: d * Math.max(120, fe.clientWidth * 0.7), behavior: 'smooth' }); }
+    L.firstChild.addEventListener('click', function () { step(-1); });
+    R.firstChild.addEventListener('click', function () { step(1); });
+    function update() {
+      var can = fe.scrollWidth > fe.clientWidth + 2;
+      L.classList.toggle('show', can && fe.scrollLeft > 2);
+      R.classList.toggle('show', can && fe.scrollLeft + fe.clientWidth < fe.scrollWidth - 2);
+    }
+    function ensure() {
+      if (L.parentNode !== fe) fe.insertBefore(L, fe.firstChild);
+      if (R.parentNode !== fe || R !== fe.lastChild) fe.appendChild(R);
+      update();
+    }
+    fe.addEventListener('scroll', update);
+    fe.addEventListener('wheel', function (e) {
+      if (fe.scrollWidth <= fe.clientWidth || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      var max = fe.scrollWidth - fe.clientWidth;
+      if ((e.deltaY < 0 && fe.scrollLeft <= 0) || (e.deltaY > 0 && fe.scrollLeft >= max - 1)) return;
+      e.preventDefault();
+      fe.scrollLeft += e.deltaY;
+    }, { passive: false });
+    window.addEventListener('resize', update);
+    if (window.MutationObserver) {
+      new MutationObserver(function () {
+        if (L.parentNode !== fe || R.parentNode !== fe || R !== fe.lastChild) ensure(); else update();
+      }).observe(fe, { childList: true, attributes: true, attributeFilter: ['style', 'class'] });
+    }
+    ensure();
   }
 
   function toggleMoreChips() {
@@ -4581,6 +4626,7 @@
     var clearBtn = document.getElementById('wv-lb-clear-btn');
     var filtersEl = document.getElementById('wv-lb-filters');
     var filterInput = document.getElementById('wv-lb-filter-input');
+    setupChipScroll();
 
     try {
       var appNode = document.getElementById('wv-lb-app');
