@@ -690,10 +690,7 @@
     FALLBACK_HOST: 'en.wikivoyage.org',
     MAPLIBRE_VERSION: '5.24.1',
     STYLE_URL: 'https://tiles.openfreemap.org/styles/positron',
-    DEM_TILES: 'https://tiles.mapterhorn.com/{z}/{x}/{y}.webp', // Terrarium-encoded, CORS-enabled, 512px tiles up to z12
-    DEM_MAXZOOM: 12,
     ROUTING: 'https://routing.openstreetmap.de/', // OSRM with foot / bike / car profiles (CORS-enabled, fair use)
-    CONTOUR_JS: ['https://unpkg.com/maplibre-contour@0.1.0/dist/index.min.js', 'https://cdn.jsdelivr.net/npm/maplibre-contour@0.1.0/dist/index.min.js'],
   };
 
   var CSS = [
@@ -818,9 +815,7 @@
     ".wv-lb-radio { display: flex; align-items: center; gap: 6px; cursor: pointer; }",
     ".wv-lb-filters.collapsed .wv-lb-chip-more { display: none; }",
     ".wv-lb-chip-toggle { border-style: dashed; }",
-    ".wv-lb-layers.collapsed button[data-layer]:not([data-layer=\"walk\"]) { display: none; }",
     "#wv-lb-app:not(.wv-lb-t-planner) .wv-lb-layers button[data-layer=\"walk\"] { display: none !important; }",
-    ".wv-lb-layers-toggle { cursor: pointer; }",
     ".wv-lb-layers-row { display: flex; gap: 4px; justify-content: flex-end; flex-wrap: wrap; }",
     ".wv-lb-controls {",
     "  display: flex;",
@@ -3232,9 +3227,9 @@
 
 
   /* ------------------------------------------------------------------
-   * Extra map layers: 3D terrain, contour lines, walking route
+   * Extra map layers: 3D buildings, walking route
    * ------------------------------------------------------------------ */
-  var layerState = { terrain: false, demProto: false, contour: false, buildings: false, walk: false, demReady: false, contourReady: false, trailTimer: null, trailReq: 0 };
+  var layerState = { buildings: false, walk: false, trailTimer: null, trailReq: 0 };
 
   function layerStatus(t) {
     var el = document.getElementById('wv-lb-lstat');
@@ -3249,26 +3244,6 @@
 
   function initExtraLayers(map) {
     try {
-      // MapLibre decodes every raster tile as 'image/png', which Safari rejects for WebP data (InvalidStateError on
-      // createImageBitmap). This protocol fetches the WebP tile, decodes it with its real type and hands MapLibre a PNG.
-      if (!layerState.demProto) {
-        window.maplibregl.addProtocol('mhdem', function (params, ac) {
-          var u = CONFIG.DEM_TILES.replace('{z}/{x}/{y}', params.url.replace('mhdem://', ''));
-          return fetch(u, { signal: ac && ac.signal }).then(function (r) { if (!r.ok) throw new Error('DEM HTTP ' + r.status); return r.blob(); })
-            .then(function (b) { return createImageBitmap(b); })
-            .then(function (bmp) {
-              var c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height;
-              c.getContext('2d').drawImage(bmp, 0, 0);
-              return new Promise(function (res, rej) { c.toBlob(function (png) { png ? png.arrayBuffer().then(res, rej) : rej(new Error('toBlob failed')); }, 'image/png'); });
-            }).then(function (buf) { return { data: buf }; });
-        });
-        layerState.demProto = true;
-      }
-      var demDef = { type: 'raster-dem', tiles: ['mhdem://{z}/{x}/{y}'], encoding: 'terrarium', tileSize: 512, maxzoom: CONFIG.DEM_MAXZOOM };
-      map.addSource('dem', Object.assign({ attribution: '<a href="https://mapterhorn.com/attribution" target="_blank" rel="noopener">© Mapterhorn</a>' }, demDef));
-      map.addSource('dem-terrain', demDef); // separate source for 3D terrain (avoids the hillshade/terrain warning)
-      map.addLayer({ id: 'hillshade', type: 'hillshade', source: 'dem', layout: { visibility: 'none' }, paint: { 'hillshade-exaggeration': 0.45, 'hillshade-shadow-color': '#44403c' } }, firstSymbolLayer(map));
-      layerState.demReady = true;
       map.addSource('roadroute', { type: 'geojson', data: state.geo.roadroute || EMPTY_FC });
       map.addLayer({ id: 'roadroute-casing', type: 'line', source: 'roadroute', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#fff', 'line-width': 7, 'line-opacity': 0.9 } }, 'route-line');
       map.addLayer({ id: 'roadroute-line', type: 'line', source: 'roadroute', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['coalesce', ['get', 'color'], '#d97706'], 'line-width': 4 } }, 'route-line');
@@ -3279,66 +3254,6 @@
             'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 6], 'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0] } }, 'route-line');
       }
     } catch (e) { if (window.console) console.warn('extra layers:', e); }
-  }
-
-  function toggleTerrain(on) {
-    var map = state.map;
-    if (!map || !layerState.demReady) return false;
-    layerState.terrain = on;
-    map.setLayoutProperty('hillshade', 'visibility', on ? 'visible' : 'none');
-    if (on) map.setMaxPitch(80);
-    if (on) { map.setTerrain({ source: 'dem-terrain', exaggeration: 1.4 }); map.easeTo({ pitch: 60, duration: 800 }); }
-    else { map.setTerrain(null); if (!layerState.buildings) { map.setMaxPitch(0); map.easeTo({ pitch: 0, bearing: 0, duration: 600 }); } }
-    return true;
-  }
-
-  function ensureContour() {
-    if (layerState.contourReady) return Promise.resolve(true);
-    var map = state.map;
-    function build() {
-      var ml = window.mlcontour;
-      if (!ml || !ml.DemSource) return false;
-      var dem = new ml.DemSource({ url: CONFIG.DEM_TILES, encoding: 'terrarium', maxzoom: CONFIG.DEM_MAXZOOM, worker: true, cacheSize: 100 });
-      // maplibre-contour 0.1.0's setupMaplibre() registers callback-style handlers, which MapLibre 5 no longer accepts;
-      // register the promise-style (V4) handler directly.
-      if (typeof dem.contourProtocolV4 === 'function') window.maplibregl.addProtocol(dem.contourProtocolId, dem.contourProtocolV4);
-      else dem.setupMaplibre(window.maplibregl);
-      map.addSource('contours', {
-        type: 'vector', maxzoom: 14,
-        tiles: [dem.contourProtocolUrl({ thresholds: { 9: [200, 1000], 10: [100, 500], 11: [50, 200], 12: [20, 100], 13: [10, 50], 14: [5, 25] }, elevationKey: 'ele', levelKey: 'level', contourLayer: 'contours' })]
-      });
-      map.addLayer({ id: 'contour-lines', type: 'line', source: 'contours', 'source-layer': 'contours', layout: { visibility: 'none' },
-        paint: { 'line-color': '#8d6e4a', 'line-opacity': 0.6, 'line-width': ['match', ['get', 'level'], 1, 1.1, 0.5] } }, 'route-line');
-      if (!state.mapBasic) {
-        map.addLayer({ id: 'contour-labels', type: 'symbol', source: 'contours', 'source-layer': 'contours', filter: ['>', ['get', 'level'], 0],
-          layout: { 'symbol-placement': 'line', 'text-size': 10, 'text-field': ['concat', ['number-format', ['get', 'ele'], {}], ' m'], 'text-font': ['Noto Sans Regular'], visibility: 'none' },
-          paint: { 'text-halo-color': '#fff', 'text-halo-width': 1.2, 'text-color': '#6b4f2a' } });
-      }
-      layerState.contourReady = true;
-      return true;
-    }
-    if (window.mlcontour) return Promise.resolve(build());
-    var i = 0;
-    return (function next() {
-      if (i >= CONFIG.CONTOUR_JS.length) return Promise.resolve(false);
-      return loadScript(CONFIG.CONTOUR_JS[i++]).then(function () { return build() || next(); }, next);
-    })();
-  }
-
-  function toggleContour(on) {
-    layerState.contour = on;
-    var map = state.map;
-    if (!map) return Promise.resolve(false);
-    if (!on) {
-      ['contour-lines', 'contour-labels'].forEach(function (id) { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', 'none'); });
-      return Promise.resolve(true);
-    }
-    layerStatus('Loading contours…');
-    return ensureContour().then(function (ok) {
-      layerStatus(ok ? '' : 'Contours unavailable (CDN blocked)');
-      if (ok && layerState.contour) ['contour-lines', 'contour-labels'].forEach(function (id) { if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', 'visible'); });
-      return ok;
-    });
   }
 
   /* Route the trip plan along real roads/paths (OSRM). Legs that cannot be routed stay as dashed straight lines. */
@@ -3419,14 +3334,14 @@
       if (map.getZoom() + 1 < 15) map.easeTo({ zoom: 15, pitch: Math.max(map.getPitch(), 55), duration: 800 });
       else map.easeTo({ pitch: Math.max(map.getPitch(), 55), duration: 600 });
       map.setMaxPitch(80);
-    } else if (!layerState.terrain) { map.setMaxPitch(0); map.easeTo({ pitch: 0, bearing: 0, duration: 500 }); }
+    } else { map.setMaxPitch(0); map.easeTo({ pitch: 0, bearing: 0, duration: 500 }); }
     return true;
   }
 
   function wireLayerControls() {
     var box = document.getElementById('wv-lb-layers');
     if (!box) return;
-    var fns = { terrain: toggleTerrain, buildings: toggleBuildings, contour: toggleContour, walk: toggleWalk };
+    var fns = { buildings: toggleBuildings, walk: toggleWalk };
     box.addEventListener('click', function (ev) {
       var b = ev.target.closest && ev.target.closest('button[data-layer]');
       if (!b) return;
@@ -4599,15 +4514,12 @@
             '<div id="wv-lb-map"></div>' +
             '<button type="button" class="wv-lb-collapse" id="wv-lb-collapse" title="Hide the list" aria-label="Hide the list" aria-expanded="true"><span class="wv-lb-arr">‹</span></button>' +
             '<div class="wv-lb-map-legend" id="wv-lb-map-legend"></div>' +
-            '<div class="wv-lb-layers collapsed" id="wv-lb-layers">' +
+            '<div class="wv-lb-layers" id="wv-lb-layers">' +
               '<div class="wv-lb-layers-row">' +
               '<button type="button" data-layer="walk" title="Show the Trip Planner route along walkable roads and paths. Off: dashed straight lines between stops. Legs without a road link stay dashed.">🚶 Walk</button>' +
-              '<button type="button" class="wv-lb-layers-toggle" id="wv-lb-layers-toggle" aria-expanded="false" title="Map layers: walking route, 3D terrain, contours, 3D buildings">🗺️ Layers</button>' +
+              '<button type="button" data-layer="buildings" title="3D buildings (zoom in to a city)">🏢 Buildings 3D</button>' +
               '<button type="button" class="wv-lb-wl-btn" id="wv-lb-wl-btn" aria-haspopup="dialog" title="Wikilokal: Wikipedia articles, Commons photos and Wikivoyage guides around this area">🧭 Wikilokal</button>' +
               '</div>' +
-              '<button type="button" data-layer="terrain" title="3D terrain + hillshade (drag with right mouse / two fingers to tilt)">⛰️ 3D</button>' +
-              '<button type="button" data-layer="contour" title="Contour lines">〰️ Contour</button>' +
-              '<button type="button" data-layer="buildings" title="3D buildings (zoom in to a city)">🏢 Buildings 3D</button>' +
               '<div class="wv-lb-lstat" id="wv-lb-lstat" style="display:none;"></div>' +
             '</div>' +
             '<div class="wv-lb-pincard" id="wv-lb-pincard" hidden></div>' +
@@ -4669,10 +4581,6 @@
         if (state.center) executeSearchAt(state.center.lat, state.center.lng, state.center.label, true);
         else syncUrl();
       });
-    });
-    document.getElementById('wv-lb-layers-toggle').addEventListener('click', function () {
-      var box = document.getElementById('wv-lb-layers'), c = box.classList.toggle('collapsed');
-      this.setAttribute('aria-expanded', String(!c));
     });
     var sortSel = document.getElementById('wv-lb-sort');
     sortSel.value = state.sort;
