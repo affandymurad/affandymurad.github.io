@@ -769,6 +769,18 @@
             line-height: 1.55;
         }
 
+        .project-thumb {
+            float: right;
+            width: 148px;
+            height: auto;
+            aspect-ratio: 340 / 298;
+            object-fit: cover;
+            margin: 2px 0 10px 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-hairline);
+            background: var(--bg-subtle);
+        }
+
         .project-links {
             display: flex;
             flex-wrap: wrap;
@@ -799,6 +811,13 @@
             width: 16px;
             height: 16px;
             border-radius: 2px;
+        }
+
+        .wa-chips .link-chip img {
+            width: 20px;
+            height: 14px;
+            object-fit: cover;
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14);
         }
 
         /* Calendar picker: country dropdown with search + one photo button */
@@ -2051,6 +2070,105 @@
         /* ==========================================================================
            10. RESPONSIVE BREAKPOINTS
            ========================================================================== */
+        /* Wikikoran: edition chips + read button */
+        .wk-edition { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; }
+        .wk-chips { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+        .wk-chip { padding: 5px 11px 5px 8px; font-size: 0.8rem; cursor: pointer; gap: 7px; }
+        .wk-chip .cp-flag { width: 18px; height: 13px; border-radius: 2px; }
+        .wk-chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+        .wk-chip.active:hover { background: var(--accent); color: #FFFFFF; }
+
+        /* Translate widget in the navbar */
+        .navbar { position: relative; }
+
+        .tr-fab { position: static; display: flex; align-items: center; gap: 6px; }
+
+        .tr-pop .cp-go[hidden] { display: none; }
+
+        .tr-flag {
+            height: 36px;
+            max-width: 170px;
+            padding: 0 10px 0 9px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            border-radius: 10px;
+            background: var(--accent-soft);
+            border: 1px solid var(--accent);
+            color: var(--accent-text);
+            font-size: 0.8rem;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+        }
+
+        .tr-flag[hidden] { display: none; }
+        .tr-flag:hover { background: var(--accent); color: #FFFFFF; }
+        .tr-flag:active { transform: scale(0.96); }
+        .tr-flag img { width: 20px; height: 14px; border-radius: 2px; object-fit: cover; flex: none; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14); }
+        .tr-flag-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+        .tr-flag-x { flex: none; opacity: 0.75; }
+
+        @media (max-width: 520px) {
+            .tr-flag-label { display: none; }
+            .tr-flag { padding: 0 9px; }
+        }
+
+        .tr-toggle[aria-expanded="true"] {
+            color: var(--accent-text);
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .tr-pop {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 12px);
+            width: min(340px, 100%);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-float);
+            transform-origin: top right;
+            animation: drawerIn 0.2s var(--ease-spring);
+        }
+
+        .tr-pop[hidden] { display: none; }
+
+        /* Google Website Translator: hide its banner, tooltip and highlight */
+        body { top: 0 !important; }
+        iframe.skiptranslate, .goog-te-banner-frame { display: none !important; }
+        #goog-gt-tt, .goog-tooltip, .goog-tooltip:hover { display: none !important; }
+        .goog-te-spinner-pos, .goog-te-spinner-animation { display: none !important; }
+        .goog-text-highlight { background: none !important; box-shadow: none !important; }
+
+        .tr-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+        }
+
+        .tr-pop .cp-select { flex: none; width: 100%; }
+        .tr-pop .cp-select > svg:first-child { flex: none; }
+        .tr-pop .cp-list { max-height: min(264px, 38vh); }
+
+        .tr-pop .cp-btn {
+            background: var(--bg-subtle);
+            border-color: var(--border-hairline);
+        }
+
+        .tr-pop .cp-btn:hover,
+        .tr-pop .cp-btn[aria-expanded="true"] {
+            background: var(--bg-surface);
+            border-color: var(--accent);
+        }
+
         /* Wide desktop screens: roomier container and a three-column portfolio grid; tablet and phone layouts are unchanged */
         @media (min-width: 1200px) {
             :root {
@@ -2199,11 +2317,49 @@
             </nav>
 
             <div class="nav-controls">
-                <!-- Segmented Language Switch -->
-                <div class="segmented-btn" role="group" aria-label="Language Switcher">
-                    <button type="button" class="segmented-option" data-lang-btn="ID">ID</button>
-                    <button type="button" class="segmented-option active" data-lang-btn="EN">EN</button>
+                <!-- Translate -->
+            <div class="tr-fab" id="trPicker" translate="no">
+                <div class="tr-pop" id="trPop" role="dialog" aria-label="Translate this page" hidden>
+                    <span class="tr-title">Translate this page</span>
+                    <label class="cp-select">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+                        <select id="trEngine" aria-label="Translation service">
+                            <option value="google">Google Translate</option>
+                                    <option value="yandex">Yandex Translate</option>
+                    <option value="gwt">Google Website Translator (this tab)</option>
+                        </select>
+                        <svg class="cp-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </label>
+                    <div class="cp-row">
+                        <div class="cp-combo">
+                            <button type="button" class="cp-btn" id="trBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="trPanel" aria-label="Target language">
+                                <img class="cp-flag" id="trFlag" src="https://flagcdn.com/id.svg" alt="" width="24" height="17">
+                                <span class="cp-label" id="trLabel">Bahasa Indonesia</span>
+                                <svg class="cp-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                            </button>
+                            <div class="cp-panel" id="trPanel" hidden>
+                                <div class="cp-search">
+                                    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L14 14"/></svg>
+                                    <input type="search" class="cp-input" id="trInput" placeholder="Search language…" autocomplete="off" spellcheck="false" role="combobox" aria-controls="trList" aria-expanded="true">
+                                </div>
+                                <ul class="cp-list" id="trList" role="listbox" aria-label="Target language"></ul>
+                            </div>
+                        </div>
+                        <button type="button" class="wk-go cp-go" id="trGo" title="Translate in a new tab" aria-label="Translate in a new tab">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                        </button>
+                    </div>
+                <div id="trGoogleEl" hidden></div>
                 </div>
+                <button type="button" class="tr-flag" id="trFlagBtn" hidden aria-label="Cancel translation and show original page" title="Cancel translation">
+                    <img id="trFlagImg" src="https://flagcdn.com/id.svg" alt="" width="20" height="14">
+                    <span class="tr-flag-label" id="trFlagLabel"></span>
+                    <svg class="tr-flag-x" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+                <button type="button" class="icon-btn tr-toggle" id="trToggle" aria-expanded="false" aria-controls="trPop" aria-label="Translate this page" title="Translate this page">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+                </button>
+            </div>
 
                 <!-- Theme Toggle -->
                 <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
@@ -2348,53 +2504,13 @@
                             </div>
                             <span class="project-tag">Browser Extension</span>
                         </div>
-                        <h3 class="project-title">Wikipindai</h3>
-                        <p class="project-desc" data-i18n="p12Desc">Browser extension to search seven Wikimedia projects without leaving the page: select text on any site, right-click, and the results appear in a side panel. Available in 30 interface languages, with no AI and no tracking.</p>
+                        <h3 class="project-title">Wikipindai (30 interface languages)</h3>
+                        <img class="project-thumb" src="images/portfolio/wikipindai.png" alt="Wikipindai side panel showing results for Borobudur Temple across Wikipedia, Wikidata, Wikivoyage and other Wikimedia projects" width="340" height="298" loading="lazy">
+                        <p class="project-desc" data-i18n="p12Desc">Browser extension to search seven Wikimedia projects without leaving the page: select text on any site, right-click.</p>
                     </div>
                     <div class="project-links">
                         <a href="https://chromewebstore.google.com/detail/wikipindai/glcobijbpcbmoafkildiogicojdbdnkg" class="link-chip" target="_blank" rel="noopener noreferrer"><svg class="br-ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 12 22.39 6A12 12 0 0 0 1.61 6Z"/><path fill="#34A853" d="M12 12 1.61 6A12 12 0 0 0 12 24Z"/><path fill="#FBBC04" d="M12 12 12 24A12 12 0 0 0 22.39 6Z"/><circle cx="12" cy="12" r="5.4" fill="#fff"/><circle cx="12" cy="12" r="4.1" fill="#4285F4"/></svg>Chrome Web Store ↗</a>
                         <a href="https://addons.mozilla.org/en-US/firefox/addon/wikipindai/" class="link-chip" target="_blank" rel="noopener noreferrer"><svg class="br-ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ffG" x1="18" y1="2" x2="5" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFE226"/><stop offset=".45" stop-color="#FF7139"/><stop offset="1" stop-color="#E31587"/></linearGradient></defs><circle cx="12" cy="12" r="11" fill="url(#ffG)"/><circle cx="12.4" cy="13" r="6.6" fill="#592ACB"/><path fill="#FF9500" d="M4.2 8.2C5.6 4.9 8.6 3 12 3c3.8 0 6.6 2.2 7.9 5.2-1.7-1.5-3.6-2.1-5.6-1.9 1.4.9 2.2 2.1 2.2 3.5-1.1-1-2.3-1.5-3.6-1.4-3.2.2-5.4 2.4-5.8 5.4-1-2.3-1.2-5.1-.9-7.6Z"/></svg>Firefox Add-ons ↗</a>
-                    </div>
-                </article>
-
-                <!-- 3. Wikilokal -->
-                <article class="project-card" data-category="civic">
-                    <div>
-                        <div class="project-head">
-                            <div class="project-icons">
-                                <div class="project-icon" aria-hidden="true">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                </div>
-                            </div>
-                            <span class="project-tag">Open Knowledge</span>
-                        </div>
-                        <h3 class="project-title" data-i18n="p3Title">Wikilokal</h3>
-                        <p class="project-desc" data-i18n="p3Desc">Location-based explorer surfacing nearby Wikipedia, Wikidata, Wikivoyage, Wiktionary, and OpenStreetMap entries within 3 km.</p>
-                    </div>
-                    <div class="cal-picker" id="wlPicker">
-                        <div class="cp-row">
-                            <div class="cp-combo">
-                                <button type="button" class="cp-btn" id="wlBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="wlPanel" aria-label="Interface language">
-                                    <img class="cp-flag" id="wlFlag" src="https://flagcdn.com/id.svg" alt="" width="24" height="17">
-                                    <span class="cp-label" id="wlLabel">Bahasa Indonesia</span>
-                                    <svg class="cp-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                                </button>
-                                <div class="cp-panel" id="wlPanel" hidden>
-                                    <div class="cp-search">
-                                        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L14 14"/></svg>
-                                        <input type="search" class="cp-input" id="wlInput" placeholder="Search language…" autocomplete="off" spellcheck="false" role="combobox" aria-controls="wlList" aria-expanded="true">
-                                    </div>
-                                    <ul class="cp-list" id="wlList" role="listbox" aria-label="Interface language"></ul>
-                                </div>
-                            </div>
-                            <a class="cp-side" href="https://play.google.com/store/apps/details?id=kmt.commuterline.am&amp;hl=id" target="_blank" rel="noopener noreferrer" aria-label="Android app on Google Play" title="Android app on Google Play">
-                                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
-                            </a>
-                            <a class="wk-go cp-go" id="wlGo" href="https://wikilokal.web.app/location?ui=id&amp;wiki=en" title="Wikilokal" target="_blank" rel="noopener noreferrer">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-                                <span class="sr-only" id="wlGoText">Open Wikilokal</span>
-                            </a>
-                        </div>
                     </div>
                 </article>
 
@@ -2412,117 +2528,13 @@
                     <div class="wt-picker">
                         <div class="wt-readout" aria-live="off">
                             <canvas class="wt-canvas" id="wtCanvas" role="img" aria-label="World clock"></canvas>
-                            <span class="wt-date" id="wtDate"></span>
+                            <span class="wt-date" id="wtDate" translate="no"></span>
                         </div>
                         <div class="wt-chips" role="group" aria-label="Time zone">
                             <button type="button" class="link-chip wt-chip active" data-tz="Asia/Jakarta" data-lbl="Jakarta" aria-pressed="true">Jakarta</button>
                             <button type="button" class="link-chip wt-chip" data-tz="UTC" data-lbl="UTC" aria-pressed="false">UTC</button>
                             <button type="button" class="link-chip wt-chip" data-tz="Etc/GMT+12" data-lbl="AoE" aria-pressed="false">AoE</button>
                             <a class="link-chip wt-more" href="https://time-fids.web.app/?view=clock&amp;lang=en" target="_blank" rel="noopener noreferrer"><span data-i18n="wtMore">More</span> ↗</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 5. Wikiabstrak + Wikigaleri -->
-                <article class="project-card" data-category="civic" id="waCard">
-                    <div>
-                        <div class="project-head">
-                            <div class="project-icon" aria-hidden="true">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
-                            </div>
-                            <span class="project-tag">Open Knowledge</span>
-                        </div>
-                        <h3 class="project-title" data-i18n="p10Title">Wikiabstrak &amp; Wikigaleri</h3>
-                        <p class="project-desc" data-i18n="p10Desc">Search anything: get the top Wikidata item and a few Wikimedia Commons photos, then open it in Wikiabstrak (abstracts and tools for contributing to Abstract Wikipedia) or Wikigaleri (photo gallery).</p>
-                    </div>
-                    <form class="cp-row wa-form" id="waForm" role="search" autocomplete="off">
-                        <label class="wa-field">
-                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L14 14"/></svg>
-                            <input type="text" id="waInput" class="wa-input" placeholder="Search anything, e.g. Jakarta" data-ph="p10Ph" spellcheck="false" aria-label="Search" maxlength="120">
-                            <button type="button" class="wa-clear" id="waClear" aria-label="Clear" title="Clear" hidden>
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-                            </button>
-                        </label>
-                        <button type="submit" class="wk-go cp-go" id="waGo" title="Search">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                            <span class="sr-only">Search</span>
-                        </button>
-                    </form>
-                    <div class="wa-chips" id="waChips" role="group" aria-label="ASEAN capitals">
-                        <button type="button" class="link-chip" data-q="Jakarta">Jakarta</button>
-                        <button type="button" class="link-chip" data-q="Kuala Lumpur">Kuala Lumpur</button>
-                        <button type="button" class="link-chip" data-q="Singapore" data-i18n="wtSg">Singapore</button>
-                        <button type="button" class="link-chip" data-q="Manila">Manila</button>
-                    </div>
-                </article>
-
-                <!-- 6. Megacity -->
-                <article class="project-card" data-category="civic" id="mcCard">
-                    <div>
-                        <div class="project-head">
-                            <div class="project-icon" aria-hidden="true">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l6-3v16"/><path d="M11 21V11h8v10"/><path d="M8 11v.01M8 15v.01M15 14v.01M15 18v.01"/></svg>
-                            </div>
-                            <span class="project-tag">Open Knowledge</span>
-                        </div>
-                        <h3 class="project-title">Megacity</h3>
-                        <p class="project-desc" data-i18n="p11Desc">Explore any city through Wikivoyage: type a city, preview its travel guide and nearby places, then dive into the interactive map.</p>
-                    </div>
-                    <div>
-                    <form class="cp-row wa-form" id="mcForm" role="search" autocomplete="off">
-                        <label class="wa-field">
-                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L14 14"/></svg>
-                            <input type="text" id="mcInput" class="wa-input" placeholder="Try a city, e.g. Jakarta" data-ph="p11Ph" spellcheck="false" aria-label="Search a city" maxlength="120">
-                            <button type="button" class="wa-clear" id="mcClear" aria-label="Clear" title="Clear" hidden>
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-                            </button>
-                        </label>
-                        <button type="submit" class="wk-go cp-go" title="Search">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                            <span class="sr-only">Search</span>
-                        </button>
-                    </form>
-                    <div class="wa-chips" id="mcChips" role="group" aria-label="Popular cities">
-                        <button type="button" class="link-chip" data-q="Jakarta">Jakarta</button>
-                        <button type="button" class="link-chip" data-q="Kuala Lumpur">Kuala Lumpur</button>
-                        <button type="button" class="link-chip" data-q="Singapore" data-i18n="wtSg">Singapore</button>
-                        <button type="button" class="link-chip" data-q="Manila">Manila</button>
-                    </div>
-                    </div>
-                </article>
-
-                <!-- 2. Wikikoran -->
-                <article class="project-card" data-category="civic" id="wkCard">
-                    <div>
-                        <div class="project-head">
-                            <div class="project-icon" aria-hidden="true">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8z"/></svg>
-                            </div>
-                            <span class="project-tag">Open Knowledge</span>
-                        </div>
-                        <h3 class="project-title" id="wkTitle" lang="id">Koran Wikipedia</h3>
-                        <p class="project-desc" id="wkDesc" lang="id">Bacaan harian dari ensiklopedia bebas</p>
-                    </div>
-                    <div class="cal-picker" id="wkPicker">
-                        <div class="cp-row">
-                            <div class="cp-combo">
-                                <button type="button" class="cp-btn" id="wkBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="wkPanel" aria-label="Interface language">
-                                    <img class="cp-flag" id="wkFlag" src="https://flagcdn.com/id.svg" alt="" width="24" height="17">
-                                    <span class="cp-label" id="wkLabel">Bahasa Indonesia</span>
-                                    <svg class="cp-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-                                </button>
-                                <div class="cp-panel" id="wkPanel" hidden>
-                                    <div class="cp-search">
-                                        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L14 14"/></svg>
-                                        <input type="search" class="cp-input" id="wkInput" placeholder="Search language…" autocomplete="off" spellcheck="false" role="combobox" aria-controls="wkList" aria-expanded="true">
-                                    </div>
-                                    <ul class="cp-list" id="wkList" role="listbox" aria-label="Interface language"></ul>
-                                </div>
-                            </div>
-                            <a class="wk-go cp-go" id="wkGo" href="wikikoran/#id" title="Wikikoran" target="_blank" rel="noopener">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-                                <span class="sr-only" id="wkGoText">Open Wikikoran</span>
-                            </a>
                         </div>
                     </div>
                 </article>
@@ -2556,8 +2568,66 @@
                             </a>
                         </div>
                         <div class="wa-chips">
-                            <a class="link-chip" href="https://id.wikipedia.org/wiki/Kalender_Rowot_Sasak" target="_blank" rel="noopener noreferrer">Wikipedia ↗</a>
+                            <a class="link-chip" href="https://id.wikipedia.org/wiki/Kalender_Rowot_Sasak" target="_blank" rel="noopener noreferrer">Read Rowot Sasak on Wikipedia ↗</a>
                         </div>
+                    </div>
+                </article>
+
+                <!-- 2. Wikikoran -->
+                <article class="project-card" data-category="civic" id="wkCard" translate="no">
+                    <div>
+                        <div class="project-head">
+                            <div class="project-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8z"/></svg>
+                            </div>
+                            <span class="project-tag">Open Knowledge</span>
+                        </div>
+                        <h3 class="project-title" id="wkTitle" lang="en">The Wikipedia Gazette</h3>
+                        <p class="project-desc" id="wkDesc" lang="en">Daily reading from the free encyclopedia</p>
+                    </div>
+                    <div class="wk-edition">
+                        <div class="wk-chips" id="wkChips" role="group" aria-label="Edition language"></div>
+                        <a class="btn-primary wk-read" id="wkGo" href="wikikoran/#en" target="_blank" rel="noopener">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+                            <span id="wkGoText">Read</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 5. Wikiabstrak + Wikigaleri -->
+                <article class="project-card" data-category="civic" id="waCard">
+                    <div>
+                        <div class="project-head">
+                            <div class="project-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+                            </div>
+                            <span class="project-tag">Open Knowledge</span>
+                        </div>
+                        <h3 translate="no" class="project-title" data-i18n="p10Title">Wikilokal, Wikiabstrak, Wikigaleri &amp; Megacity</h3>
+                        <p class="project-desc" data-i18n="p10Desc">Search any place: get the top Wikidata item, Wikimedia Commons photos and a Wikivoyage travel guide, then open it in Wikilokal (nearby places), Wikiabstrak (abstracts and tools for contributing to Abstract Wikipedia), Wikigaleri (photo gallery) or Megacity (trip planner).</p>
+                    </div>
+                    <form class="cp-row wa-form" id="waForm" role="search" autocomplete="off">
+                        <label class="wa-field">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L14 14"/></svg>
+                            <input type="text" id="waInput" class="wa-input" placeholder="Search anything, e.g. Jakarta" data-ph="p10Ph" spellcheck="false" aria-label="Search" maxlength="120">
+                            <button type="button" class="wa-clear" id="waClear" aria-label="Clear" title="Clear" hidden>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                            </button>
+                        </label>
+                        <button type="submit" class="wk-go cp-go" id="waGo" title="Search">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                            <span class="sr-only">Search</span>
+                        </button>
+                    </form>
+                    <div class="wa-chips" id="waChips" role="group" aria-label="Popular cities">
+                        <button type="button" class="link-chip" data-q="Jakarta"><img src="https://flagcdn.com/id.svg" alt="" width="20" height="14" loading="lazy"><span>Jakarta</span></button>
+                        <button type="button" class="link-chip" data-q="Kuala Lumpur"><img src="https://flagcdn.com/my.svg" alt="" width="20" height="14" loading="lazy"><span>Kuala Lumpur</span></button>
+                        <button type="button" class="link-chip" data-q="Singapore"><img src="https://flagcdn.com/sg.svg" alt="" width="20" height="14" loading="lazy"><span>Singapore</span></button>
+                        <button type="button" class="link-chip" data-q="Manila"><img src="https://flagcdn.com/ph.svg" alt="" width="20" height="14" loading="lazy"><span>Manila</span></button>
+                        <button type="button" class="link-chip" data-q="Doha"><img src="https://flagcdn.com/qa.svg" alt="" width="20" height="14" loading="lazy"><span>Doha</span></button>
+                        <button type="button" class="link-chip" data-q="Bangkok"><img src="https://flagcdn.com/th.svg" alt="" width="20" height="14" loading="lazy"><span>Bangkok</span></button>
+                        <button type="button" class="link-chip" data-q="Bandar Seri Begawan"><img src="https://flagcdn.com/bn.svg" alt="" width="20" height="14" loading="lazy"><span>Bandar Seri Begawan</span></button>
                     </div>
                 </article>
 
@@ -2888,7 +2958,7 @@
         <div class="wa-backdrop" data-close></div>
         <div class="wa-dialog" role="dialog" aria-modal="true" aria-labelledby="waModalTitle" tabindex="-1">
             <div class="wa-dialog-head">
-                <h3 id="waModalTitle">Wikiabstrak &amp; Wikigaleri</h3>
+                <h3 translate="no" id="waModalTitle">Wikilokal, Wikiabstrak, Wikigaleri &amp; Megacity</h3>
                 <button type="button" class="wa-close" data-close aria-label="Close">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
                 </button>
@@ -2897,20 +2967,160 @@
         </div>
     </div>
 
-    <div class="wa-modal" id="mcModal" hidden>
-        <div class="wa-backdrop" data-close></div>
-        <div class="wa-dialog" role="dialog" aria-modal="true" aria-labelledby="mcModalTitle" tabindex="-1">
-            <div class="wa-dialog-head">
-                <h3 id="mcModalTitle">Megacity</h3>
-                <button type="button" class="wa-close" data-close aria-label="Close">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-                </button>
-            </div>
-            <div class="wa-results" id="mcResults" aria-live="polite"></div>
-        </div>
-    </div>
-
     <script src="js/b.min.js" defer></script>
+    <script>
+        /* Floating translate widget: opens the current page in Google / Yandex translation in a new tab */
+        (function () {
+            const L = [["id","Bahasa Indonesia","Indonesian"],["ms","Bahasa Melayu","Malay"],["ko","한국어","Korean"],["es","Español","Spanish"],["fr","Français","French"],["de","Deutsch","German"],["ja","日本語","Japanese"],["zh","中文","Chinese"],["ar","العربية","Arabic"],["nl","Nederlands","Dutch"],["ru","Русский","Russian"],["th","ไทย","Thai"],["hi","हिन्दी","Hindi"],["vi","Tiếng Việt","Vietnamese"],["it","Italiano","Italian"],["pt","Português","Portuguese"],["pl","Polski","Polish"],["tr","Türkçe","Turkish"],["uk","Українська","Ukrainian"],["he","עברית","Hebrew"],["sv","Svenska","Swedish"],["cs","Čeština","Czech"],["fa","فارسی","Persian"],["fi","Suomi","Finnish"],["hu","Magyar","Hungarian"],["no","Norsk","Norwegian"],["ur","اردو","Urdu"],["bn","বাংলা","Bengali"],["el","Ελληνικά","Greek"]];
+            const FLAG = { id: 'id', ms: 'my', ko: 'kr', es: 'es', fr: 'fr', de: 'de', ja: 'jp', zh: 'cn', ar: 'sa', nl: 'nl', ru: 'ru', th: 'th', hi: 'in', vi: 'vn', it: 'it', pt: 'pt', pl: 'pl', tr: 'tr', uk: 'ua', he: 'il', sv: 'se', cs: 'cz', fa: 'ir', fi: 'fi', hu: 'hu', no: 'no', ur: 'pk', bn: 'bd', el: 'gr' };
+            /* Codes that differ per service */
+            const MAP = { google: { zh: 'zh-CN', he: 'iw' }, yandex: {} };
+            const avail = () => L;
+            const $ = id => document.getElementById(id);
+            const norm = x => (x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+            const flagOf = c => 'https://flagcdn.com/' + FLAG[c] + '.svg';
+            const byCode = c => L.find(x => x[0] === c);
+            const root = $('trPicker'), pop = $('trPop'), toggle = $('trToggle'), engine = $('trEngine');
+            const btn = $('trBtn'), panel = $('trPanel'), list = $('trList'), input = $('trInput');
+            let cur = 'id';
+            let items = L, active = 0;
+            try {
+                const v = localStorage.getItem('trLang'); if (byCode(v)) cur = v;
+                const e = localStorage.getItem('trEngine'); if (e && [...engine.options].some(o => o.value === e)) engine.value = e;
+            } catch (_) {}
+            if (!byCode(cur)) cur = 'id';
+
+            function urlFor() {
+                const svc = engine.value, tl = (MAP[svc] || {})[cur] || cur;
+                /* Translators can only fetch public pages: file:// and localhost fall back to the live site */
+                const isPublic = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1|\[::1\]|.*\.(localhost|test|local))$/.test(location.hostname);
+                const page = encodeURIComponent(isPublic ? location.href.split('#')[0] : 'https://affandymurad.github.io/');
+                const src = 'en';
+                if (svc === 'yandex') return 'https://translate.yandex.com/translate?lang=' + (src === cur ? 'en' : src) + '-' + tl + '&url=' + page;
+                return 'https://translate.google.com/translate?sl=auto&tl=' + tl + '&u=' + page + '&op=translate';
+            }
+
+            function paint() {
+                const w = cur && byCode(cur);
+                $('trFlag').hidden = !w;
+                $('trLabel').textContent = w ? w[1] : 'Select language';
+                $('trLabel').lang = w ? cur : 'en';
+                $('trLabel').style.color = w ? '' : 'var(--text-tertiary)';
+                if (w) $('trFlag').src = flagOf(cur);
+            }
+
+            function setActive(i) {
+                const lis = [...list.querySelectorAll('.cp-item')];
+                if (!lis.length) { active = -1; return; }
+                active = (i + lis.length) % lis.length;
+                lis.forEach((li, k) => li.classList.toggle('active', k === active));
+                lis[active].scrollIntoView({ block: 'nearest' });
+            }
+
+            function render(q) {
+                const nq = norm((q || '').trim());
+                items = avail().filter(w => !nq || norm(w.join(' ')).includes(nq));
+                list.innerHTML = '';
+                if (!items.length) {
+                    const li = document.createElement('li');
+                    li.className = 'cp-empty'; li.setAttribute('role', 'presentation'); li.textContent = 'No match found';
+                    list.appendChild(li); active = -1; return;
+                }
+                items.forEach((w, i) => {
+                    const li = document.createElement('li');
+                    li.className = 'cp-item' + (w[0] === cur ? ' selected' : '');
+                    li.setAttribute('role', 'option'); li.setAttribute('aria-selected', w[0] === cur);
+                    li.dataset.i = i; li.lang = w[0];
+                    const f = document.createElement('img'); f.className = 'cp-flag'; f.src = flagOf(w[0]); f.alt = ''; f.width = 24; f.height = 17; f.loading = 'lazy';
+                    const n = document.createElement('span'); n.textContent = w[1];
+                    const c = document.createElement('span'); c.className = 'wk-code'; c.textContent = w[0];
+                    li.append(f, n, c);
+                    list.appendChild(li);
+                });
+                setActive(nq ? 0 : Math.max(0, items.findIndex(w => w[0] === cur)));
+            }
+
+            function openList(seed) { if (!panel.hidden) return; panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); input.value = seed || ''; render(input.value); input.focus(); }
+            function closeList(refocus) { if (panel.hidden) return; panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (refocus) btn.focus(); }
+            function choose(i) {
+                if (!items[i]) return;
+                cur = items[i][0];
+                try { localStorage.setItem('trLang', cur); } catch (_) {}
+                paint(); closeList(true);
+                if (engine.value === 'gwt') translateInPage();
+            }
+            function setPop(show) {
+                pop.hidden = !show; toggle.setAttribute('aria-expanded', show);
+                if (!show) closeList(false);
+            }
+
+            toggle.addEventListener('click', () => setPop(pop.hidden));
+            function syncEngine() {
+                /* Google Website Translator starts with no language chosen; other services always need one */
+                if (engine.value === 'gwt') { if ($('trFlagBtn').hidden) cur = null; }
+                else if (!cur) cur = 'id';
+                paint();
+                $('trGo').hidden = engine.value === 'gwt';
+            }
+            engine.addEventListener('change', () => { try { localStorage.setItem('trEngine', engine.value); } catch (_) {} syncEngine(); });
+
+            /* Google Website Translator: loads on demand and translates this page in place */
+            let gwt = null;
+            const gcode = c => MAP.google[c] || c;
+            function loadGwt() {
+                if (gwt) return gwt;
+                gwt = new Promise((res, rej) => {
+                    window.trGwtInit = () => {
+                        new google.translate.TranslateElement({ pageLanguage: 'en', autoDisplay: false, includedLanguages: ['en'].concat(L.map(w => gcode(w[0]))).join(',') }, 'trGoogleEl');
+                        res();
+                    };
+                    const sc = document.createElement('script');
+                    sc.src = 'https://translate.google.com/translate_a/element.js?cb=trGwtInit';
+                    sc.onerror = () => { gwt = null; rej(new Error('load')); };
+                    document.head.appendChild(sc);
+                });
+                return gwt;
+            }
+            /* The first change event after load is often ignored, so keep setting the language until the page reports it is translated (or back to original) */
+            function gwtSet(code, on) {
+                return new Promise((res, rej) => {
+                    let n = 0;
+                    const t = setInterval(() => {
+                        const h = document.documentElement.classList;
+                        const translated = h.contains('translated-ltr') || h.contains('translated-rtl');
+                        const sel = document.querySelector('.goog-te-combo');
+                        if (n > 0 && sel && translated === on) { clearInterval(t); res(); return; }
+                        if (sel && sel.options.length > 1) { sel.value = code; sel.dispatchEvent(new Event('change')); }
+                        if (++n > 40) { clearInterval(t); rej(new Error('gwt')); }
+                    }, 250);
+                });
+            }
+            btn.addEventListener('click', () => (panel.hidden ? openList() : closeList(true)));
+            btn.addEventListener('keydown', e => {
+                if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openList(); }
+                else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && e.key !== ' ') { e.preventDefault(); openList(e.key); }
+            });
+            input.addEventListener('input', () => render(input.value));
+            input.addEventListener('keydown', e => {
+                if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+                else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+                else if (e.key === 'Enter') { e.preventDefault(); const li = list.querySelectorAll('.cp-item')[active]; if (li) choose(Number(li.dataset.i)); }
+                else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeList(true); }
+                else if (e.key === 'Tab') closeList(false);
+            });
+            list.addEventListener('mousemove', e => { const li = e.target.closest('.cp-item'); if (li) setActive([...list.querySelectorAll('.cp-item')].indexOf(li)); });
+            list.addEventListener('click', e => { const li = e.target.closest('.cp-item'); if (li) choose(Number(li.dataset.i)); });
+            document.addEventListener('pointerdown', e => { if (!root.contains(e.target)) setPop(false); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { setPop(false); toggle.focus(); } });
+            function translateInPage() {
+                loadGwt().then(() => gwtSet(gcode(cur), true)).then(() => { $('trFlagImg').src = flagOf(cur); $('trFlagLabel').textContent = byCode(cur)[1]; $('trFlagLabel').lang = cur; $('trFlagBtn').title = 'Cancel translation (' + byCode(cur)[1] + ')'; $('trFlagBtn').hidden = false; setPop(false); })
+                    .catch(() => { window.open('https://translate.google.com/translate?sl=auto&tl=' + gcode(cur) + '&u=' + encodeURIComponent('https://affandymurad.github.io/') + '&op=translate', '_blank', 'noopener'); });
+            }
+            $('trGo').addEventListener('click', () => { window.open(urlFor(), '_blank', 'noopener'); });
+            $('trFlagBtn').addEventListener('click', () => { gwtSet('en', false).then(() => { $('trFlagBtn').hidden = true; cur = engine.value === 'gwt' ? null : 'id'; try { localStorage.removeItem('trLang'); } catch (_) {} paint(); input.value = ''; if (!panel.hidden) render(''); }).catch(() => location.reload()); });
+            syncEngine();
+        })();
+    </script>
 
     <script>
         /* ==========================================================================
@@ -2943,25 +3153,27 @@
                 p3Title: "Wikilokal",
                 wtSg: "Singapore",
                 wtMore: "More",
-                p10Title: "Wikiabstrak & Wikigaleri",
-                p10Desc: "Search anything: get the top Wikidata item and a few Wikimedia Commons photos, then open it in Wikiabstrak (abstracts and tools for contributing to Abstract Wikipedia) or Wikigaleri (photo gallery).",
+                p10Title: "Wikilokal, Wikiabstrak, Wikigaleri & Megacity",
+                p10Desc: "Search any place: get the top Wikidata item, Wikimedia Commons photos and a Wikivoyage travel guide, then open it in Wikilokal (nearby places), Wikiabstrak (abstracts and tools for contributing to Abstract Wikipedia), Wikigaleri (photo gallery) or Megacity (trip planner).",
                 p10Ph: "Search anything, e.g. Jakarta",
                 p10Item: "Top item",
-                p10Photos: "360° photos from Commons",
+                p10Photos: "Photos from Commons",
                 p10Inst: "Instance of / Description",
-                p10LoadWa: "Load on Wikiabstrak",
+                p10LoadWa: "Open details by Wikiabstrak",
+                p10LoadWl: "Explore with Wikilokal",
+                p11Plan: "Plan a trip with Megacity",
                 p10LoadWg: "Load on Wikigaleri",
-                p12Desc: "Browser extension to search seven Wikimedia projects without leaving the page: select text on any site, right-click, and the results appear in a side panel. Available in 30 interface languages, with no AI and no tracking.",
+                p12Desc: "Browser extension to search seven Wikimedia projects without leaving the page: select text on any site, right-click.",
                 p11Desc: "Explore any city through Wikivoyage: type a city, preview its travel guide and nearby places, then dive into the interactive map.",
                 p11Ph: "Try a city, e.g. Jakarta",
-                p11About: "Travel guide",
+                p11About: "Travel Guide",
                 p11Near: "Nearby guides",
                 p11Go: "Explore in Megacity",
                 p11None: "No city guide found.",
-                p10Pano: "360° Panorama on Wikigaleri",
+                p10Pano: "Photos on Wikigaleri",
                 p10All: "All",
                 p10360: "360°",
-                p10No360: "No 360° panoramas found.",
+                p10No360: "No photos found.",
                 p10Load: "Searching…",
                 p10None: "Nothing found.",
                 p10Err: "Could not load results. Try again.",
@@ -3005,101 +3217,12 @@
                 copyBtn: "Copy email",
                 copiedBtn: "Copied!",
                 resumeUrl: "https://drive.google.com/file/d/1IWWUQyVv-PfUjuVwbNaaInTKt_AQO2eg/view?usp=sharing"
-            },
-            ID: {
-                navPortfolio: "Portofolio",
-                navExperience: "Pengalaman",
-                navSkills: "Keahlian",
-                navEducation: "Pendidikan",
-                navContact: "Kontak",
-                statusBadge: "Tersedia untuk peluang kerja",
-                heroBio: "<strong>The App Crafter.</strong> Merancang aplikasi native iOS & Android, sistem digital perusahaan, dan perangkat berbasis AI dari Jakarta, Indonesia.",
-                ctaResume: "Lihat Resume",
-                ctaContact: "Hubungi saya",
-                factNowLabel: "Peran Saat Ini",
-                factFocusLabel: "Fokus Utama",
-                factFocusVal: "Aplikasi Mobile, Cloud & AI",
-                factEduLabel: "Pendidikan",
-                portfolioTitle: "Portofolio",
-                portfolioLead: "Produk digital, perangkat publik, dan eksperimen AI yang dirancang untuk kegunaan nyata.",
-                filterAll: "Semua",
-                filterAI: "AI & Perangkat",
-                filterCivic: "Publik & Budaya",
-                p1Title: "Kalender Hari Libur Nasional",
-                p1Desc: "Kalender hari libur nasional interaktif untuk 17 negara ASEAN dan Asia Timur, lengkap dengan long weekend dan ekspor PDF.",
-                p2Title: "Kurs Saldo",
-                p2Desc: "Agregator nilai tukar Rupiah real-time yang dipadukan dengan berita ekonomi harian terkurasi.",
-                p3Title: "Wikilokal",
-                wtSg: "Singapura",
-                wtMore: "Lainnya",
-                p10Title: "Wikiabstrak & Wikigaleri",
-                p10Desc: "Cari apa saja: tampilkan butir Wikidata teratas dan beberapa foto Wikimedia Commons, lalu buka di Wikiabstrak (abstrak dan alat bantu kontribusi Abstract Wikipedia) atau Wikigaleri (galeri foto).",
-                p10Ph: "Cari apa saja, mis. Jakarta",
-                p10Item: "Butir teratas",
-                p10Photos: "Foto 360° dari Commons",
-                p10Inst: "Instance of / Deskripsi",
-                p10LoadWa: "Buka di Wikiabstrak",
-                p10LoadWg: "Buka di Wikigaleri",
-                p12Desc: "Ekstensi browser untuk mencari di tujuh proyek Wikimedia tanpa meninggalkan halaman: blok teks di situs mana pun, klik kanan, dan hasilnya tampil di panel samping. Tersedia dalam 30 bahasa antarmuka, tanpa AI dan tanpa pelacakan.",
-                p11Desc: "Jelajahi kota mana pun lewat Wikivoyage: ketik nama kota, lihat pratinjau panduan wisata dan tempat di sekitarnya, lalu lanjut ke peta interaktif.",
-                p11Ph: "Coba nama kota, mis. Jakarta",
-                p11About: "Panduan wisata",
-                p11Near: "Panduan di sekitar",
-                p11Go: "Jelajahi di Megacity",
-                p11None: "Panduan kota tidak ditemukan.",
-                p10Pano: "Panorama 360° di Wikigaleri",
-                p10All: "Semua",
-                p10360: "360°",
-                p10No360: "Panorama 360° tidak ditemukan.",
-                p10Load: "Mencari…",
-                p10None: "Tidak ditemukan.",
-                p10Err: "Gagal memuat hasil. Coba lagi.",
-                p9Title: "Jam Dunia (300+ kota dan zona waktu)",
-                p3Desc: "Penjelajah berbasis lokasi untuk menemukan artikel Wikipedia, Wikidata, Wikivoyage, Wiktionary, dan OpenStreetMap dalam radius 3 km.",
-                p4Title: "Kalender Rowot Sasak",
-                p4Desc: "Kalender tradisional Sasak dari Lombok yang berpatokan pada kemunculan gugus bintang Pleiades (Rowot): tanggal Hijriah, 12 mangse (musim), siklus 30 wuku, dan arah nage harian.",
-                p5Title: "Retrokarir",
-                p5Desc: "Penganalisis CV berbasis AI mendalam dan penasihat celah karier yang selaras dengan standar kompetensi Indonesia (SKKNI).",
-                p6Title: "Pariwara",
-                p6Desc: "Asisten strategi periklanan dan kampanye bertenaga AI yang dirancang khusus untuk UMKM ekonomi kreatif Indonesia.",
-                p7Title: "Kongkow",
-                p7Desc: "Radar wisata lokal kontekstual yang mengubah suasana hati, lokasi, dan anggaran menjadi rekomendasi destinasi terkurasi.",
-                expTitle: "Pengalaman",
-                expMore: "Tampilkan 5 peran sebelumnya",
-                expLess: "Sembunyikan peran sebelumnya",
-                expLead: "Lebih dari 10 tahun mengembangkan aplikasi mobile, sistem enterprise, dan integrasi pembayaran.",
-                korindoDate: "Jul 2023 – Sekarang",
-                korindoDesc: "Mengawasi arsitektur dan pemeliharaan perangkat lunak internal; memimpin pengembangan sistem Payroll, Penandatangan Dokumen Elektronik, integrasi e-Meterai, dan aplikasi mobile internal konglomerat multi-industri.",
-                hitachiDesc: "Mengelola solusi POS Hitachi dan integrasi terminal EDC untuk klien ritel & F&B; menangani troubleshooting EDC Android Sunmi/PAX serta integrasi payment gateway ISO 8583 (Atome, QRIS/CIMB Niaga).",
-                ottenDesc: "Merancang dan memelihara aplikasi iOS native utama untuk marketplace kopi spesialti terbesar di Indonesia menggunakan Swift dan arsitektur VIPER; mengelola rilis App Store dan optimasi performa.",
-                docotelDesc: "Mengembangkan aplikasi iOS & Android strategis untuk instansi pemerintah: Kemenkumham RI (DJKI & BPHN), Brimob Polri (SIAB), dan Kementerian LHK (Gakkum).",
-                hitachiMYDesc: "Mengembangkan aplikasi mobile banking untuk RHB Bank Malaysia (Cabang Kamboja) dan mendukung sistem mobile banking Maybank; menerima Employment Pass sebagai Foreign Knowledge Worker (MDEC).",
-                bankRole: "Asisten Pelayanan Nasabah",
-                bankDesc: "Operasional layanan nasabah garda depan di Cabang Matraman meliputi pembukaan rekening, transaksi keuangan, dan konsultasi produk; tersertifikasi Grafonomi dari LPPI.",
-                skillsTitle: "Keahlian & Teknologi",
-                skill1: "Pengembangan Mobile",
-                skill2: "Web & Backend",
-                skill3: "Cloud & Kecerdasan Buatan",
-                skill4: "Kepemimpinan & Desain Produk",
-                eduAchTitle: "Pendidikan & Pencapaian",
-                eduDegree: "Sarjana Sistem Komputer (S.Kom)",
-                eduThesis: "Fakultas Ilmu Komputer dan Teknologi Informasi. Skripsi: Simulasi Pendeteksi Banjir Via Wi-Fi Berbasis Arduino Mega 2560 dan pcDuino dengan Sensor Ultrasonik dan Kamera.",
-                achHeading: "Pencapaian & Sertifikasi Utama",
-                ach1: "Microsoft Certified: Azure AI Engineer Associate (Jul 2025)",
-                ach2: "Satu-satunya Programmer iOS — Aplikasi eHAC Indonesia (Kemenkes RI), cikal bakal PeduliLindungi",
-                ach3: "Juara II — Capture The Flag (CTF) Docotel Group 2018 (Skor 460/560)",
-                ach4: "Google Student Ambassador 2013–2014 — Mewakili Universitas Gunadarma (1 dari 136 GSA se-Asia Tenggara)",
-                contactTitle: "Mari bangun sesuatu yang bermakna.",
-                contactLead: "Terbuka untuk peran kepemimpinan IT, konsultasi pengembangan mobile, dan kolaborasi produk AI.",
-                copyBtn: "Salin email",
-                copiedBtn: "Tersalin!",
-                resumeUrl: "https://drive.google.com/file/d/14ON9yg4b2eQgFL3NP8GB1b1e9resbDUi/view?usp=sharing"
             }
         };
 
         document.addEventListener("DOMContentLoaded", () => {
             const html = document.documentElement;
-            let currentLang = localStorage.getItem("language") || "EN";
+            const currentLang = "EN";
 
             /* 1. SCROLL-AWARE STICKY HEADER */
             const navbar = document.getElementById("navbar");
@@ -3137,49 +3260,22 @@
                 applyTheme(next);
             });
 
-            /* 3. LANGUAGE SWITCHER */
-            const langBtns = document.querySelectorAll("[data-lang-btn]");
-            const resumeLink = document.getElementById("resume-link");
-
-            function applyLanguage(lang) {
-                const dict = i18n[lang];
-                if (!dict) return;
-                currentLang = lang;
-                html.lang = lang.toLowerCase();
-
-                document.querySelectorAll("[data-ph]").forEach(el => {
-                    const v = dict[el.getAttribute("data-ph")];
-                    if (v) el.placeholder = v;
-                });
-                document.querySelectorAll("[data-i18n]").forEach(el => {
-                    const key = el.getAttribute("data-i18n");
-                    if (dict[key]) {
-                        if (key === "heroBio") {
-                            el.innerHTML = dict[key];
-                        } else {
-                            el.textContent = dict[key];
-                        }
-                    }
-                });
-
-                if (resumeLink && dict.resumeUrl) {
-                    resumeLink.href = dict.resumeUrl;
-                }
-
-                langBtns.forEach(btn => {
-                    btn.classList.toggle("active", btn.getAttribute("data-lang-btn") === lang);
-                });
-            }
-
-            applyLanguage(currentLang);
-
-            langBtns.forEach(btn => {
-                btn.addEventListener("click", () => {
-                    const selected = btn.getAttribute("data-lang-btn");
-                    localStorage.setItem("language", selected);
-                    applyLanguage(selected);
-                });
+            /* 3. PAGE TEXT (English only) */
+            const dict = i18n.EN;
+            html.lang = "en";
+            document.querySelectorAll("[data-ph]").forEach(el => {
+                const v = dict[el.getAttribute("data-ph")];
+                if (v) el.placeholder = v;
             });
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key]) {
+                    if (key === "heroBio") el.innerHTML = dict[key];
+                    else el.textContent = dict[key];
+                }
+            });
+            const resumeLink = document.getElementById("resume-link");
+            if (resumeLink && dict.resumeUrl) resumeLink.href = dict.resumeUrl;
 
             /* 4. POLYMORPHIC PORTFOLIO FILTER */
             const filterBtns = document.querySelectorAll(".filter-btn");
@@ -3213,9 +3309,9 @@
                     const email = copyBtn.getAttribute("data-email");
                     try {
                         await navigator.clipboard.writeText(email);
-                        copyLabel.textContent = i18n[currentLang].copiedBtn;
+                        copyLabel.textContent = i18n.EN.copiedBtn;
                         setTimeout(() => {
-                            copyLabel.textContent = i18n[currentLang].copyBtn;
+                            copyLabel.textContent = i18n.EN.copyBtn;
                         }, 2000);
                     } catch (_) {
                         window.location.href = `mailto:${email}`;
@@ -3406,15 +3502,14 @@
                 }
         };
             const TEXT = {
-                EN: { open: 'Open {c} calendar {y}', search: 'Search…', none: 'No match found', sea: 'Southeast Asia (ASEAN)', ea: 'East Asia', photo: 'Photo', label: 'Select country' },
-                ID: { open: 'Buka kalender {c} {y}', search: 'Cari…', none: 'Tidak ditemukan', sea: 'Asia Tenggara (ASEAN)', ea: 'Asia Timur', photo: 'Foto', label: 'Pilih negara' }
+                EN: { open: 'Open {c} calendar {y}', search: 'Search…', none: 'No match found', sea: 'Southeast Asia (ASEAN)', ea: 'East Asia', photo: 'Photo', label: 'Select country' }
             };
             const YEAR = Math.min(2027, Math.max(2026, new Date().getFullYear()));
             const $ = id => document.getElementById(id);
             const norm = x => (x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
             const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
             const flag = c => `https://flagcdn.com/w40/${c.toLowerCase()}.png`;
-            const lang = () => (document.documentElement.lang === 'id' ? 'ID' : 'EN');
+            const lang = () => 'EN';
             let cur = 'ID';
             try { const v = localStorage.getItem('homeCountry'); if (COUNTRIES.some(c => c[0] === v)) cur = v; } catch (_) {}
 
@@ -3517,9 +3612,6 @@
             document.addEventListener('pointerdown', e => { if (!$('calPicker').contains(e.target)) close(false); });
             /* Build ?country= from the current selection at the moment of the click (also covers middle-click / open in new tab) */
             ['click', 'auxclick', 'contextmenu'].forEach(ev => $('cpGo').addEventListener(ev, () => { $('cpGo').href = `${YEAR}/?country=${encodeURIComponent(cur)}`; }));
-
-            /* Re-label after the page language changes (the main script updates <html lang> on click) */
-            document.querySelectorAll('[data-lang-btn]').forEach(b => b.addEventListener('click', () => setTimeout(() => { paint(); if (!panel.hidden) render(input.value); }, 0)));
             document.addEventListener('DOMContentLoaded', paint);
             paint();
         })();
@@ -3535,98 +3627,34 @@
             const norm = x => (x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
             const byCode = c => WK.find(x => x[0] === c);
 
-            /* One language dropdown + play button. p = id prefix, hrefOf(code) = URL opened by play, extra(w) = optional extra repaint */
-            function picker(p, storeKey, hrefOf, extra, flagOf) {
-            const btn = $(p + 'Btn'), panel = $(p + 'Panel'), list = $(p + 'List'), input = $(p + 'Input');
-            let items = WK;
-            let cur = 'id', active = 0;
-            try { const v = localStorage.getItem(storeKey); if (byCode(v)) cur = v; else if (document.documentElement.lang === 'en') cur = 'en'; } catch (_) {}
-
-            function paint() {
-                const w = byCode(cur);
-                $(p + 'Label').textContent = w[1];
-                $(p + 'Label').lang = cur;
-                if (flagOf) $(p + 'Flag').src = flagOf(cur);
-                $(p + 'Go').href = hrefOf(cur);
-                $(p + 'Go').title = $(p + 'GoText').textContent = extra ? extra(w, cur) : 'Open · ' + w[1];
-            }
-
-            function render(q) {
-                const nq = norm((q || '').trim());
-                items = WK.filter(w => !nq || norm([w[0], w[1], EN[w[0]]].join(' ')).includes(nq));
-                list.innerHTML = '';
-                if (!items.length) {
-                    const li = document.createElement('li');
-                    li.className = 'cp-empty'; li.setAttribute('role', 'presentation'); li.textContent = 'No match found';
-                    list.appendChild(li);
-                    active = -1;
-                    return;
-                }
-                items.forEach((w, i) => {
-                    const li = document.createElement('li');
-                    li.className = 'cp-item' + (w[0] === cur ? ' selected' : '');
-                    li.setAttribute('role', 'option');
-                    li.setAttribute('aria-selected', w[0] === cur);
-                    li.dataset.i = i;
-                    li.lang = w[0];
-                    if (flagOf) {
-                        const f = document.createElement('img'); f.className = 'cp-flag'; f.src = flagOf(w[0]); f.alt = ''; f.width = 24; f.height = 17; f.loading = 'lazy';
-                        li.appendChild(f);
-                    }
-                    const n = document.createElement('span'); n.textContent = w[1];
-                    const c = document.createElement('span'); c.className = 'wk-code'; c.textContent = w[0];
-                    li.append(n, c);
-                    list.appendChild(li);
+            const READ = { id: 'Baca', en: 'Read', ms: 'Baca', ko: '읽기', es: 'Leer', fr: 'Lire', de: 'Lesen', ja: '読む', zh: '阅读', ar: 'اقرأ', nl: 'Lezen', ru: 'Читать', th: 'อ่าน', hi: 'पढ़ें', vi: 'Đọc', it: 'Leggi', pt: 'Ler', pl: 'Czytaj', tr: 'Oku', uk: 'Читати', he: 'קרא', sv: 'Läs', cs: 'Číst', fa: 'بخوانید', fi: 'Lue', hu: 'Olvasás', no: 'Les', ur: 'پڑھیں', bn: 'পড়ুন', el: 'Διαβάστε' };
+            /* Wikikoran: one chip per edition; the title, tagline and read button follow the chosen edition */
+            (function () {
+                const box = $('wkChips'); if (!box) return;
+                let cur = 'en';
+                try { const v = localStorage.getItem('wikikoranLang'); if (byCode(v)) cur = v; } catch (_) {}
+                WK.forEach(w => {
+                    const b = document.createElement('button');
+                    b.type = 'button'; b.className = 'link-chip wt-chip wk-chip'; b.lang = w[0]; b.dataset.c = w[0];
+                    const f = document.createElement('img'); f.className = 'cp-flag'; f.src = 'https://flagcdn.com/' + (LANG_FLAG[w[0]] || 'un') + '.svg'; f.alt = ''; f.width = 18; f.height = 13; f.loading = 'lazy';
+                    const t = document.createElement('span'); t.textContent = w[1];
+                    b.append(f, t);
+                    if (RTL[w[0]]) b.dir = 'rtl';
+                    b.addEventListener('click', () => { cur = w[0]; try { localStorage.setItem('wikikoranLang', cur); } catch (_) {} paint(); });
+                    box.appendChild(b);
                 });
-                setActive(nq ? 0 : Math.max(0, items.findIndex(w => w[0] === cur)));
-            }
-
-            function setActive(i) {
-                const lis = [...list.querySelectorAll('.cp-item')];
-                if (!lis.length) { active = -1; return; }
-                active = (i + lis.length) % lis.length;
-                lis.forEach((li, k) => li.classList.toggle('active', k === active));
-                lis[active].scrollIntoView({ block: 'nearest' });
-            }
-
-            function open(seed) { if (!panel.hidden) return; panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); input.value = seed || ''; render(input.value); input.focus(); }
-            function close(refocus) { if (panel.hidden) return; panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (refocus) btn.focus(); }
-            function choose(i) {
-                if (!items[i]) return;
-                cur = items[i][0];
-                try { localStorage.setItem(storeKey, cur); } catch (_) {}
-                paint(); close(true);
-            }
-
-            btn.addEventListener('click', () => (panel.hidden ? open() : close(true)));
-            btn.addEventListener('keydown', e => {
-                if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); }
-                else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey && e.key !== ' ') { e.preventDefault(); open(e.key); }
-            });
-            input.addEventListener('input', () => render(input.value));
-            input.addEventListener('keydown', e => {
-                if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
-                else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
-                else if (e.key === 'Enter') { e.preventDefault(); const li = list.querySelectorAll('.cp-item')[active]; if (li) choose(Number(li.dataset.i)); }
-                else if (e.key === 'Escape') { e.preventDefault(); close(true); }
-                else if (e.key === 'Tab') close(false);
-            });
-            list.addEventListener('mousemove', e => { const li = e.target.closest('.cp-item'); if (li) setActive([...list.querySelectorAll('.cp-item')].indexOf(li)); });
-            list.addEventListener('click', e => { const li = e.target.closest('.cp-item'); if (li) choose(Number(li.dataset.i)); });
-            document.addEventListener('pointerdown', e => { if (!$(p + 'Picker').contains(e.target)) close(false); });
-            ['click', 'auxclick', 'contextmenu'].forEach(ev => $(p + 'Go').addEventListener(ev, () => { $(p + 'Go').href = hrefOf(cur); }));
-            paint();
-            }
-
-            /* Wikikoran: the card title and tagline follow the chosen language */
-            picker('wk', 'wikikoranLang', c => 'wikikoran/#' + c, (w, c) => {
-                [$('wkTitle'), $('wkDesc')].forEach(el => { el.lang = c; el.dir = RTL[c] ? 'rtl' : 'ltr'; });
-                $('wkTitle').textContent = w[2];
-                $('wkDesc').textContent = w[3];
-                return w[2] + ' — ' + w[3];
-            }, c => 'https://flagcdn.com/' + (LANG_FLAG[c] || 'un') + '.svg');
-            /* Wikilokal: only the ui= parameter changes; title and description stay as they are */
-            picker('wl', 'wikilokalLang', c => 'https://wikilokal.web.app/location?ui=' + encodeURIComponent(c) + '&wiki=en', (w) => 'Open Wikilokal · ' + w[1], c => 'https://flagcdn.com/' + (LANG_FLAG[c] || 'un') + '.svg');
+                function paint() {
+                    const w = byCode(cur);
+                    box.querySelectorAll('.wk-chip').forEach(b => { const on = b.dataset.c === cur; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+                    [$('wkTitle'), $('wkDesc'), $('wkGoText')].forEach(el => { el.lang = cur; el.dir = RTL[cur] ? 'rtl' : 'ltr'; });
+                    $('wkTitle').textContent = w[2];
+                    $('wkDesc').textContent = w[3];
+                    $('wkGoText').textContent = READ[cur] || 'Read';
+                    $('wkGo').href = 'wikikoran/#' + cur;
+                    $('wkGo').title = w[2];
+                }
+                paint();
+            })();
         })();
 
         /* World Time card: dot-matrix clock (5x7 font on canvas) with FIDS-style scramble when a cell changes */
@@ -3701,7 +3729,7 @@
             function frame(now) { animating = draw(now); if (animating) requestAnimationFrame(frame); }
 
             function dateText() {
-                const loc = document.documentElement.lang === 'id' ? 'id-ID' : 'en-GB';
+                const loc = 'en-GB';
                 try { dEl.textContent = new Intl.DateTimeFormat(loc, { timeZone: tz, weekday: 'long', day: 'numeric', month: 'short' }).format(new Date()); } catch (_) {}
             }
 
@@ -3740,7 +3768,7 @@
             const closeModal = () => { modal.hidden = true; document.body.style.overflow = ''; token++; i.focus(); };
             modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeModal(); });
             document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
-            const T = k => { const L = document.documentElement.lang === 'id' ? 'ID' : 'EN'; return (i18n[L] && i18n[L][k]) || i18n.EN[k] || ''; };
+            const T = k => { return i18n.EN[k] || ''; };
             const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
             const sec = (h) => { const d = el('div', 'wa-sec'); d.appendChild(el('div', 'wa-sec-h', h)); return d; };
             const btn = (txt, href) => { const a = el('a', 'link-chip wa-load', txt + ' ↗'); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
@@ -3753,9 +3781,10 @@
                 openModal();
                 out.replaceChildren(el('p', 'wa-state', T('p10Load')));
                 try {
-                    const [wd, pn] = await Promise.all([
+                    const [wd, pn, tg] = await Promise.all([
                         fetch('https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&origin=*&language=en&uselang=en&limit=1&search=' + encodeURIComponent(q)).then(r => r.json()),
-                        fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch=' + encodeURIComponent(q + ' incategory:"360° panoramas"') + '&prop=imageinfo&iiprop=url&iiurlwidth=240').then(r => r.json()).catch(() => ({}))
+                        fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch=' + encodeURIComponent(q + ' filetype:bitmap') + '&prop=imageinfo&iiprop=url&iiurlwidth=240').then(r => r.json()).catch(() => ({})),
+                        fetch('https://en.wikivoyage.org/w/api.php?format=json&origin=*&action=query&generator=search&gsrlimit=1&gsrsearch=' + encodeURIComponent(q) + '&prop=extracts&exintro=1&explaintext=1&exsentences=3').then(r => r.json()).catch(() => ({}))
                     ]);
                     if (my !== token) return;
                     out.replaceChildren();
@@ -3769,7 +3798,16 @@
                         const m = el('div', 'wa-meta');
                         m.append(el('b', '', T('p10Inst') + ': '), document.createTextNode(top.description || '—'));
                         s1.appendChild(m);
-                        s1.appendChild(btn(T('p10LoadWa'), 'https://wikiabstrak.web.app/?lang=en&id=' + encodeURIComponent(top.id)));
+                        const a1 = el('div', 'wa-actions');
+                        a1.appendChild(btn(T('p10LoadWa'), 'https://wikiabstrak.web.app/?lang=en&id=' + encodeURIComponent(top.id)));
+                        /* Coordinates (P625) of the item, for Wikilokal */
+                        try {
+                            const cl = await fetch('https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&property=P625&entity=' + encodeURIComponent(top.id)).then(r => r.json());
+                            const v = cl.claims && cl.claims.P625 && cl.claims.P625[0].mainsnak.datavalue && cl.claims.P625[0].mainsnak.datavalue.value;
+                            if (my !== token) return;
+                            if (v) a1.appendChild(btn(T('p10LoadWl'), 'https://wikilokal.web.app/location?ui=en&wiki=en&lat=' + v.latitude.toFixed(5) + '&lon=' + v.longitude.toFixed(5)));
+                        } catch (_) {}
+                        s1.appendChild(a1);
                     } else {
                         s1.appendChild(el('p', 'wa-state', T('p10None')));
                     }
@@ -3788,7 +3826,7 @@
                             a.target = '_blank'; a.rel = 'noopener noreferrer'; a.title = name.replace(/_/g, ' ');
                             const im = document.createElement('img');
                             im.src = ii.thumburl || ii.url; im.alt = a.title; im.loading = 'lazy';
-                            a.append(im, el('span', 'wa-badge', '360°'));
+                            a.append(im);
                             g.appendChild(a);
                         });
                         s2.appendChild(g);
@@ -3796,95 +3834,26 @@
                         s2.appendChild(el('p', 'wa-state', T('p10No360')));
                     }
                     const acts = el('div', 'wa-actions');
-                    acts.appendChild(btn(T('p10Pano'), 'https://wikigaleri.web.app/?q=' + encodeURIComponent(q) + '&type=panorama'));
+                    acts.appendChild(btn(T('p10Pano'), 'https://wikigaleri.web.app/?q=' + encodeURIComponent(q)));
                     s2.appendChild(acts);
                     out.appendChild(s2);
+
+                    /* Travel Guide: Wikivoyage summary + trip planner in Megacity */
+                    const gp = tg && tg.query ? Object.values(tg.query.pages)[0] : null;
+                    const s3 = sec(T('p11About'));
+                    if (gp) {
+                        s3.appendChild(el('div', 'wa-item-title', gp.title));
+                        if (gp.extract) s3.appendChild(el('p', 'mc-sum', gp.extract));
+                        const a3 = el('div', 'wa-actions');
+                        a3.appendChild(btn(T('p11Plan'), 'megacity/?wiki=en.wikivoyage.org&q=' + encodeURIComponent(gp.title) + '&radius=10'));
+                        s3.appendChild(a3);
+                    } else {
+                        s3.appendChild(el('p', 'wa-state', T('p11None')));
+                    }
+                    out.appendChild(s3);
                 } catch (err) {
                     if (my === token) out.replaceChildren(el('p', 'wa-state', T('p10Err')));
                 }
-            });
-        })();
-
-        /* Megacity: city search -> Wikivoyage preview (summary + nearby guides within a radius) -> open Megacity in a new tab */
-        (function () {
-            const f = document.getElementById('mcForm'), i = document.getElementById('mcInput'), out = document.getElementById('mcResults'), modal = document.getElementById('mcModal');
-            if (!f || !modal) return;
-            const dlg = modal.querySelector('.wa-dialog'), clr = document.getElementById('mcClear');
-            const T = k => { const L = document.documentElement.lang === 'id' ? 'ID' : 'EN'; return (i18n[L] && i18n[L][k]) || i18n.EN[k] || ''; };
-            const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
-            const API = 'https://en.wikivoyage.org/w/api.php?format=json&origin=*&';
-            const mcUrl = (q, r) => 'megacity/?wiki=en.wikivoyage.org&q=' + encodeURIComponent(q) + '&radius=' + r;
-            const fmt = m => m < 1000 ? Math.round(m) + ' m' : (m / 1000).toFixed(1) + ' km';
-            let token = 0, radius = 10, city = null;
-
-            const syncClr = () => { clr.hidden = !i.value; };
-            i.addEventListener('input', syncClr);
-            clr.addEventListener('click', () => { i.value = ''; syncClr(); i.focus(); });
-            i.addEventListener('keydown', e => { if (e.key === 'Escape' && i.value) { e.preventDefault(); i.value = ''; syncClr(); } });
-            const open = () => { modal.hidden = false; document.body.style.overflow = 'hidden'; dlg.focus(); };
-            const close = () => { modal.hidden = true; document.body.style.overflow = ''; token++; i.focus(); };
-            modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) close(); });
-            document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
-            document.getElementById('mcChips').addEventListener('click', e => {
-                const c = e.target.closest('[data-q]'); if (!c) return;
-                i.value = c.dataset.q; syncClr(); f.requestSubmit();
-            });
-
-            async function nearby(my, box) {
-                box.replaceChildren(el('p', 'wa-state', T('p10Load')));
-                try {
-                    const d = await fetch(API + 'action=query&list=geosearch&gslimit=8&gsradius=' + radius * 1000 + '&gscoord=' + city.lat + '%7C' + city.lon).then(r => r.json());
-                    if (my !== token) return;
-                    const items = (d.query ? d.query.geosearch : []).filter(x => x.title !== city.title);
-                    if (!items.length) { box.replaceChildren(el('p', 'wa-state', T('p10None'))); return; }
-                    const ul = el('ul', 'mc-list');
-                    items.forEach(x => {
-                        const li = document.createElement('li'), a = el('a', '', x.title);
-                        a.href = mcUrl(x.title, radius); a.target = '_blank'; a.rel = 'noopener';
-                        a.appendChild(el('small', '', fmt(x.dist)));
-                        li.appendChild(a); ul.appendChild(li);
-                    });
-                    box.replaceChildren(ul);
-                } catch (_) { if (my === token) box.replaceChildren(el('p', 'wa-state', T('p10Err'))); }
-            }
-
-            f.addEventListener('submit', async e => {
-                e.preventDefault();
-                const q = i.value.trim();
-                if (!q) { i.focus(); return; }
-                const my = ++token;
-                open();
-                out.replaceChildren(el('p', 'wa-state', T('p10Load')));
-                try {
-                    const d = await fetch(API + 'action=query&generator=search&gsrlimit=1&gsrsearch=' + encodeURIComponent(q) + '&prop=extracts%7Ccoordinates&exintro=1&explaintext=1&exsentences=3').then(r => r.json());
-                    if (my !== token) return;
-                    const pg = d.query && Object.values(d.query.pages)[0];
-                    out.replaceChildren();
-                    if (!pg) { const s0 = el('div', 'wa-sec'); s0.appendChild(el('p', 'wa-state', T('p11None'))); out.appendChild(s0); return; }
-                    const co = pg.coordinates && pg.coordinates[0];
-                    city = { title: pg.title, lat: co && co.lat, lon: co && co.lon };
-
-                    const s1 = el('div', 'wa-sec');
-                    s1.appendChild(el('div', 'wa-sec-h', T('p11About')));
-                    s1.appendChild(el('div', 'wa-item-title', pg.title));
-                    if (pg.extract) s1.appendChild(el('p', 'mc-sum', pg.extract));
-                    out.appendChild(s1);
-
-                    const s2 = el('div', 'wa-sec');
-                    s2.appendChild(el('div', 'wa-sec-h', T('p11Near')));
-                    const tabs = el('div', 'wa-tabs'), box = el('div', 'wa-body'), go = el('a', 'link-chip wa-load');
-                    const setGo = () => { go.textContent = T('p11Go') + ' ↗'; go.href = mcUrl(city.title, radius); go.target = '_blank'; go.rel = 'noopener'; };
-                    [3, 5, 10].forEach(r => {
-                        const b = el('button', 'wa-tab', r + ' km'); b.type = 'button'; b.setAttribute('aria-pressed', r === radius);
-                        b.addEventListener('click', () => { radius = r; tabs.querySelectorAll('.wa-tab').forEach(t => t.setAttribute('aria-pressed', t === b)); setGo(); nearby(my, box); });
-                        tabs.appendChild(b);
-                    });
-                    s2.append(tabs, box);
-                    if (city.lat != null) nearby(my, box); else box.appendChild(el('p', 'wa-state', T('p10None')));
-                    setGo();
-                    s2.appendChild(go);
-                    out.appendChild(s2);
-                } catch (_) { if (my === token) out.replaceChildren(el('p', 'wa-state', T('p10Err'))); }
             });
         })();
 
