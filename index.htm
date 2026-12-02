@@ -3781,15 +3781,34 @@
                 openModal();
                 out.replaceChildren(el('p', 'wa-state', T('p10Load')));
                 try {
-                    const [wd, pn, tg] = await Promise.all([
+                    const [wd, pn] = await Promise.all([
                         fetch('https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&origin=*&language=en&uselang=en&limit=1&search=' + encodeURIComponent(q)).then(r => r.json()),
-                        fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch=' + encodeURIComponent(q + ' filetype:bitmap') + '&prop=imageinfo&iiprop=url&iiurlwidth=240').then(r => r.json()).catch(() => ({})),
-                        fetch('https://en.wikivoyage.org/w/api.php?format=json&origin=*&action=query&generator=search&gsrlimit=1&gsrsearch=' + encodeURIComponent(q) + '&prop=extracts&exintro=1&explaintext=1&exsentences=3').then(r => r.json()).catch(() => ({}))
+                        fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch=' + encodeURIComponent(q + ' filetype:bitmap') + '&prop=imageinfo&iiprop=url&iiurlwidth=240').then(r => r.json()).catch(() => ({}))
                     ]);
+                    if (my !== token) return;
+                    const top = wd.search && wd.search[0];
+
+                    /* Travel guide: try the Wikivoyage page linked from the Wikidata item, then the exact title typed, then the item label (never a full-text guess) */
+                    const VG = 'https://en.wikivoyage.org/w/api.php?format=json&origin=*&action=query&redirects=1&prop=extracts&exintro=1&explaintext=1&exsentences=3&titles=';
+                    const cands = [];
+                    const addC = t => { if (t && !cands.includes(t)) cands.push(t); };
+                    if (top) {
+                        try {
+                            const sl = await fetch('https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&origin=*&props=sitelinks&sitefilter=enwikivoyage&ids=' + encodeURIComponent(top.id)).then(r => r.json());
+                            const lk = sl.entities && sl.entities[top.id] && sl.entities[top.id].sitelinks && sl.entities[top.id].sitelinks.enwikivoyage;
+                            addC(lk && lk.title);
+                        } catch (_) {}
+                    }
+                    addC(q); if (top) addC(top.label);
+                    let tg = {};
+                    for (const t of cands) {
+                        const r = await fetch(VG + encodeURIComponent(t)).then(x => x.json()).catch(() => ({}));
+                        const pg = r.query && Object.values(r.query.pages)[0];
+                        if (pg && !('missing' in pg) && pg.extract) { tg = r; break; }
+                    }
                     if (my !== token) return;
                     out.replaceChildren();
 
-                    const top = wd.search && wd.search[0];
                     const s1 = sec(T('p10Item'));
                     if (top) {
                         const t = el('div', 'wa-item-title', top.label || top.id);
@@ -3839,7 +3858,8 @@
                     out.appendChild(s2);
 
                     /* Travel Guide: Wikivoyage summary + trip planner in Megacity */
-                    const gp = tg && tg.query ? Object.values(tg.query.pages)[0] : null;
+                    const gp0 = tg && tg.query ? Object.values(tg.query.pages)[0] : null;
+                    const gp = gp0 && !('missing' in gp0) && gp0.extract ? gp0 : null;
                     const s3 = sec(T('p11About'));
                     if (gp) {
                         s3.appendChild(el('div', 'wa-item-title', gp.title));
