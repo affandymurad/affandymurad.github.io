@@ -3011,6 +3011,28 @@ async function pool(items, n, fn, ctx) {
   }));
 }
 
+// Acara terdaftar via CampaignEvents (peserta). REST API menolak Origin lintas-situs, jadi lewat proxy yang sama dengan /wiki/.
+const EVENTS_API = 'https://campaignevents-proxy.affandymurad.workers.dev';
+async function fetchEvents(globalId, year, ctx) {
+  if (!globalId) return [];
+  const get = async path => { const r = await fetch(EVENTS_API + path, { headers: { Accept: 'application/json' } }); if (!r.ok) throw new Error('events ' + r.status); return r.json(); };
+  try {
+    const list = await get(`/participant/${globalId}/event_registrations`);
+    const live = (Array.isArray(list) ? list : []).filter(e => e && !e.event_deleted).sort((a, b) => b.event_id - a.event_id).slice(0, 40);
+    const out = []; let i = 0;
+    await Promise.all(Array.from({ length: 4 }, async () => {
+      while (i < live.length && !ctx.cancel) {
+        const e = live[i++];
+        try {
+          const d = await get(`/event_registration/${e.event_id}`);
+          if (d.is_test_event || !/^\d{4}/.test(d.start_time || '') || +d.start_time.slice(0, 4) !== year) continue;
+          out.push({ name: d.name || e.event_name, start: d.start_time });
+        } catch (_) { /* lewati acara yang gagal dimuat */ }
+      }
+    }));
+    return out.sort((a, b) => b.start.localeCompare(a.start));
+  } catch (_) { return []; }   // proxy tidak tersedia: pakai tagar saja
+}
 function extractTags(comment, user, title) {
   if (!comment || /@|&#|\[\[(User|Pengguna|Special:Contrib)/i.test(comment)) return [];
   if (/\.(css|js|json|less|scss)$/i.test(title || '')) return [];               // suntingan kode/gaya: '#' bukan tagar
@@ -3024,6 +3046,7 @@ function isEventTag(t) {
   if (/^[0-9a-f]{6}$|^[0-9a-f]{8}$/i.test(t)) return false;
   if (/^[0-9a-f]{3,4}$/.test(t) || /^[0-9A-F]{3,4}$/.test(t)) return false;   // #fff / #FFF (kata seperti #Cafe tetap lolos)
   if (/^[0-9_-]+$/.test(t) || /^[TQPLZM]\d+$/i.test(t)) return false;
+  if (/^temporary_batch/i.test(t) || /\d{8,}/.test(t)) return false;            // penanda batch otomatis alat (QuickStatements: #temporary_batch_<timestamp>), bukan acara
   if ((t.match(/\p{L}/gu) || []).length < 3) return false;
   if (/^(redirect|pengalihan|top|if|endif|section|bagian|fix|typo|revert|undo)$/i.test(t)) return false;
   return true;
@@ -3118,6 +3141,7 @@ async function runWrapped(username, opts, ctx, ui) {
   const tc = new Map();
   for (const e of edits) for (const t of new Set(e.tags)) { const k = t.toLowerCase(); const o = tc.get(k) || { t, n: 0 }; o.n++; tc.set(k, o); }
   S.tags = [...tc.values()].filter(o => o.n >= 3).sort((a, b) => b.n - a.n).slice(0, 3);
+  S.events = await fetchEvents(gu.id, year, ctx);   // acara terdaftar (CampaignEvents); kosong bila tidak ada / gagal
   ui.fact('f_fav', { b: S.bucketTop, wd: S.weekdayTop });
   if (S.streak >= 2) ui.fact('f_streak', { n: S.streak });
   ui.progress(0.36);
@@ -3873,7 +3897,8 @@ function buildSlides(S) {
     const names = S.langs.slice(0, 12).map(c => { try { return new Intl.DisplayNames([lang], { type: 'language' }).of(c) || c; } catch (e) { return c; } });
     add({ pal: 5, kicker: T('s_lang_k'), vis: { type: 'chips', items: names }, sub: S.regional.length ? T('s_lang_s', { n: N(S.regional.length) }) : '', mascot: M('bamboo','sway','sparkles',360), mascotH: 500 });
   }
-  if (S.tags.length) add({ pal: 2, kicker: T('s_tags_k'), vis: { type: 'chips', items: S.tags.map(o => `#${o.t} · ${N(o.n)}×`) }, mascot: M('balloons','hop','confetti',360), mascotH: 500 });
+  const evItems = (S.events || []).slice(0, 3).map(e => e.name.replace(/^(Event|Acara):/i, '').slice(0, 48)).concat(S.tags.map(o => `#${o.t} · ${N(o.n)}×`)).slice(0, 3);
+  if (evItems.length) add({ pal: 2, kicker: T('s_tags_k'), vis: { type: 'chips', items: evItems }, mascot: M('balloons','hop','confetti',360), mascotH: 500 });
   add({ pal: 1, display: T('s_tease3'), mascot: M('laptop','peek','sparkles') }, true);
   const pr = S.persona.proof, proof = pr.type === 'projects' ? `${N(pr.n)} ${T('l_projects')}` : pr.type === 'share' ? T('p_share', { n: N(pr.n) }) : pr.type === 'new' ? `${N(pr.n)} ${T('l_new')}` : T('s_active', { n: N(S.activeDays), m: N(S.streak) });
   add({ pal: 0, kicker: T('s_type_k'), big: { text: T(S.persona.k), size: 120 }, sub: proof, mascot: M('jump','spin','confetti') });
