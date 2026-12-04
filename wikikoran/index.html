@@ -217,6 +217,7 @@ footer{padding-top:14px;text-align:center;font-size:12px;color:var(--muted)}
         <option value="ur">اردو</option>
         <option value="bn">বাংলা</option>
         <option value="el">Ελληνικά</option>
+        <option value="uz">Oʻzbekcha</option>
       </select>
       <input type="date" id="date" min="2016-01-01">
       <button type="button" class="pdfbtn" id="today">Hari ini</button>
@@ -714,6 +715,16 @@ const LANGS = {
     ui:{today:'Σήμερα', date:'Ημερομηνία', noDate:'Μη διαθέσιμο για {date}.', read:'Ανάγνωση φωναχτά', stop:'Διακοπή', reading:'Ανάγνωση…', speechName:'ελληνικά', noSupport:'Αυτό το πρόγραμμα περιήγησης δεν υποστηρίζει ανάγνωση φωναχτά.', noVoice:'Δεν βρέθηκε φωνή «{lang}» στη συσκευή· χρησιμοποιείται η προεπιλεγμένη.', noText:'Δεν υπάρχει κείμενο για ανάγνωση.', notReady:'Αυτή η ενότητα φορτώνει ακόμη.', noStart:'Δεν ακούστηκε ήχος. Ελέγξτε τις φωνές σύνθεσης ομιλίας της συσκευής.', readFail:'Η ανάγνωση απέτυχε: ', num:'Αριθμός', pdf:'Λήψη PDF', dark:'Σκοτεινή λειτουργία', darkTip:'Εναλλαγή φωτεινής/σκοτεινής εμφάνισης (προεπιλογή: το πρόγραμμα περιήγησης)', na:'Αυτή η ενότητα δεν είναι διαθέσιμη σε αυτή την έκδοση.', src:'Πηγή', qid:'Q-ID του Wikidata', qidTip:'Εμφάνιση του Q-ID του Wikidata δίπλα σε κάθε σύνδεσμο', lic:'Περιεχόμενο από τη Βικιπαίδεια με άδεια CC BY-SA 4.0. Κάθε κάρτα οδηγεί στη σελίδα της πηγής.'},
     main:'Πύλη:Κύρια',
     sel:{tfa:H(/Επιλεγμένο λήμμα/), potd:null, dyk:H(/Γνωρίζετε/), otd:H(/Σαν σήμερα/), news:H(/Τρέχοντα γεγονότα/)}
+  },
+  uz: {
+    host:'uz.wikipedia.org', locale:'uz-UZ', html:'uz', feed:false,
+    title:'Vikipediya gazetasi', tagline:'Erkin ensiklopediyadan kundalik o‘qish',
+    edition:'O‘zbekcha nashr', vol:'Jild', no:'Son',
+    labels:{tfa:'Tanlangan maqola', potd:'Kun tasviri', dyk:'Bilasizmi…', otd:'Tarixda bugun', news:'Yangiliklar', mostread:'Eng ko‘p o‘qilganlar', featured:'Bugungi tanlanganlar'},
+    pdf:{making:'PDF tayyorlanmoqda…', fail:'PDF yaratib bo‘lmadi: ', empty:'Bu boʻlim uchun ma’lumot yo‘q.', partial:'PDF yaratilayotganda bu boʻlimlar mavjud emas edi: {list}.', report:'avtomatik yaratilgan hisobot', page:'{p}-sahifa, jami {n}', sources:'Ma’lumot manbasi: Vikipediya (CC BY-SA 4.0) va Wikimedia Pageviews. Raqamlar ko‘rsatilgan kundagi sahifa ko‘rishlari soni.'},
+    ui:{today:'Bugun', date:'Sana', noDate:'{date} uchun mavjud emas.', read:'Ovoz chiqarib o‘qish', stop:'To‘xtatish', reading:'O‘qilmoqda…', speechName:'o‘zbekcha', noSupport:'Bu brauzer ovoz chiqarib o‘qishni qo‘llab-quvvatlamaydi.', noVoice:'Qurilmada “{lang}” ovozi topilmadi; standart ovoz ishlatilmoqda.', noText:'O‘qiladigan matn yo‘q.', notReady:'Bu bo‘lim hali yuklanmoqda.', noStart:'Ovoz eshitilmadi. Qurilmangizdagi nutq sintezi ovozlarini tekshiring.', readFail:'O‘qib bo‘lmadi: ', num:'Raqam', pdf:'PDF yuklab olish', dark:'Tungi rejim', darkTip:'Yorug‘/qorong‘i ko‘rinish o‘rtasida almashtirish (standart: brauzeringiz)', na:'Bu bo‘lim ushbu nashrda mavjud emas.', src:'Manba', qid:'Wikidata Q-ID’lari', qidTip:'Har bir havola yonida Wikidata Q-ID’sini ko‘rsatish', lic:'Kontent Vikipediyadan CC BY-SA 4.0 litsenziyasi bilan olingan. Har bir kartochka manba sahifasiga olib boradi.'},
+    main:'Bosh Sahifa',
+    sel:{tfa:'#tm', potd:'#kt', dyk:'#bls', otd:'#bgn', news:'#yan'}
   }
 };
 /* Urutan kartu: berita di atas, bagian pilihan dan paling banyak dibaca di bawah */
@@ -2068,8 +2079,8 @@ window.addEventListener('hashchange',()=>{
 
 
 /* ---------- Dropdown bahasa: pencarian + bendera ---------- */
-const LANG_FLAG = { id:'id', en:'us', ms:'my', ko:'kr', es:'es', fr:'fr', de:'de', ja:'jp', zh:'cn', ar:'sa', nl:'nl', ru:'ru', th:'th', hi:'in', vi:'vn', it:'it', pt:'pt', pl:'pl', tr:'tr', uk:'ua', he:'il', sv:'se', cs:'cz', fa:'ir', fi:'fi', hu:'hu', no:'no', ur:'pk', bn:'bd', el:'gr' };
-const LANG_EN = { id:'Indonesian', en:'English', ms:'Malay', ko:'Korean', es:'Spanish', fr:'French', de:'German', ja:'Japanese', zh:'Chinese', ar:'Arabic', nl:'Dutch', ru:'Russian', th:'Thai', hi:'Hindi', vi:'Vietnamese', it:'Italian', pt:'Portuguese', pl:'Polish', tr:'Turkish', uk:'Ukrainian', he:'Hebrew', sv:'Swedish', cs:'Czech', fa:'Persian', fi:'Finnish', hu:'Hungarian', no:'Norwegian', ur:'Urdu', bn:'Bengali', el:'Greek' };
+const LANG_FLAG = { id:'id', en:'us', ms:'my', ko:'kr', es:'es', fr:'fr', de:'de', ja:'jp', zh:'cn', ar:'sa', nl:'nl', ru:'ru', th:'th', hi:'in', vi:'vn', it:'it', pt:'pt', pl:'pl', tr:'tr', uk:'ua', he:'il', sv:'se', cs:'cz', fa:'ir', fi:'fi', hu:'hu', no:'no', ur:'pk', bn:'bd', el:'gr', uz:'uz' };
+const LANG_EN = { id:'Indonesian', en:'English', ms:'Malay', ko:'Korean', es:'Spanish', fr:'French', de:'German', ja:'Japanese', zh:'Chinese', ar:'Arabic', nl:'Dutch', ru:'Russian', th:'Thai', hi:'Hindi', vi:'Vietnamese', it:'Italian', pt:'Portuguese', pl:'Polish', tr:'Turkish', uk:'Ukrainian', he:'Hebrew', sv:'Swedish', cs:'Czech', fa:'Persian', fi:'Finnish', hu:'Hungarian', no:'Norwegian', ur:'Urdu', bn:'Bengali', el:'Greek', uz:'Uzbek' };
 const langSel = $('#lang');
 const langOpts = [...langSel.options].map(o => [o.value, o.textContent]);
 const flagUrl = c => 'https://flagcdn.com/' + (LANG_FLAG[c] || 'un') + '.svg';
