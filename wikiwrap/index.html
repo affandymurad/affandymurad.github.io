@@ -3065,6 +3065,8 @@ const isoNoMs = d => d.toISOString().replace(/\.\d+Z$/, 'Z');
 const ymd = d => d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
 
 // ctx: {cancel,stop}; ui: {fact(key,params), progress(frac)}
+// batas keamanan halaman API per proyek (500 suntingan/halaman): 600 halaman = 300.000 suntingan. Sebelumnya 50 halaman (25.000) memotong akun dengan suntingan sangat banyak (mis. 131 rb di Wikidata).
+const MAX_CONTRIB_PAGES = 600;
 async function runWrapped(username, opts, ctx, ui) {
   const now = new Date(), year = now.getFullYear();
   const start = new Date(year, 0, 1, 0, 0, 0);
@@ -3102,7 +3104,7 @@ async function runWrapped(username, opts, ctx, ui) {
         }
         pages++;
         if (d.continue && d.continue.uccontinue) {
-          if (pages >= 50) { partial = true; debug.partialWikis.push(w.wiki); break; }
+          if (pages >= MAX_CONTRIB_PAGES) { partial = true; debug.partialWikis.push(w.wiki); break; }
           cont = { uccontinue: d.continue.uccontinue, continue: d.continue.continue || '-||' };
         } else break;
       }
