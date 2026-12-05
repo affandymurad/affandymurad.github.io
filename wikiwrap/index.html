@@ -3033,13 +3033,19 @@ async function pool(items, n, fn, ctx) {
 const EVENTS_API = 'https://campaignevents-proxy.affandymurad.workers.dev';
 async function fetchEvents(globalId, year, ctx) {
   if (!globalId) return [];
-  const get = async path => { const r = await fetch(EVENTS_API + path, { headers: { Accept: 'application/json' } }); if (!r.ok) throw new Error('events ' + r.status); return r.json(); };
+  // Proxy bisa tak terjangkau (mis. domain workers.dev diblokir ISP): tiap request dibatasi 8 dtk, seluruh proses 20 dtk; lalu lanjut tanpa acara.
+  const deadline = Date.now() + 20000;
+  const get = async path => {
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 8000);
+    try { const r = await fetch(EVENTS_API + path, { headers: { Accept: 'application/json' }, signal: ctrl.signal }); if (!r.ok) throw new Error('events ' + r.status); return await r.json(); }
+    finally { clearTimeout(timer); }
+  };
   try {
     const list = await get(`/participant/${globalId}/event_registrations`);
     const live = (Array.isArray(list) ? list : []).filter(e => e && !e.event_deleted).sort((a, b) => b.event_id - a.event_id).slice(0, 40);
     const out = []; let i = 0;
     await Promise.all(Array.from({ length: 4 }, async () => {
-      while (i < live.length && !ctx.cancel) {
+      while (i < live.length && !ctx.cancel && Date.now() < deadline) {
         const e = live[i++];
         try {
           const d = await get(`/event_registration/${e.event_id}`);
