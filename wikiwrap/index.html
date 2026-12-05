@@ -3130,7 +3130,7 @@ async function runWrapped(username, opts, ctx, ui) {
     }
   };
   // Wiki besar dipecah per pekan dan diambil paralel (data sama persis, hanya lebih cepat); wiki kecil tetap satu rentang.
-  const BIG_EC = 5000, SLICE_MS = 7 * 864e5, SLICE_PAR = 2;
+  const BIG_EC = 5000, SLICE_MS = 7 * 864e5, SLICE_PAR = 4;
   const big = wikis.filter(w => w.ec >= BIG_EC), small = wikis.filter(w => w.ec < BIG_EC);
   const slicesFor = () => { const out = []; for (let t = start.getTime(); t <= now.getTime(); t += SLICE_MS) out.push([new Date(t), new Date(Math.min(t + SLICE_MS - 1000, now.getTime()))]); return out; };
   const runSmall = pool(small, 3, async (w) => {
