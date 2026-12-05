@@ -66,6 +66,7 @@ svg.flag{flex:none;width:30px;height:20px;border-radius:3px;box-shadow:0 0 0 1px
 #loadTitle{font:800 34px/1.1 'Plus Jakarta Sans',system-ui,sans-serif;text-align:center}
 .barwrap{height:22px;background:#5A28B4;border:3px solid #5A28B4;border-radius:4px;overflow:hidden}
 #bar{height:100%;width:0;background:repeating-linear-gradient(90deg,#fff 0 14px,#e6dcff 14px 18px);transition:width .3s}
+#loadNote{text-align:center;font:700 15px/1.45 'Plus Jakarta Sans',system-ui,sans-serif;color:#fff;background:#5A28B4;border:3px solid #B99CFF;padding:10px 14px}#loadNote:empty{display:none}
 #dyk{display:flex;align-items:center;justify-content:center;min-height:300px}
 .col>*{flex-shrink:0}.col{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 @media (max-height:720px){.col{padding:64px 22px 56px;gap:12px}#loadTitle{font-size:28px}#dyk{min-height:0}.dykpic img{height:120px}.dyktxt{font-size:17px}}
@@ -112,7 +113,7 @@ html[dir=rtl] #back{right:auto;left:14px}
       <details id="credits"><summary id="creditSum"></summary><ul id="creditList"></ul></details>
     </form></section>
   <section id="loading" class="scr"><div class="pix top"></div><div class="pix bot"></div>
-    <div class="col"><h2 id="loadTitle"></h2><div class="barwrap"><div id="bar"></div></div><div id="dyk"><div class="dykcard"><div class="dykhd"></div><figure class="dykpic" hidden><img alt=""><figcaption></figcaption></figure><div class="dyktxt"></div></div></div>
+    <div class="col"><h2 id="loadTitle"></h2><div class="barwrap"><div id="bar"></div></div><div id="loadNote" role="status" aria-live="polite"></div><div id="dyk"><div class="dykcard"><div class="dykhd"></div><figure class="dykpic" hidden><img alt=""><figcaption></figcaption></figure><div class="dyktxt"></div></div></div>
       <div class="row2"><button id="cancel"></button></div></div></section>
   <section id="player" class="scr"><canvas id="cv"></canvas><div id="segs"></div><button id="back" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
     <div id="endbtns"><button id="replay"></button><button id="dl"></button></div>
@@ -3013,7 +3014,8 @@ async function jget(url, ctx, tries = 5) {
         coolUntil = Math.max(coolUntil, Date.now() + Math.min(20000, Math.max(ra, 2000 * (i + 1)))); continue;
       }
       if (!r.ok) throw new Error('HTTP ' + r.status);
-      return await r.json();
+      const tx = await r.text(); let j; try { j = JSON.parse(tx); } catch (_) { coolUntil = Math.max(coolUntil, Date.now() + 3000 * (i + 1)); continue; }
+      return j;
     } catch (e) { if (e.message === 'cancel' || i === tries - 1) throw e; await sleep(500 * (i + 1)); }
   }
   throw new Error('rate');
@@ -3093,42 +3095,66 @@ async function runWrapped(username, opts, ctx, ui) {
   const gu = g && g.query && g.query.globaluserinfo;
   if (!gu || gu.missing !== undefined || !gu.merged) { const e = new Error('notfound'); e.code = 'notfound'; throw e; }
   const user = gu.name;
-  const wikis = gu.merged.filter(m => m.editcount > 0).map(siteInfo);
+  const wikis = gu.merged.filter(m => m.editcount > 0).map(m => Object.assign(siteInfo(m), { ec: m.editcount }));
   ui.fact('f_projects', { n: wikis.length });
   if (gu.registration) { const yrs = Math.floor((now - new Date(gu.registration)) / (365.25 * 864e5)); if (yrs >= 1) ui.fact('f_age', { n: yrs }); }
   ui.progress(0.05);
 
   // ---- Tahap 2: kontribusi
-  const edits = []; let done = 0;
-  await pool(wikis, 3, async (w) => {
-    let cont = null, pages = 0, got = 0, partial = false;
-    try {
-      for (;;) {
-        const p = { action: 'query', list: 'usercontribs', ucuser: user, uclimit: 'max', ucdir: 'newer', ucstart: isoNoMs(start), ucend: isoNoMs(now), ucprop: 'title|timestamp|sizediff|ids|flags|comment|tags', format: 'json', formatversion: 2, origin: '*' };
-        if (cont) Object.assign(p, cont);
-        const d = await jget(w.api + '?' + qs(p), ctx);
-        const list = (d.query && d.query.usercontribs) || [];
-        for (const c of list) {
-          got++;
-          const comment = c.comment || '';
-          if (FILTERS.ignoreNs.includes(c.ns)) { debug.ignored.ns3++; continue; }
-          if (FILTERS.titlePatterns.some(r => r.test(c.title))) { debug.ignored.title++; continue; }
-          if (FILTERS.summaryPatterns.some(r => r.test(comment))) { debug.ignored.summary++; continue; }
-          const e = { w, ns: c.ns, title: c.title, ts: Date.parse(c.timestamp), isNew: !!c.new, tags: extractTags(comment, user, c.title) };
-          if (w.wiki === 'incubatorwiki') { const m = /^W[a-z]\/([a-z][a-z-]{1,11})\//.exec(c.title); if (m) e.lang = m[1]; }
-          edits.push(e);
-        }
-        pages++;
-        if (d.continue && d.continue.uccontinue) {
-          if (pages >= MAX_CONTRIB_PAGES) { partial = true; debug.partialWikis.push(w.wiki); break; }
-          cont = { uccontinue: d.continue.uccontinue, continue: d.continue.continue || '-||' };
-        } else break;
+  const edits = []; let done = 0, bigDone = 0, bigTotal = 0;
+  let gotAll = 0;
+  const progress2 = () => { if (gotAll >= 20000 && ui.note) ui.note(gotAll); ui.progress(0.05 + 0.30 * (done + (bigTotal ? bigDone / bigTotal : 0)) / wikis.length); };
+  // Ambil satu rentang waktu penuh (semua halaman) untuk satu wiki.
+  const fetchRange = async (w, s0, e0, counter) => {
+    let cont = null, pages = 0;
+    for (;;) {
+      const p = { action: 'query', list: 'usercontribs', ucuser: user, uclimit: 'max', ucdir: 'newer', ucstart: isoNoMs(s0), ucend: isoNoMs(e0), ucprop: 'title|timestamp|sizediff|ids|flags|comment|tags', format: 'json', formatversion: 2, origin: '*' };
+      if (cont) Object.assign(p, cont);
+      const d = await jget(w.api + '?' + qs(p), ctx);
+      const list = (d.query && d.query.usercontribs) || [];
+      for (const c of list) {
+        counter.got++; gotAll++;
+        const comment = c.comment || '';
+        if (FILTERS.ignoreNs.includes(c.ns)) { debug.ignored.ns3++; continue; }
+        if (FILTERS.titlePatterns.some(r => r.test(c.title))) { debug.ignored.title++; continue; }
+        if (FILTERS.summaryPatterns.some(r => r.test(comment))) { debug.ignored.summary++; continue; }
+        const e = { w, ns: c.ns, title: c.title, ts: Date.parse(c.timestamp), isNew: !!c.new, tags: extractTags(comment, user, c.title) };
+        if (w.wiki === 'incubatorwiki') { const m = /^W[a-z]\/([a-z][a-z-]{1,11})\//.exec(c.title); if (m) e.lang = m[1]; }
+        edits.push(e);
       }
-    } catch (err) { if (err.message === 'cancel') throw err; debug.failed.push(w.wiki); }
-    debug.perWiki.push({ wiki: w.wiki, api: got });
-    w.partial = partial;
-    done++; ui.progress(0.05 + 0.30 * done / wikis.length);
+      pages++;
+      if (d.continue && d.continue.uccontinue) {
+        if (pages >= MAX_CONTRIB_PAGES) { counter.partial = true; break; }
+        cont = { uccontinue: d.continue.uccontinue, continue: d.continue.continue || '-||' };
+      } else break;
+    }
+  };
+  // Wiki besar dipecah per pekan dan diambil paralel (data sama persis, hanya lebih cepat); wiki kecil tetap satu rentang.
+  const BIG_EC = 5000, SLICE_MS = 7 * 864e5, SLICE_PAR = 4;
+  const big = wikis.filter(w => w.ec >= BIG_EC), small = wikis.filter(w => w.ec < BIG_EC);
+  const slicesFor = () => { const out = []; for (let t = start.getTime(); t <= now.getTime(); t += SLICE_MS) out.push([new Date(t), new Date(Math.min(t + SLICE_MS - 1000, now.getTime()))]); return out; };
+  const runSmall = pool(small, 3, async (w) => {
+    const c = { got: 0, partial: false };
+    try { await fetchRange(w, start, now, c); } catch (err) { if (err.message === 'cancel') throw err; debug.failed.push(w.wiki); }
+    if (c.partial) debug.partialWikis.push(w.wiki);
+    debug.perWiki.push({ wiki: w.wiki, api: c.got }); w.partial = c.partial;
+    done++; progress2();
   }, ctx);
+  const runBig = (async () => {
+    for (const w of big) {
+      const sl = slicesFor(); bigTotal = sl.length; bigDone = 0;
+      const c = { got: 0, partial: false }; let failed = false;
+      await pool(sl, SLICE_PAR, async ([s0, e0]) => {
+        try { await fetchRange(w, s0, e0, c); } catch (err) { if (err.message === 'cancel') throw err; failed = true; }
+        bigDone++; progress2();
+      }, ctx);
+      if (failed) debug.failed.push(w.wiki);
+      if (c.partial) debug.partialWikis.push(w.wiki);
+      debug.perWiki.push({ wiki: w.wiki, api: c.got }); w.partial = c.partial;
+      done++; bigTotal = 0; progress2();
+    }
+  })();
+  await Promise.all([runSmall, runBig]);
   if (ctx.cancel) throw new Error('cancel');
   if (!edits.length) { const e = new Error('noedits'); e.code = 'noedits'; e.user = user; throw e; }
   edits.sort((a, b) => a.ts - b.ts);
@@ -3979,6 +4005,23 @@ function tick() {
 function show(id) { if (id !== 'player') stopMusic(); if (id !== 'loading' && typeof dykLoop !== 'undefined' && dykLoop) { dykLoop.stop(); dykLoop = null; } for (const s of ['form', 'loading', 'player']) $('#' + s).classList.toggle('on', s === id); if (id !== 'player') { P.playing = false; cancelAnimationFrame(P.raf); } }
 
 // ---------- alur muat
+// Catatan ramah untuk akun yang sangat aktif (data banyak = proses lebih lama). Bahasa lain jatuh ke Inggris.
+const LOADNOTE = {
+  id: 'Wow, akunmu sangat aktif! Sudah {n} suntingan terbaca dan masih bertambah. Ini butuh beberapa menit — terima kasih sudah bersabar 💜',
+  en: 'Wow, you are very active! {n} edits read so far and counting. This will take a few minutes — thank you for your patience 💜',
+  ms: 'Wah, akaun anda sangat aktif! {n} suntingan dibaca setakat ini dan masih bertambah. Ini mengambil beberapa minit — terima kasih kerana bersabar 💜',
+  es: '¡Qué actividad! Ya se han leído {n} ediciones y sigue creciendo. Tardará unos minutos: gracias por tu paciencia 💜',
+  fr: 'Quelle activité ! {n} modifications lues et ça continue. Cela prendra quelques minutes — merci de votre patience 💜',
+  de: 'Wow, du bist sehr aktiv! Bisher {n} Bearbeitungen gelesen, es werden mehr. Das dauert ein paar Minuten – danke für deine Geduld 💜',
+  pt: 'Uau, você é muito ativo! {n} edições lidas até agora e contando. Isso leva alguns minutos — obrigado pela paciência 💜',
+  ru: 'Вот это активность! Прочитано уже {n} правок, и их ещё много. Это займёт несколько минут — спасибо за терпение 💜',
+  ja: 'とてもアクティブですね！ここまでに {n} 件の編集を読み込みました。数分かかります。しばらくお待ちください 💜',
+  ko: '정말 활발하시네요! 지금까지 편집 {n}건을 읽었고 계속 늘고 있어요. 몇 분 걸리니 조금만 기다려 주세요 💜',
+  zh: '你真活跃！目前已读取 {n} 次编辑，还在增加。需要几分钟，感谢耐心等待 💜',
+  ar: 'ما أنشطك! تمت قراءة {n} تعديلاً حتى الآن والعدد في ازدياد. سيستغرق الأمر بضع دقائق — شكرًا لصبرك 💜'
+};
+let loadNoteOn = false;
+function showLoadNote(n) { const el = $('#loadNote'); if (!el) return; loadNoteOn = true; el.textContent = (LOADNOTE[lang] || LOADNOTE.en).replace('{n}', new Intl.NumberFormat(lang).format(n)); }
 let RUN = null;
 let dykLoop = null;
 async function start() {
@@ -3986,11 +4029,12 @@ async function start() {
   if (!user) { inp.value = ''; $('#err').textContent = T('needuser'); inp.setAttribute('aria-invalid', 'true'); inp.focus(); return; }   // nama kosong / hanya spasi
   inp.removeAttribute('aria-invalid');
   if (!musicReady()) return;
-  $('#err').textContent = ''; $('#bar').style.width = '0%'; $('#loadTitle').textContent = dykLabel(lang) || T('loading'); show('loading');
+  $('#err').textContent = ''; $('#bar').style.width = '0%'; $('#loadNote').textContent = ''; loadNoteOn = false; $('#loadTitle').textContent = dykLabel(lang) || T('loading'); show('loading');
   if (dykLoop) dykLoop.stop(); dykLoop = startDykLoop(lang, $('#dyk'), RTL.has(lang));
   const ctx = { cancel: false, stop: false }; RUN = ctx;
   const ui = {
     progress: f => { $('#bar').style.width = (f * 100).toFixed(1) + '%'; },
+    note: n => showLoadNote(n),
     fact: () => {},   // fakta data pribadi tidak lagi ditampilkan di layar muat; yang tampil adalah 'Tahukah Anda?'
   };
   try {
