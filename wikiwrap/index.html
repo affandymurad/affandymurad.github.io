@@ -3101,7 +3101,23 @@ async function runWrapped(username, opts, ctx, ui) {
   ui.progress(0.05);
 
   // ---- Tahap 2: kontribusi
-  const edits = []; let done = 0, bigDone = 0, bigTotal = 0, bigStart = 0;
+  // Agregat berjalan: tiap suntingan langsung dihitung lalu dibuang (memori tetap kecil walau jutaan suntingan).
+  const A = { total: 0, byWiki: new Map(), langs: new Set(), newPages: 0, bk: [0, 0, 0, 0], wd: [0, 0, 0, 0, 0, 0, 0], months: Array(12).fill(0), days: new Map(), tc: new Map(), pg: new Map(), upCount: 0, upTitles: opts.files ? new Set() : null };
+  const wikiById = new Map(wikis.map(w => [w.wiki, w]));
+  const ingest = (w, c, comment) => {
+    A.total++;
+    A.byWiki.set(w, (A.byWiki.get(w) || 0) + 1);
+    const isNew = !!c.new, d = new Date(Date.parse(c.timestamp));
+    if (isNew) A.newPages++;
+    A.bk[bucketOf(d.getHours())]++; A.wd[d.getDay()]++; A.months[d.getMonth()]++;
+    const dk = dayKey(d); A.days.set(dk, (A.days.get(dk) || 0) + 1);
+    if (w.wiki === 'incubatorwiki') { const m = /^W[a-z]\/([a-z][a-z-]{1,11})\//.exec(c.title); if (m) A.langs.add(m[1]); }
+    for (const t of new Set(extractTags(comment, user, c.title))) { const k = t.toLowerCase(); const o = A.tc.get(k) || { t, n: 0 }; o.n++; A.tc.set(k, o); }
+    // halaman: nilai = 2 x jumlah suntingan + (1 bila pernah baru)
+    const pk = w.wiki + '|' + c.ns + '|' + c.title; let v = (A.pg.get(pk) || 0) + 2; if (isNew) v |= 1; A.pg.set(pk, v);
+    if (isNew && c.ns === 6 && w.wiki === 'commonswiki') { A.upCount++; if (A.upTitles) A.upTitles.add(c.title); }
+  };
+  let done = 0, bigDone = 0, bigTotal = 0, bigStart = 0;
   let gotAll = 0;
   const progress2 = () => { if (gotAll >= 20000 && ui.note) ui.note(gotAll, bigTotal && bigDone >= 5 ? (Date.now() - bigStart) / bigDone * (bigTotal - bigDone) / 1000 : null); ui.progress(0.05 + 0.30 * (done + (bigTotal ? bigDone / bigTotal : 0)) / wikis.length); };
   // Ambil satu rentang waktu penuh (semua halaman) untuk satu wiki.
@@ -3118,9 +3134,7 @@ async function runWrapped(username, opts, ctx, ui) {
         if (FILTERS.ignoreNs.includes(c.ns)) { debug.ignored.ns3++; continue; }
         if (FILTERS.titlePatterns.some(r => r.test(c.title))) { debug.ignored.title++; continue; }
         if (FILTERS.summaryPatterns.some(r => r.test(comment))) { debug.ignored.summary++; continue; }
-        const e = { w, ns: c.ns, title: c.title, ts: Date.parse(c.timestamp), isNew: !!c.new, tags: extractTags(comment, user, c.title) };
-        if (w.wiki === 'incubatorwiki') { const m = /^W[a-z]\/([a-z][a-z-]{1,11})\//.exec(c.title); if (m) e.lang = m[1]; }
-        edits.push(e);
+        ingest(w, c, comment);
       }
       pages++;
       if (d.continue && d.continue.uccontinue) {
@@ -3162,20 +3176,17 @@ async function runWrapped(username, opts, ctx, ui) {
   })();
   await Promise.all([runSmall, runBig]);
   if (ctx.cancel) throw new Error('cancel');
-  if (!edits.length) { const e = new Error('noedits'); e.code = 'noedits'; e.user = user; throw e; }
-  edits.sort((a, b) => a.ts - b.ts);
+  if (!A.total) { const e = new Error('noedits'); e.code = 'noedits'; e.user = user; throw e; }
 
   // ---- agregasi lokal
-  const S = { user, year, start, now, wikis, debug, edits: edits.length };
-  const byWiki = new Map(); edits.forEach(e => byWiki.set(e.w, (byWiki.get(e.w) || 0) + 1));
+  const S = { user, year, start, now, wikis, debug, edits: A.total };
+  const byWiki = A.byWiki;
   S.projects = wikis.filter(w => byWiki.has(w)).map(w => ({ w, n: byWiki.get(w) })).sort((a, b) => b.n - a.n);
-  const langs = new Set();
+  const langs = A.langs;
   S.projects.forEach(p => p.w.lang && langs.add(p.w.lang));
-  edits.forEach(e => e.lang && langs.add(e.lang));
   S.langs = [...langs]; S.regional = S.langs.filter(l => !MAJOR_LANGS.has(l));
-  S.newPages = edits.filter(e => e.isNew).length;
-  const bk = [0, 0, 0, 0], wd = [0, 0, 0, 0, 0, 0, 0], months = Array(12).fill(0), days = new Map();
-  for (const e of edits) { const d = new Date(e.ts); bk[bucketOf(d.getHours())]++; wd[d.getDay()]++; months[d.getMonth()]++; const k = dayKey(d); days.set(k, (days.get(k) || 0) + 1); }
+  S.newPages = A.newPages;
+  const bk = A.bk, wd = A.wd, months = A.months, days = A.days;
   S.buckets = bk; S.weekdays = wd; S.months = months;
   S.bucketTop = bk.indexOf(Math.max(...bk)); S.weekdayTop = wd.indexOf(Math.max(...wd));
   S.activeDays = days.size;
@@ -3188,19 +3199,22 @@ async function runWrapped(username, opts, ctx, ui) {
   S.dayFlags = keys.map(k => k - jan1);
   S.daysSoFar = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5)) - jan1 + 1;
   // tagar acara: ambang >=3, maks 3
-  const tc = new Map();
-  for (const e of edits) for (const t of new Set(e.tags)) { const k = t.toLowerCase(); const o = tc.get(k) || { t, n: 0 }; o.n++; tc.set(k, o); }
-  S.tags = [...tc.values()].filter(o => o.n >= 3).sort((a, b) => b.n - a.n).slice(0, 3);
+  S.tags = [...A.tc.values()].filter(o => o.n >= 3).sort((a, b) => b.n - a.n).slice(0, 3);
   S.events = await fetchEvents(gu.id, year, ctx);   // acara terdaftar (CampaignEvents); kosong bila tidak ada / gagal
   ui.fact('f_fav', { b: S.bucketTop, wd: S.weekdayTop });
   if (S.streak >= 2) ui.fact('f_streak', { n: S.streak });
   ui.progress(0.36);
 
   // ---- Tahap 3: pageviews
-  const pg = new Map();
-  for (const e of edits) { const k = e.w.wiki + '|' + e.title; if (!pg.has(k)) pg.set(k, { w: e.w, title: e.title, ns: e.ns, isNew: false, views: null, edits: 0 }); const p = pg.get(k); p.edits++; if (e.isNew) p.isNew = true; }
-  const pages = [...pg.values()];
-  S.pages = pages; S.pagesCount = pages.length;
+  // batasi volume: halaman paling sering disunting dulu (maks 400), agar tidak membanjiri API
+  const PV_MAX = 400;
+  S.pagesCount = A.pg.size; S.pvCapped = A.pg.size > PV_MAX;
+  const order = [...A.pg.entries()].sort((a, b) => b[1] - a[1]).slice(0, PV_MAX).map(([k, v]) => {
+    const i1 = k.indexOf('|'), i2 = k.indexOf('|', i1 + 1);
+    return { w: wikiById.get(k.slice(0, i1)), ns: +k.slice(i1 + 1, i2), title: k.slice(i2 + 1), isNew: !!(v & 1), views: null, edits: v >> 1 };
+  });
+  A.pg = null;   // lepaskan peta halaman
+  const pages = order; S.pages = order;
   const yest = new Date(Date.now() - 864e5);
   const endD = new Date(Date.UTC(yest.getUTCFullYear(), yest.getUTCMonth(), yest.getUTCDate()));
   const lastOfMonth = new Date(Date.UTC(endD.getUTCFullYear(), endD.getUTCMonth() + 1, 0)).getUTCDate() === endD.getUTCDate();
@@ -3222,10 +3236,6 @@ async function runWrapped(username, opts, ctx, ui) {
   };
   if (reqs.length) {
     let lastFact = 0;
-    // batasi volume: halaman paling sering disunting dulu (maks 400), agar tidak membanjiri API
-    const PV_MAX = 400;
-    const order = pages.slice().sort((a, b) => b.edits - a.edits).slice(0, PV_MAX);
-    S.pvCapped = pages.length > PV_MAX;
     await pool(order, 5, async (p) => {
       await pageviewsFor(p); pdone++;
       if (pdone % 20 === 0) ui.progress(0.36 + 0.54 * pdone / order.length);
@@ -3244,12 +3254,11 @@ async function runWrapped(username, opts, ctx, ui) {
 
   // ---- Tahap 4: berkas (opsional)
   S.files = null;
-  const up = edits.filter(e => e.isNew && e.ns === 6 && e.w.wiki === 'commonswiki');
-  if (up.length) {
-    S.files = { uploaded: up.length, pages: null, wikis: null };
+  if (A.upCount) {
+    S.files = { uploaded: A.upCount, pages: null, wikis: null };
     if (opts.files && !ctx.stop && !ctx.cancel) {
       try {
-        const titles = [...new Set(up.map(e => e.title))]; const usage = new Set(), uw = new Set(); const batches = [];
+        const titles = [...A.upTitles]; const usage = new Set(), uw = new Set(); const batches = [];
         for (let i = 0; i < titles.length; i += 50) batches.push(titles.slice(i, i + 50));
         await pool(batches, 3, async (b) => {
           let cont = {};
