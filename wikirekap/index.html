@@ -765,6 +765,7 @@
                 truncatedWarning: 'Baru {loaded} edit yang termuat (satu pemuatan maksimal {n} edit, atau dibatalkan). Masih ada data berikutnya yang belum dimuat. Ekspor PDF/JSON saat ini hanya berisi data yang sudah dimuat.',
                 newBadge: 'Baru',
                 loadMore: 'Muat berikutnya',
+                loadAllLimit: 'Pemuatan dihentikan di {n} baris agar browser tetap lancar. Klik "Muat berikutnya" bila ingin melanjutkan.',
                 loadingMore: 'Memuat...',
                 cancel: 'Batal',
                 cancelled: 'Analisis dibatalkan.',
@@ -911,6 +912,7 @@
                 truncatedWarning: 'Only {loaded} edits are loaded so far (a single load fetches at most {n} edits, or it was cancelled). More data has not been loaded yet. PDF/JSON export currently contains only the data loaded so far.',
                 newBadge: 'New',
                 loadMore: 'Load more',
+                loadAllLimit: 'Loading stopped at {n} rows to keep the browser responsive. Click "Load more" to continue if needed.',
                 loadingMore: 'Loading...',
                 cancel: 'Cancel',
                 cancelled: 'Analysis cancelled.',
@@ -1454,7 +1456,7 @@
                     throw new Error(data.error.info || data.error.code || 'API error');
                 }
                 const contribs = data.query?.usercontribs || [];
-                allContribs = allContribs.concat(contribs);
+                for (const c of contribs) allContribs.push(c);
                 page++;
                 if (onPage) onPage(page, allContribs.length);
 
@@ -1513,7 +1515,7 @@
                             startContinue: w.next, filters: s.filters, signal
                         });
                         r.contribs.forEach(c => { c.wiki = w; });
-                        s.contribs = s.contribs.concat(r.contribs);
+                        for (const c of r.contribs) s.contribs.push(c);
                         collected += r.contribs.length;
                         if (r.contribs.length) gotAny = true;
                         w.next = r.next;
@@ -3159,18 +3161,21 @@
                 const r = await fetchAllUserContribs(session.proj, session.users.join('|'),
                     session.endISO, session.startISO,
                     { onPage, startContinue: session.next, filters: session.filters, signal });
-                session.contribs = session.contribs.concat(r.contribs);
+                for (const c of r.contribs) session.contribs.push(c);
                 session.next = r.next;
             });
         }
 
         // Memuat SEMUA kontribusi yang tersisa (beberapa pemuatan berturut-turut) dengan progres dan tombol Batal.
         // Jika dibatalkan, yang sudah termuat tetap dipakai dan sisanya bisa dilanjutkan.
+        const LOAD_ALL_MAX = 200000; // batas total baris untuk "Muat semua" (jutaan baris membuat tab macet)
         async function loadAllContribs() {
             if (!session || !session.next) return;
             const startLen = session.contribs.length;
+            let capped = false;
             await executeAnalysis(async (onPage, signal) => {
                 while (session.next) {
+                    if (session.contribs.length >= LOAD_ALL_MAX) { capped = true; break; }
                     try {
                         if (session.global) {
                             await fetchGlobalContribs((page, total) => onPage(page, session.contribs.length - startLen + total), signal, false);
@@ -3183,7 +3188,7 @@
                                 filters: session.filters,
                                 signal
                             });
-                        session.contribs = session.contribs.concat(r.contribs);
+                        for (const c of r.contribs) session.contribs.push(c);
                         session.next = r.next;
                     } catch (e) {
                         if (e.name === 'AbortError') return;
@@ -3191,6 +3196,7 @@
                     }
                 }
             });
+            if (capped) document.getElementById('status').textContent = translations[currentLang].loadAllLimit.replace('{n}', session.contribs.length.toLocaleString());
         }
 
         // fetchStep (opsional): pengambilan data awal. afterStep: pekerjaan berikutnya (default: menyusun tabel).
