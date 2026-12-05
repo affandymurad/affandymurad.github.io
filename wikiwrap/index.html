@@ -3101,9 +3101,9 @@ async function runWrapped(username, opts, ctx, ui) {
   ui.progress(0.05);
 
   // ---- Tahap 2: kontribusi
-  const edits = []; let done = 0, bigDone = 0, bigTotal = 0;
+  const edits = []; let done = 0, bigDone = 0, bigTotal = 0, bigStart = 0;
   let gotAll = 0;
-  const progress2 = () => { if (gotAll >= 20000 && ui.note) ui.note(gotAll); ui.progress(0.05 + 0.30 * (done + (bigTotal ? bigDone / bigTotal : 0)) / wikis.length); };
+  const progress2 = () => { if (gotAll >= 20000 && ui.note) ui.note(gotAll, bigTotal && bigDone >= 5 ? (Date.now() - bigStart) / bigDone * (bigTotal - bigDone) / 1000 : null); ui.progress(0.05 + 0.30 * (done + (bigTotal ? bigDone / bigTotal : 0)) / wikis.length); };
   // Ambil satu rentang waktu penuh (semua halaman) untuk satu wiki.
   const fetchRange = async (w, s0, e0, counter) => {
     let cont = null, pages = 0;
@@ -3142,7 +3142,7 @@ async function runWrapped(username, opts, ctx, ui) {
   }, ctx);
   const runBig = (async () => {
     for (const w of big) {
-      const sl = slicesFor(); bigTotal = sl.length; bigDone = 0;
+      const sl = slicesFor(); bigTotal = sl.length; bigDone = 0; bigStart = Date.now();
       const c = { got: 0, partial: false }; let failed = false;
       // Bila Wikimedia sudah membalas 429 berulang kali (rateHits >= 3), hanya satu pekerja yang lanjut (serial).
       let si = 0;
@@ -4024,10 +4024,58 @@ const LOADNOTE = {
   ja: 'とてもアクティブですね！ここまでに {n} 件の編集を読み込みました。数分かかります。しばらくお待ちください 💜',
   ko: '정말 활발하시네요! 지금까지 편집 {n}건을 읽었고 계속 늘고 있어요. 몇 분 걸리니 조금만 기다려 주세요 💜',
   zh: '你真活跃！目前已读取 {n} 次编辑，还在增加。需要几分钟，感谢耐心等待 💜',
-  ar: 'ما أنشطك! تمت قراءة {n} تعديلاً حتى الآن والعدد في ازدياد. سيستغرق الأمر بضع دقائق — شكرًا لصبرك 💜'
+  ar: 'ما أنشطك! تمت قراءة {n} تعديلاً حتى الآن والعدد في ازدياد. سيستغرق الأمر بضع دقائق — شكرًا لصبرك 💜',
+  nl: 'Wat ben jij actief! Al {n} bewerkingen gelezen en het worden er meer. Dit duurt een paar minuten — bedankt voor je geduld 💜',
+  th: 'ว้าว คุณแอ็กทีฟมาก! อ่านการแก้ไขแล้ว {n} รายการและยังเพิ่มขึ้นเรื่อย ๆ ขั้นตอนนี้ใช้เวลาสักครู่ ขอบคุณที่รอนะ 💜',
+  hi: 'वाह, आप बहुत सक्रिय हैं! अब तक {n} संपादन पढ़े गए हैं और संख्या बढ़ रही है। इसमें कुछ मिनट लगेंगे — धैर्य रखने के लिए धन्यवाद 💜',
+  vi: 'Chà, bạn hoạt động rất tích cực! Đã đọc {n} lượt sửa và vẫn đang tăng. Việc này mất vài phút — cảm ơn bạn đã kiên nhẫn 💜',
+  it: 'Che attività! Finora lette {n} modifiche e il numero cresce. Ci vorranno alcuni minuti — grazie per la pazienza 💜',
+  pl: 'Ale jesteś aktywny! Przeczytano już {n} edycji i ich przybywa. To potrwa kilka minut — dziękujemy za cierpliwość 💜',
+  tr: 'Vay, çok aktifsin! Şimdiye kadar {n} düzenleme okundu ve sayı artıyor. Bu birkaç dakika sürecek — sabrın için teşekkürler 💜',
+  uk: 'Оце активність! Прочитано вже {n} редагувань, і їх ще багато. Це займе кілька хвилин — дякуємо за терпіння 💜',
+  he: 'וואו, אתם פעילים מאוד! עד כה נקראו {n} עריכות והמספר גדל. זה ייקח כמה דקות — תודה על הסבלנות 💜',
+  sv: 'Vad aktiv du är! Hittills {n} redigeringar lästa och fler tillkommer. Det tar några minuter — tack för tålamodet 💜',
+  cs: 'Ty jsi ale aktivní! Zatím načteno {n} úprav a stále přibývají. Potrvá to pár minut — děkujeme za trpělivost 💜',
+  fa: 'چه فعال! تاکنون {n} ویرایش خوانده شده و همچنان ادامه دارد. این کار چند دقیقه طول می‌کشد — ممنون از صبرتان 💜',
+  fi: 'Vau, olet todella aktiivinen! Tähän mennessä luettu {n} muokkausta, ja määrä kasvaa. Tämä kestää muutaman minuutin — kiitos kärsivällisyydestä 💜',
+  hu: 'Hú, de aktív vagy! Eddig {n} szerkesztést olvastunk be, és még több jön. Ez pár percet vesz igénybe — köszönjük a türelmed 💜',
+  no: 'Så aktiv du er! Så langt er {n} redigeringer lest, og det kommer flere. Dette tar noen minutter — takk for tålmodigheten 💜',
+  ur: 'واہ، آپ بہت متحرک ہیں! اب تک {n} ترامیم پڑھی جا چکی ہیں اور تعداد بڑھ رہی ہے۔ اس میں چند منٹ لگیں گے — صبر کا شکریہ 💜',
+  bn: 'ওয়াও, আপনি খুবই সক্রিয়! এখন পর্যন্ত {n}টি সম্পাদনা পড়া হয়েছে, আরও বাড়ছে। এতে কয়েক মিনিট লাগবে — ধৈর্য ধরার জন্য ধন্যবাদ 💜',
+  el: 'Πόσο δραστήριος! Έχουν διαβαστεί {n} επεξεργασίες και συνεχίζουμε. Θα πάρει λίγα λεπτά — ευχαριστούμε για την υπομονή 💜',
+  uz: 'Voy, siz juda faolsiz! Hozircha {n} ta tahrir oʻqildi va yana koʻp. Bu bir necha daqiqa oladi — sabringiz uchun rahmat 💜'
 };
 let loadNoteOn = false;
-function showLoadNote(n) { const el = $('#loadNote'); if (!el) return; loadNoteOn = true; el.textContent = (LOADNOTE[lang] || LOADNOTE.en).replace('{n}', new Intl.NumberFormat(lang).format(n)); }
+const LOADETA = {
+  id: 'Perkiraan sisa: ±{m} menit.', en: 'Estimated time left: ±{m} min.', ms: 'Anggaran baki: ±{m} minit.', es: 'Tiempo restante estimado: ±{m} min.',
+  fr: 'Temps restant estimé : ±{m} min.', de: 'Geschätzte Restzeit: ±{m} Min.', pt: 'Tempo restante estimado: ±{m} min.', ru: 'Осталось примерно: ±{m} мин.',
+  ja: '残り時間の目安：約{m}分。', ko: '예상 남은 시간: 약 {m}분.', zh: '预计剩余：约 {m} 分钟。', ar: 'الوقت المتبقي تقريبًا: ±{m} دقيقة.',
+  nl: 'Geschatte resterende tijd: ±{m} min.',
+  th: 'เวลาที่เหลือโดยประมาณ: ราว {m} นาที',
+  hi: 'अनुमानित शेष समय: लगभग {m} मिनट।',
+  vi: 'Thời gian còn lại ước tính: ±{m} phút.',
+  it: 'Tempo rimanente stimato: ±{m} min.',
+  pl: 'Szacowany pozostały czas: ±{m} min.',
+  tr: 'Tahmini kalan süre: ±{m} dk.',
+  uk: 'Залишилося приблизно: ±{m} хв.',
+  he: 'זמן משוער שנותר: ±{m} דקות.',
+  sv: 'Beräknad återstående tid: ±{m} min.',
+  cs: 'Odhadovaný zbývající čas: ±{m} min.',
+  fa: 'زمان باقی‌مانده تقریبی: ±{m} دقیقه.',
+  fi: 'Arvioitu jäljellä oleva aika: ±{m} min.',
+  hu: 'Becsült hátralévő idő: ±{m} perc.',
+  no: 'Beregnet gjenstående tid: ±{m} min.',
+  ur: 'اندازاً باقی وقت: ±{m} منٹ۔',
+  bn: 'আনুমানিক বাকি সময়: ±{m} মিনিট।',
+  el: 'Εκτιμώμενος χρόνος που απομένει: ±{m} λεπτά.',
+  uz: 'Taxminiy qolgan vaqt: ±{m} daqiqa.'
+};
+function showLoadNote(n, eta) {
+  const el = $('#loadNote'); if (!el) return; loadNoteOn = true;
+  let t = (LOADNOTE[lang] || LOADNOTE.en).replace('{n}', new Intl.NumberFormat(lang).format(n));
+  if (eta != null && isFinite(eta) && eta >= 45) t += ' ' + (LOADETA[lang] || LOADETA.en).replace('{m}', new Intl.NumberFormat(lang).format(Math.max(1, Math.round(eta / 60))));
+  el.textContent = t;
+}
 let RUN = null;
 let dykLoop = null;
 async function start() {
@@ -4040,7 +4088,7 @@ async function start() {
   const ctx = { cancel: false, stop: false }; RUN = ctx;
   const ui = {
     progress: f => { $('#bar').style.width = (f * 100).toFixed(1) + '%'; },
-    note: n => showLoadNote(n),
+    note: (n, eta) => showLoadNote(n, eta),
     fact: () => {},   // fakta data pribadi tidak lagi ditampilkan di layar muat; yang tampil adalah 'Tahukah Anda?'
   };
   try {
