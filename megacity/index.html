@@ -193,19 +193,19 @@
         <span><strong>Guide language:</strong></span>
         <select id="sim-wiki-domain" title="Choose a Wikivoyage language edition">
           <option value="en.wikivoyage.org" data-flag="us" selected>English guide (most complete)</option>
-          <option value="id.wikivoyage.org" data-flag="id">Indonesian guide (English where missing)</option>
-          <option value="de.wikivoyage.org" data-flag="de">German guide (English where missing)</option>
-          <option value="fr.wikivoyage.org" data-flag="fr">French guide (English where missing)</option>
-          <option value="es.wikivoyage.org" data-flag="es">Spanish guide (English where missing)</option>
-          <option value="it.wikivoyage.org" data-flag="it">Italian guide (English where missing)</option>
-          <option value="pt.wikivoyage.org" data-flag="pt">Portuguese guide (English where missing)</option>
-          <option value="nl.wikivoyage.org" data-flag="nl">Dutch guide (English where missing)</option>
-          <option value="ru.wikivoyage.org" data-flag="ru">Russian guide (English where missing)</option>
-          <option value="zh.wikivoyage.org" data-flag="cn">Chinese guide (English where missing)</option>
-          <option value="ja.wikivoyage.org" data-flag="jp">Japanese guide (English where missing)</option>
-          <option value="sv.wikivoyage.org" data-flag="se">Swedish guide (English where missing)</option>
-          <option value="he.wikivoyage.org" data-flag="il">Hebrew guide (English where missing)</option>
-          <option value="bn.wikivoyage.org" data-flag="bd">Bengali guide (English where missing)</option>
+          <option value="id.wikivoyage.org" data-flag="id">Indonesian guide</option>
+          <option value="de.wikivoyage.org" data-flag="de">German guide</option>
+          <option value="fr.wikivoyage.org" data-flag="fr">French guide</option>
+          <option value="es.wikivoyage.org" data-flag="es">Spanish guide</option>
+          <option value="it.wikivoyage.org" data-flag="it">Italian guide</option>
+          <option value="pt.wikivoyage.org" data-flag="pt">Portuguese guide</option>
+          <option value="nl.wikivoyage.org" data-flag="nl">Dutch guide</option>
+          <option value="ru.wikivoyage.org" data-flag="ru">Russian guide</option>
+          <option value="zh.wikivoyage.org" data-flag="cn">Chinese guide</option>
+          <option value="ja.wikivoyage.org" data-flag="jp">Japanese guide</option>
+          <option value="sv.wikivoyage.org" data-flag="se">Swedish guide</option>
+          <option value="he.wikivoyage.org" data-flag="il">Hebrew guide</option>
+          <option value="bn.wikivoyage.org" data-flag="bd">Bengali guide</option>
         </select>
       </div>
     </div>
@@ -1899,14 +1899,20 @@
   // Country (ISO code) -> Wikivoyage edition. Countries that are not listed use the English edition.
   var COUNTRY_EDITION = (function () {
     var m = {}, add = function (ed, codes) { codes.split(' ').forEach(function (c) { m[c] = ed; }); };
-    add('id', 'id'); add('de', 'de at li'); add('fr', 'fr lu mc'); add('it', 'it sm va'); add('nl', 'nl sr'); add('pt', 'pt br ao mz cv');
-    add('es', 'es mx ar co cl pe ve ec bo py uy cr pa gt hn ni do cu gq'); add('ru', 'ru by'); add('zh', 'cn tw hk mo');
-    add('ja', 'jp'); add('sv', 'se'); add('he', 'il'); add('bn', 'bd');
+    // The first official language of the country that has a Wikivoyage edition; countries not listed use English.
+    add('id', 'id'); add('de', 'de at li ch'); add('fr', 'fr lu mc be-fr ht sn ci ml bf ne td cd cg ga cm mg bi dj km cf tg bj gn');
+    add('it', 'it sm va'); add('nl', 'nl sr be aw cw sx'); add('pt', 'pt br ao mz cv gw st tl');
+    add('es', 'es mx ar co cl pe ve ec bo py uy cr pa gt hn ni do cu gq sv pr'); add('ru', 'ru by kz kg'); add('zh', 'cn tw hk mo');
+    add('ja', 'jp'); add('sv', 'se'); add('he', 'il'); add('bn', 'bd'); add('el', 'gr cy'); add('fa', 'ir'); add('fi', 'fi');
+    add('hi', 'in'); add('pl', 'pl'); add('ps', 'af'); add('ro', 'ro md'); add('tr', 'tr'); add('uk', 'ua'); add('vi', 'vn');
     return m;
   })();
+  var EDITION_CACHE = {};
 
   // Which country is this point in? (Nominatim, country level only.) Resolves to an edition code, or '' when unknown.
   function detectEditionAt(lat, lng) {
+    var ck = lat.toFixed(1) + ',' + lng.toFixed(1);
+    if (EDITION_CACHE[ck]) return Promise.resolve(EDITION_CACHE[ck]);
     return new Promise(function (resolve) {
       var done = false, finish = function (v) { if (!done) { done = true; resolve(v); } };
       setTimeout(function () { finish(''); }, 4000);
@@ -1914,7 +1920,9 @@
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) {
           var cc = j && j.address && j.address.country_code ? String(j.address.country_code).toLowerCase() : '';
-          finish(cc ? (COUNTRY_EDITION[cc] || 'en') : '');
+          var ed = cc ? (COUNTRY_EDITION[cc] || 'en') : '';
+          if (ed) EDITION_CACHE[ck] = ed;
+          finish(ed);
         })
         .catch(function () { finish(''); });
     });
@@ -1924,9 +1932,12 @@
     if (!ed) return;
     var host = ed + '.wikivoyage.org', sel = document.getElementById('sim-wiki-domain');
     if (sel) {
+      var found = false;
       for (var i = 0; i < sel.options.length; i++) {
-        if (sel.options[i].value === host) { sel.selectedIndex = i; try { sel.dispatchEvent(new Event('mgsync')); } catch (e) {} break; }
+        if (sel.options[i].value === host) { found = true; break; }
       }
+      if (!found) { var o = document.createElement('option'); o.value = host; o.textContent = languageName(ed) + ' guide'; sel.appendChild(o); i = sel.options.length - 1; }
+      sel.selectedIndex = i; try { sel.dispatchEvent(new Event('mgsync')); } catch (e) {}
     } else {
       geoHostOverride = host;
     }
@@ -1956,8 +1967,7 @@
   function savePrefs(patch) { try { var o = loadPrefs(); Object.keys(patch).forEach(function (k) { o[k] = patch[k]; }); localStorage.setItem(PREF_KEY, JSON.stringify(o)); } catch (e) {} }
 
   function getHosts() {
-    var primary = getPrimaryHost();
-    return primary === CONFIG.FALLBACK_HOST ? [primary] : [primary, CONFIG.FALLBACK_HOST];
+    return [getPrimaryHost()]; // only the chosen edition (no English fallback)
   }
 
   /* ------------------------------------------------------------------
@@ -2372,9 +2382,9 @@
   }
 
   // Articles linked from the "Cities / Other destinations / Regions" sections of a region article
-  function fetchChildDestinations(host, label, extraProp, extraParams) {
+  function fetchChildDestinations(host, label, extraProp, extraParams, parentCoord) {
     var re = /^(cities|other destinations|regions|destinations|villes|autres destinations|régions|orte|weitere ziele|regionen|ciudades|otros destinos|regiones|città|altre destinazioni|cidades|outros destinos|steden|overige bestemmingen|города|другие места|城市|其他目的地|都市|その他の行き先|kota|tujuan lain|städer|andra resmål|regioner|ערים|יעדים נוספים|אזורים|শহর|শহরসমূহ|অন্যান্য গন্তব্য|অঞ্চল)$/i;
-    return apiGet(host, { action: 'parse', page: label, prop: 'sections', redirects: 1, format: 'json' }).then(function (d) {
+    return apiGet(host, { action: 'parse', page: label, prop: 'sections', redirects: 1, format: 'json' }).catch(function () { return {}; }).then(function (d) {
       var secs = (d.parse && d.parse.sections) || [];
       var picked = secs.filter(function (x) { return String(x.toclevel) === '1' && re.test(String(x.line).replace(/<[^>]*>/g, '').trim()); });
       return Promise.all(picked.slice(0, 3).map(function (x) {
@@ -2389,6 +2399,13 @@
           if (ln.ns === 0 && ln.exists !== undefined && !seen[t]) { seen[t] = 1; titles.push(t); }
         });
       });
+      return apiGet(host, { action: 'query', list: 'allpages', apprefix: label.charAt(0).toUpperCase() + label.slice(1) + '/', apnamespace: 0, aplimit: 50, format: 'json' })
+        .then(function (r) { return (r.query && r.query.allpages) || []; }, function () { return []; })
+        .then(function (subs) {
+          subs.forEach(function (sp) { if (!seen[sp.title]) { seen[sp.title] = 1; titles.push(sp.title); } });
+          return titles;
+        });
+    }).then(function (titles) {
       titles = titles.slice(0, 100);
       var batches = [];
       for (var i = 0; i < titles.length; i += 40) batches.push(titles.slice(i, i + 40));
@@ -2400,7 +2417,16 @@
           return (r.query && r.query.pages) ? Object.values(r.query.pages) : [];
         }, function () { return []; });
       })).then(function (arrs) {
-        return [].concat.apply([], arrs).filter(function (p) { return p.coordinates && p.coordinates[0]; });
+        var depth = label.split('/').length + 1;
+        return [].concat.apply([], arrs).filter(function (p) {
+          if (p.missing !== undefined) return false;
+          if (p.coordinates && p.coordinates[0]) return true;
+          // A district article without its own coordinates: keep it (direct subpages only) at the city's position
+          if (parentCoord && p.title && p.title.toLowerCase().indexOf(label.toLowerCase() + '/') === 0 && p.title.split('/').length === depth) {
+            p.coordinates = [{ lat: parentCoord.lat, lon: parentCoord.lon }]; p._inherit = true; return true;
+          }
+          return false;
+        });
       });
     }).catch(function () { return []; });
   }
@@ -2448,27 +2474,41 @@
         return p.title && p.title.toLowerCase() === labelLc;
       });
 
-      var labelPromise = (hasLabel || opts.includeLabel === false) ? Promise.resolve(null) : apiGet(host, Object.assign({
-        action: 'query',
-        titles: label,
-        redirects: 1,
-        prop: 'coordinates|extracts' + extraProp,
-        exintro: 1,
-        explaintext: 1,
-        exsentences: 2,
-        format: 'json'
-      }, extraParams)).then(function (d) {
-        var arr = (d.query && d.query.pages) ? Object.values(d.query.pages) : [];
-        return (arr[0] && arr[0].coordinates && arr[0].coordinates[0]) ? arr[0] : null;
-      }).catch(function () { return null; });
+      // The article may have no coordinates of its own (then it sits at the searched point, as an approximate spot);
+      // the label may carry a region suffix ("Tangerang Selatan, Banten"), so the part before the comma is tried too.
+      function lookupLabel(t) {
+        return apiGet(host, Object.assign({
+          action: 'query',
+          titles: t,
+          redirects: 1,
+          prop: 'coordinates|extracts' + extraProp,
+          exintro: 1,
+          explaintext: 1,
+          exsentences: 2,
+          format: 'json'
+        }, extraParams)).then(function (d) {
+          var arr = (d.query && d.query.pages) ? Object.values(d.query.pages) : [];
+          var pg = arr[0];
+          if (!pg || pg.missing !== undefined || pg.invalid !== undefined) return null;
+          if (!(pg.coordinates && pg.coordinates[0])) { pg.coordinates = [{ lat: lat, lon: lng }]; pg._inherit = true; }
+          return pg;
+        }).catch(function () { return null; });
+      }
+      var labelPromise = (hasLabel || opts.includeLabel === false) ? Promise.resolve(null) : lookupLabel(label).then(function (pg) {
+        var first = String(label).split(',')[0].trim();
+        return pg || (first && first !== label ? lookupLabel(first) : null);
+      });
 
       return labelPromise.then(function (labelPage) {
         if (labelPage) {
           pages.push(labelPage);
           hasLabel = true;
+          labelLc = labelPage.title.toLowerCase();
+          label = labelPage.title;
         }
         // Regions (e.g. a state) list their cities and destinations in sections; those lie far outside the radius
-        return (hasLabel ? fetchChildDestinations(host, label, extraProp, extraParams) : Promise.resolve([])).then(function (kids) {
+        var lp = pages.filter(function (p) { return p.title && p.title.toLowerCase() === labelLc && p.coordinates && p.coordinates[0]; })[0];
+        return (hasLabel ? fetchChildDestinations(host, label, extraProp, extraParams, lp && lp.coordinates[0]) : Promise.resolve([])).then(function (kids) {
           kids.forEach(function (k) {
             if (!pages.some(function (p) { return p.title === k.title; })) { k._child = true; pages.push(k); }
           });
@@ -2502,7 +2542,7 @@
               section: '',
               lat: pLat,
               lng: pLng,
-              approx: false,
+              approx: !!p._inherit,
               distanceKm: dist,
               address: 'City guide',
               phone: '',
@@ -4080,8 +4120,16 @@
     syncUrl();
 
     var token = ++state.searchToken;
-    fetchNearbyListings(lat, lng, state.radiusKm, label)
+    var lock = state.editionLock; state.editionLock = false; // a manual edition pick applies to the search it triggers
+    var simSel = document.getElementById('sim-wiki-domain');
+    var autoEd = !lock && !queryWiki() && !(simSel && simSel.value === WD_HOST) && state.src !== 'landmarks';
+    (autoEd ? detectEditionAt(lat, lng).then(function (ed) { if (token === state.searchToken) useEdition(ed || 'en'); }) : Promise.resolve())
+      .then(function () {
+        if (token !== state.searchToken) return null;
+        return fetchNearbyListings(lat, lng, state.radiusKm, label);
+      })
       .then(function (res) {
+        if (!res || token !== state.searchToken) return;
         if (token !== state.searchToken) return; // a newer search has started
         state.loading = false;
         state.items = res.items;
@@ -4788,6 +4836,7 @@
     if (sim) {
       sim.addEventListener('change', function () {
         geoHostOverride = '';
+        state.editionLock = true;
         state.primaryHost = getHosts()[0];
         updateChipsForSource();
         if (state.center) executeSearchAt(state.center.lat, state.center.lng, state.center.label, true);
