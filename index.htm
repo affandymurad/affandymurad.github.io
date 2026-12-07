@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Affandy Murad — App Crafter & IT Supervisor</title>
+    <title>Affandy Murad — Mobile Developer & IT Supervisor</title>
     <meta name="description" content="Portfolio and resume of Affandy Murad — Mobile Developer (iOS/Android), Cloud & AI Practitioner, and IT Supervisor based in Jakarta.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230066FF'/><text x='50' y='66' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-weight='700' font-size='44' fill='%23FFFFFF' text-anchor='middle'>AM</text></svg>" type="image/svg+xml">
     <style>
@@ -771,7 +771,7 @@
 
         .project-thumb {
             float: right;
-            width: 148px;
+            width: 168px;
             height: auto;
             aspect-ratio: 340 / 298;
             object-fit: cover;
@@ -783,7 +783,7 @@
 
         .project-video {
             float: right;
-            width: 132px;
+            width: 108px;
             aspect-ratio: 9 / 16;
             object-fit: contain;
             margin: 2px 0 10px 16px;
@@ -1243,8 +1243,8 @@
         .wt-readout {
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            padding: 14px 16px;
+            gap: 6px;
+            padding: 12px 14px;
             border-radius: var(--radius-md);
             background: var(--bg-subtle);
             border: 1px solid var(--border-hairline);
@@ -1253,7 +1253,10 @@
 
         .wt-canvas {
             display: block;
-            max-width: 100%;
+            /* The script sets a fixed pixel size; scale it down so the clock stays proportional to the card */
+            width: 100% !important;
+            height: auto !important;
+            max-width: 220px;
         }
 
         .wt-date {
@@ -1517,6 +1520,12 @@
             color: var(--text-tertiary);
             pointer-events: none;
         }
+
+        .wa-load svg { flex-shrink: 0; }
+
+        .wa-feats { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+        .wa-feats li { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; font-weight: 500; color: var(--text-secondary); }
+        .wa-feat-ico { width: 28px; height: 28px; border-radius: 8px; background: var(--accent-soft); color: var(--accent-text); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
         .wa-actions {
             display: flex;
@@ -2086,10 +2095,37 @@
         /* Wikikoran: edition chips + read button */
         .wk-edition { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; }
         .wk-chips { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
-        .wk-chip { padding: 5px 11px 5px 8px; font-size: 0.8rem; cursor: pointer; gap: 7px; }
-        .wk-chip .cp-flag { width: 18px; height: 13px; border-radius: 2px; }
+        .wk-pick { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .wk-nav { display: flex; align-items: center; gap: 8px; }
+        .wk-flag { width: 30px; height: 21px; border-radius: 4px; object-fit: cover; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14); background: var(--bg-subtle); }
+        .wk-arrow { width: 32px; height: 32px; }
+        #wkTitle, #wkDesc { transition: opacity 0.2s ease; }
+        #wkTitle.wk-out, #wkDesc.wk-out { opacity: 0; }
+        .wk-cur { font-size: 0.85rem; color: var(--text-secondary); }
+        .wk-cur strong { color: var(--text-primary); font-weight: 600; }
+        .wk-chip { padding: 7px 8px; cursor: pointer; }
+        .wk-chip .cp-flag { width: 24px; height: 17px; border-radius: 3px; }
         .wk-chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
         .wk-chip.active:hover { background: var(--accent); color: #FFFFFF; }
+
+        /* Shipped apps */
+        .apps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+        .app-card { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column; gap: 12px; transition: border-color 0.2s ease, box-shadow 0.25s ease; }
+        .app-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+        .app-top { display: flex; align-items: center; gap: 14px; min-width: 0; }
+        .app-icon { width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0; object-fit: cover; background: #FFFFFF; border: 1px solid var(--border-hairline); }
+        .app-name { font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+        .app-client { font-size: 0.8rem; color: var(--text-tertiary); line-height: 1.4; margin-top: 2px; }
+        .app-desc { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; }
+        .app-foot { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+        .app-plat { font-size: 0.72rem; font-weight: 600; padding: 3px 10px; border-radius: var(--radius-pill); background: var(--bg-subtle); color: var(--text-secondary); }
+        a.app-plat.link { background: var(--accent-soft); color: var(--accent-text); transition: background-color 0.15s ease, color 0.15s ease; }
+        a.app-plat.link:hover { background: var(--accent); color: #FFFFFF; }
+        .apps-more { margin-top: 16px; }
+        .cert-more { margin-top: 2px; }
+        .award-item a:hover { color: var(--accent-text); }
+        @media (max-width: 860px) { .apps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 560px) { .apps-grid { grid-template-columns: 1fr; } }
 
         /* Translate widget in the navbar */
         .navbar { position: relative; }
@@ -2322,6 +2358,7 @@
             </a>
 
             <nav class="nav-links" aria-label="Primary Navigation">
+                <a href="#apps" data-i18n="navApps">Apps</a>
                 <a href="#portfolio" data-i18n="navPortfolio">Portfolio</a>
                 <a href="#experience" data-i18n="navExperience">Experience</a>
                 <a href="#skills" data-i18n="navSkills">Skills</a>
@@ -2391,7 +2428,8 @@
 
     <!-- Mobile Navigation Drawer -->
     <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
-        <a href="#portfolio" data-i18n="navPortfolio">Portfolio</a>
+        <a href="#apps" data-i18n="navApps">Apps</a>
+                <a href="#portfolio" data-i18n="navPortfolio">Portfolio</a>
         <a href="#experience" data-i18n="navExperience">Experience</a>
         <a href="#skills" data-i18n="navSkills">Skills</a>
         <a href="#education" data-i18n="navEducation">Education</a>
@@ -2414,7 +2452,7 @@
                 </div>
 
                 <p class="hero-tagline" data-i18n="heroBio">
-                    <strong>The App Crafter.</strong> Building native iOS &amp; Android experiences, enterprise digital workflows, and AI-powered tools from Jakarta, Indonesia.
+                    <strong>Mobile developer and IT supervisor in Jakarta.</strong> 10+ years building iOS &amp; Android apps, enterprise systems and payment integrations. Today I lead internal software at Korindo Group, and build open web tools and AI apps on the side.
                 </p>
 
                 <div class="hero-actions">
@@ -2453,32 +2491,167 @@
             </aside>
         </section>
 
+        <!-- Shipped Apps Section -->
+        <section class="section" id="apps">
+            <div class="section-header">
+                <div>
+                    <span class="section-eyebrow">01 / Shipped Apps</span>
+                    <h2 class="section-title">Apps I've Shipped</h2>
+                    <p class="section-desc">Production iOS and Android apps for government, banking and retail clients. Some have since been retired from the app stores.</p>
+                </div>
+            </div>
+
+            <div class="apps-grid">
+                    <article class="app-card">
+                        <div class="app-top">
+                            <img class="app-icon" src="about/assets/portfolio/ehac/ehac_icon.svg" alt="" width="56" height="56" loading="lazy">
+                            <div>
+                                <h3 class="app-name" translate="no">eHAC Indonesia</h3>
+                                <p class="app-client">Ministry of Health RI</p>
+                            </div>
+                        </div>
+                        <p class="app-desc">Electronic Health Alert Card for travellers during COVID-19, the precursor to PeduliLindungi. I was the sole iOS developer.</p>
+                        <div class="app-foot"><span class="app-plat">iOS</span><a class="app-plat link" href="https://m.tribunnews.com/techno/2020/07/16/cara-membuat-e-hac-di-laman-inahackemkesgoid-dan-aplikasi-ehac-indonesia?page=all" target="_blank" rel="noopener noreferrer">News ↗</a></div>
+                    </article>
+                    <article class="app-card">
+                        <div class="app-top">
+                            <img class="app-icon" src="wikilokal/wikilokal.png" alt="" width="56" height="56" loading="lazy">
+                            <div>
+                                <h3 class="app-name" translate="no">Wikilokal</h3>
+                                <p class="app-client">Personal project</p>
+                            </div>
+                        </div>
+                        <p class="app-desc">Location-based explorer that shows nearby Wikipedia, Wikidata, Wikivoyage, Wiktionary and OpenStreetMap entries within 3 km.</p>
+                        <div class="app-foot"><span class="app-plat">Android</span><span class="app-plat">Web</span><a class="app-plat link" href="https://play.google.com/store/apps/details?id=kmt.commuterline.am" target="_blank" rel="noopener noreferrer">Google Play ↗</a><a class="app-plat link" href="wikilokal/" target="_blank" rel="noopener noreferrer">Open web app ↗</a></div>
+                    </article>
+                    <article class="app-card">
+                        <div class="app-top">
+                            <img class="app-icon" src="about/assets/portfolio/gakkum/gakkum_icon.svg" alt="" width="56" height="56" loading="lazy">
+                            <div>
+                                <h3 class="app-name" translate="no">Gakkum</h3>
+                                <p class="app-client">Ministry of Environment & Forestry</p>
+                            </div>
+                        </div>
+                        <p class="app-desc">Public complaint app for reporting environmental and forestry violations.</p>
+                        <div class="app-foot"><span class="app-plat">Android</span><a class="app-plat link" href="https://www.antaranews.com/berita/536099/klhk-luncurkan-aplikasi-pengaduan-gakkum" target="_blank" rel="noopener noreferrer">News ↗</a></div>
+                    </article>
+                    <article class="app-card">
+                        <div class="app-top">
+                            <img class="app-icon" src="about/assets/portfolio/lsc/lsc_icon.svg" alt="" width="56" height="56" loading="lazy">
+                            <div>
+                                <h3 class="app-name" translate="no">Legal Smart Channel</h3>
+                                <p class="app-client">Ministry of Law & Human Rights (BPHN)</p>
+                            </div>
+                        </div>
+                        <p class="app-desc">Free legal consultation app for the public.</p>
+                        <div class="app-foot"><span class="app-plat">Android</span><a class="app-plat link" href="https://www.jpnn.com/news/good-ada-aplikasi-legal-smart-channel-untuk-sarana-konsultasi-hukum-gratis" target="_blank" rel="noopener noreferrer">News ↗</a></div>
+                    </article>
+                    <article class="app-card">
+                        <div class="app-top">
+                            <img class="app-icon" src="about/assets/portfolio/games/games_icon.svg" alt="" width="56" height="56" loading="lazy">
+                            <div>
+                                <h3 class="app-name" translate="no">e-SAKI &amp; SI-APIN</h3>
+                                <p class="app-client">DJKI, Ministry of Law & Human Rights</p>
+                            </div>
+                        </div>
+                        <p class="app-desc">Mobile apps for DJKI's e-SAKI system, which makes budget management more transparent.</p>
+                        <div class="app-foot"><span class="app-plat">iOS</span><span class="app-plat">Android</span><a class="app-plat link" href="https://apps.apple.com/us/app/gadget-aplication-mobile-esaki/id1478392199" target="_blank" rel="noopener noreferrer">App Store ↗</a><a class="app-plat link" href="https://dgip.go.id/dengan-aplikasi-e-saki-pengelolaan-anggaran-djki-lebih-transparan" target="_blank" rel="noopener noreferrer">News ↗</a></div>
+                    </article>
+                    <article class="app-card">
+                        <div class="app-top">
+                            <img class="app-icon" src="about/assets/portfolio/otten/otten_icon.svg" alt="" width="56" height="56" loading="lazy">
+                            <div>
+                                <h3 class="app-name" translate="no">Otten Coffee</h3>
+                                <p class="app-client">Otten Coffee Indonesia</p>
+                            </div>
+                        </div>
+                        <p class="app-desc">Flagship native iOS app of a specialty coffee marketplace, built with Swift and VIPER.</p>
+                        <div class="app-foot"><span class="app-plat">iOS</span><a class="app-plat link" href="https://apps.apple.com/id/app/otten-coffee/id1109688110" target="_blank" rel="noopener noreferrer">App Store ↗</a></div>
+                    </article>
+            </div>
+
+            <details class="earlier apps-more">
+                <summary>
+                    <span class="when-closed">Show 4 more apps</span>
+                    <span class="when-open">Hide more apps</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </summary>
+                <div class="apps-grid" style="margin-top: 16px;">
+                    <article class="app-card">
+                        <div class="app-top">
+                            <img class="app-icon" src="about/assets/portfolio/rhb/rhb_icon.svg" alt="" width="56" height="56" loading="lazy">
+                            <div>
+                                <h3 class="app-name" translate="no">RHB Mobile Banking &amp; RHBNow Cambodia</h3>
+                                <p class="app-client">RHB Bank</p>
+                            </div>
+                        </div>
+                        <p class="app-desc">Mobile banking apps for RHB in Malaysia and Cambodia, developed at Hitachi eBworx.</p>
+                        <div class="app-foot"><span class="app-plat">Android</span><a class="app-plat link" href="https://play.google.com/store/apps/details?id=com.rhbgroup.rhbmobilebanking" target="_blank" rel="noopener noreferrer">Google Play (Malaysia) ↗</a></div>
+                    </article>
+                    <article class="app-card">
+                        <div class="app-top">
+                            <img class="app-icon" src="about/assets/portfolio/masjawa/masjawa_icon.svg" alt="" width="56" height="56" loading="lazy">
+                            <div>
+                                <h3 class="app-name" translate="no">Mas Jawa</h3>
+                                <p class="app-client">Accessibility</p>
+                            </div>
+                        </div>
+                        <p class="app-desc">App that makes everyday tasks easier for visually impaired users.</p>
+                        <div class="app-foot"><span class="app-plat">Android</span><a class="app-plat link" href="https://www.inibaru.id/pasar-kreatif/memudahkan-penyandang-tunanetra-dengan-aplikasi-mas-jawa-t-netra" target="_blank" rel="noopener noreferrer">News ↗</a></div>
+                    </article>
+                    <article class="app-card">
+                        <div class="app-top">
+                            <img class="app-icon" src="about/assets/portfolio/mycampus/mycampus_icon.svg" alt="" width="56" height="56" loading="lazy">
+                            <div>
+                                <h3 class="app-name" translate="no">MyCampus UG</h3>
+                                <p class="app-client">Gunadarma University</p>
+                            </div>
+                        </div>
+                        <p class="app-desc">Campus information app for students, built with the BEM FIKTI student organisation.</p>
+                        <div class="app-foot"><span class="app-plat">Android</span><a class="app-plat link" href="https://fikti.bem.gunadarma.ac.id/2018/10/18/mycampus-ug-apps/" target="_blank" rel="noopener noreferrer">News ↗</a></div>
+                    </article>
+                    <article class="app-card">
+                        <div class="app-top">
+                            <img class="app-icon" src="about/assets/portfolio/kursvalas/kursvalas_icon.svg" alt="" width="56" height="56" loading="lazy">
+                            <div>
+                                <h3 class="app-name" translate="no">Kurvasi</h3>
+                                <p class="app-client">Personal project</p>
+                            </div>
+                        </div>
+                        <p class="app-desc">Currency exchange-rate app built for a Dicoding challenge.</p>
+                        <div class="app-foot"><span class="app-plat">Android</span><a class="app-plat link" href="https://www.dicoding.com/challenges/312/winningapps" target="_blank" rel="noopener noreferrer">Dicoding ↗</a></div>
+                    </article>
+                </div>
+            </details>
+        </section>
+
         <!-- Portfolio Section -->
         <section class="section" id="portfolio">
             <div class="section-header">
                 <div>
-                    <span class="section-eyebrow">01 / Selected Works</span>
+                    <span class="section-eyebrow">02 / Side Projects</span>
                     <h2 class="section-title" data-i18n="portfolioTitle">Portfolio</h2>
-                    <p class="section-desc" data-i18n="portfolioLead">Products, civic tools, and AI experiments crafted for real-world utility.</p>
+                    <p class="section-desc" data-i18n="portfolioLead">Side projects you can try right now: Wikimedia tools, AI apps and everyday utilities. My professional app work (government, banking, retail) is under Apps.</p>
                 </div>
 
                 <div class="filter-group" role="group" aria-label="Filter projects">
                     <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true"><span data-i18n="filterAll">All</span><span class="filter-count" aria-hidden="true"></span></button>
-                    <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false"><span data-i18n="filterAI">AI &amp; Tools</span><span class="filter-count" aria-hidden="true"></span></button>
-                    <button type="button" class="filter-btn" data-filter="civic" aria-pressed="false"><span data-i18n="filterCivic">Civic &amp; Culture</span><span class="filter-count" aria-hidden="true"></span></button>
+                    <button type="button" class="filter-btn" data-filter="wiki" aria-pressed="false"><span data-i18n="filterWiki">Wikimedia</span><span class="filter-count" aria-hidden="true"></span></button>
+                    <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false"><span data-i18n="filterAI">AI Apps</span><span class="filter-count" aria-hidden="true"></span></button>
+                    <button type="button" class="filter-btn" data-filter="tools" aria-pressed="false"><span data-i18n="filterTools">Everyday Tools</span><span class="filter-count" aria-hidden="true"></span></button>
                 </div>
             </div>
 
             <div class="portfolio-grid" id="portfolio-grid">
                 <!-- 1. Public Holiday Calendar -->
-                <article class="project-card featured" data-category="civic">
+                <article class="project-card featured" data-category="tools">
                     <div class="cp-bgwrap" aria-hidden="true"><span class="cp-bg" id="cpBg"></span></div>
                     <div>
                         <div class="project-head">
                             <div class="project-icon" aria-hidden="true">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                             </div>
-                            <span class="project-tag">Civic Utility</span>
+                            <span class="project-tag">Utility</span>
                         </div>
                         <h3 class="project-title" data-i18n="p1Title">Public Holiday Calendar</h3>
                         <p class="project-desc" data-i18n="p1Desc">Interactive public holiday calendar for 17 countries across ASEAN and East Asia, with long weekends and PDF export.</p>
@@ -2508,8 +2681,40 @@
                     </div>
                 </article>
 
+                <!-- 5. Wikiabstrak + Wikigaleri -->
+                <article class="project-card" data-category="wiki" id="waCard">
+                    <div>
+                        <div class="project-head">
+                            <div class="project-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+                            </div>
+                            <span class="project-tag">Wikimedia · Android</span>
+                        </div>
+                        <h3 class="project-title" data-i18n="p10Title">Place Explorer</h3>
+                        <p class="project-desc" data-i18n="p10Desc">Search a city for a quick profile from Wikimedia, then continue in Wikilokal (nearby places), Wikigaleri (photos), Wikiabstrak or Megacity (trip planner).</p>
+                        <ul class="wa-feats">
+                            <li><span class="wa-feat-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span><span>Key facts from Wikidata</span></li>
+                            <li><span class="wa-feat-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span><span>Photos from Wikimedia Commons</span></li>
+                            <li><span class="wa-feat-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></span><span>Travel guide from Wikivoyage</span></li>
+                        </ul>
+                    </div>
+                    <form class="cp-row wa-form" id="waForm" role="search" autocomplete="off">
+                        <label class="wa-field">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L14 14"/></svg>
+                            <input type="text" id="waInput" class="wa-input" placeholder="Search any city, e.g. Jakarta" data-ph="p10Ph" spellcheck="false" aria-label="Search" maxlength="120">
+                            <button type="button" class="wa-clear" id="waClear" aria-label="Clear" title="Clear" hidden>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                            </button>
+                        </label>
+                        <button type="submit" class="wk-go cp-go" id="waGo" title="Search">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                            <span class="sr-only">Search</span>
+                        </button>
+                    </form>
+                </article>
+
                 <!-- 2. Wikipindai -->
-                <article class="project-card" data-category="ai">
+                <article class="project-card" data-category="wiki">
                     <div>
                         <div class="project-head">
                             <div class="project-icon" aria-hidden="true">
@@ -2517,9 +2722,9 @@
                             </div>
                             <span class="project-tag">Browser Extension</span>
                         </div>
-                        <h3 class="project-title">Wikipindai (30 interface languages)</h3>
+                        <h3 class="project-title" translate="no">Wikipindai</h3>
                         <img class="project-thumb" src="images/portfolio/wikipindai.png" alt="Wikipindai side panel showing results for Borobudur Temple across Wikipedia, Wikidata, Wikivoyage and other Wikimedia projects" width="340" height="298" loading="lazy">
-                        <p class="project-desc" data-i18n="p12Desc">Browser extension to search seven Wikimedia projects without leaving the page: select text on any site, right-click.</p>
+                        <p class="project-desc" data-i18n="p12Desc">Browser extension for Chrome and Firefox, in 30 languages. Select text on any website, right-click, and look it up across seven Wikimedia projects without leaving the page.</p>
                     </div>
                     <div class="project-links">
                         <a href="https://chromewebstore.google.com/detail/wikipindai/glcobijbpcbmoafkildiogicojdbdnkg" class="link-chip" target="_blank" rel="noopener noreferrer"><svg class="br-ico" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 12 22.39 6A12 12 0 0 0 1.61 6Z"/><path fill="#34A853" d="M12 12 1.61 6A12 12 0 0 0 12 24Z"/><path fill="#FBBC04" d="M12 12 12 24A12 12 0 0 0 22.39 6Z"/><circle cx="12" cy="12" r="5.4" fill="#fff"/><circle cx="12" cy="12" r="4.1" fill="#4285F4"/></svg>Chrome Web Store ↗</a>
@@ -2527,16 +2732,116 @@
                     </div>
                 </article>
 
+                <!-- Wikiwrap -->
+                <article class="project-card" data-category="wiki">
+                    <div>
+                        <div class="project-head">
+                            <div class="project-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m10 8 6 4-6 4z"/></svg>
+                            </div>
+                            <span class="project-tag">Wikimedia</span>
+                        </div>
+                        <h3 class="project-title" translate="no">Wikiwrap</h3>
+                        <video class="project-video" src="wikiwrap/preview.mp4#t=0.1" preload="metadata" controls playsinline aria-label="Wikiwrap sample: a year-in-review video of Wikimedia contributions"></video>
+                        <p class="project-desc">Your Wikimedia year in review, Spotify Wrapped style. Enter a username to see your edits, top pages, streaks and busiest days as animated slides, then export a vertical video to share. Runs in your browser on public Wikimedia data.</p>
+                    </div>
+                    <div class="project-links">
+                        <a href="wikiwrap/" class="link-chip" target="_blank" rel="noopener noreferrer">Create Yours ↗</a>
+                    </div>
+                </article>
+
+                <!-- 2. Wikikoran -->
+                <article class="project-card" data-category="wiki" id="wkCard" translate="no">
+                    <div>
+                        <div class="project-head">
+                            <div class="wk-pick">
+                                <div class="project-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8z"/></svg>
+                            </div>
+                                <div class="wk-nav" role="group" aria-label="Edition language">
+                                    <button type="button" class="icon-btn wk-arrow" id="wkPrev" aria-label="Previous language" title="Previous language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                                    <img class="wk-flag" id="wkFlag" src="https://flagcdn.com/us.svg" alt="" width="30" height="21">
+                                    <button type="button" class="icon-btn wk-arrow" id="wkNext" aria-label="Next language" title="Next language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+                                </div>
+                            </div>
+                            
+                            <span class="project-tag">Wikimedia</span>
+                        </div>
+                        <h3 class="project-title" id="wkTitle" lang="en">The Wikipedia Gazette</h3>
+                        <p class="project-desc" id="wkDesc" lang="en">Daily reading from the free encyclopedia</p>
+                    </div>
+                    <div class="wk-edition">
+                        <p class="wk-cur"><span>31 language editions:</span> <strong id="wkCur" translate="no">English</strong></p>
+                        <a class="btn-primary wk-read" id="wkGo" href="wikikoran/#en" target="_blank" rel="noopener">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+                            <span id="wkGoText">Read</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 5. Kongkow -->
+                <article class="project-card" data-category="ai">
+                    <div>
+                        <div class="project-head">
+                            <div class="project-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                            </div>
+                            <span class="project-tag">AI · Travel</span>
+                        </div>
+                        <h3 class="project-title" data-i18n="p7Title">Kongkow</h3>
+                        <p class="project-desc" data-i18n="p7Desc">Tell it your mood, location and budget, and get local destination ideas to match.</p>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://kongkow.netlify.app" class="link-chip" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
+                    </div>
+                </article>
+
+                <!-- 8. Pariwara (swapped with Rowot) -->
+                <article class="project-card" data-category="ai">
+                    <div>
+                        <div class="project-head">
+                            <div class="project-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+                            </div>
+                            <span class="project-tag">AI · Marketing</span>
+                        </div>
+                        <h3 class="project-title" data-i18n="p6Title">Pariwara</h3>
+                        <p class="project-desc" data-i18n="p6Desc">AI advisor that drafts advertising strategy and campaign ideas for Indonesian creative small businesses.</p>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://pariwara.netlify.app" class="link-chip" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
+                    </div>
+                </article>
+
+                <!-- 6. Kurs Saldo -->
+                <article class="project-card" data-category="tools">
+                    <div>
+                        <div class="project-head">
+                            <div class="project-icon" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            </div>
+                            <span class="project-tag">Finance</span>
+                        </div>
+                        <h3 class="project-title" data-i18n="p2Title">Kurs Saldo</h3>
+                        <p class="project-desc" data-i18n="p2Desc">Live Rupiah exchange rates, plus the day's key economic headlines in one place.</p>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://kurs-saldo.netlify.app" class="link-chip" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
+                    </div>
+                </article>
+
                 <!-- 4. World Time -->
-                <article class="project-card" data-category="ai" id="wtCard">
+                <article class="project-card" data-category="tools" id="wtCard">
                     <div>
                         <div class="project-head">
                             <div class="project-icon" aria-hidden="true">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
                             </div>
-                            <span class="project-tag">Time Utility</span>
+                            <span class="project-tag">Utility</span>
                         </div>
-                        <h3 class="project-title" data-i18n="p9Title">World Time (300+ cities and time zones)</h3>
+                        <h3 class="project-title" data-i18n="p9Title">World Time</h3>
+                        <p class="project-desc" data-i18n="p9Desc">Live clock for 300+ cities and time zones. Pick a zone or open the full world clock.</p>
                     </div>
                     <div class="wt-picker">
                         <div class="wt-readout" aria-live="off">
@@ -2553,16 +2858,16 @@
                 </article>
 
                 <!-- 7. Kalender Rowot Sasak -->
-                <article class="project-card" data-category="civic" id="rwCard">
+                <article class="project-card" data-category="tools" id="rwCard">
                     <div>
                         <div class="project-head">
                             <div class="project-icon" aria-hidden="true">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2"/></svg>
                             </div>
-                            <span class="project-tag">Cultural Heritage</span>
+                            <span class="project-tag">Culture</span>
                         </div>
                         <h3 class="project-title" data-i18n="p4Title">Rowot Sasak Calendar</h3>
-                        <p class="project-desc" data-i18n="p4Desc">Interactive traditional Sasak calendar from Lombok, anchored on the rising of the Pleiades (Rowot): Hijri dates, the 12 mangse seasons, the 30-wuku cycle, and daily nage directions.</p>
+                        <p class="project-desc" data-i18n="p4Desc">Traditional Sasak calendar from Lombok, built on the rising of the Pleiades (Rowot). Shows Hijri dates, the 12 seasons, the 30-week cycle and daily directions.</p>
                     </div>
                     <div>
                         <div class="cp-row">
@@ -2585,133 +2890,6 @@
                         </div>
                     </div>
                 </article>
-
-                <!-- 2. Wikikoran -->
-                <article class="project-card" data-category="civic" id="wkCard" translate="no">
-                    <div>
-                        <div class="project-head">
-                            <div class="project-icon" aria-hidden="true">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8z"/></svg>
-                            </div>
-                            <span class="project-tag">Open Knowledge</span>
-                        </div>
-                        <h3 class="project-title" id="wkTitle" lang="en">The Wikipedia Gazette</h3>
-                        <p class="project-desc" id="wkDesc" lang="en">Daily reading from the free encyclopedia</p>
-                    </div>
-                    <div class="wk-edition">
-                        <div class="wk-chips" id="wkChips" role="group" aria-label="Edition language"></div>
-                        <a class="btn-primary wk-read" id="wkGo" href="wikikoran/#en" target="_blank" rel="noopener">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
-                            <span id="wkGoText">Read</span>
-                            <span aria-hidden="true">↗</span>
-                        </a>
-                    </div>
-                </article>
-
-                <!-- Wikiwrap -->
-                <article class="project-card" data-category="civic">
-                    <div>
-                        <div class="project-head">
-                            <div class="project-icon" aria-hidden="true">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m10 8 6 4-6 4z"/></svg>
-                            </div>
-                            <span class="project-tag">Open Knowledge</span>
-                        </div>
-                        <h3 class="project-title" translate="no">Wikiwrap</h3>
-                        <video class="project-video" src="wikiwrap/preview.mp4#t=0.1" preload="metadata" controls playsinline aria-label="Wikiwrap sample: a year-in-review video of Wikimedia contributions"></video>
-                        <p class="project-desc">Your Wikimedia year in review, Spotify Wrapped style. Enter a username and Wikiwrap pulls your edits, top pages, most active projects, streaks and busiest days from Wikipedia, Wikimedia Commons, Wikidata and other sister projects, then turns them into animated story slides. Export it as a vertical video, ready to share on social media. Everything runs in your browser using public Wikimedia data, so there is nothing to install.</p>
-                    </div>
-                    <div class="project-links">
-                        <a href="wikiwrap/" class="link-chip" target="_blank" rel="noopener noreferrer">Create Yours ↗</a>
-                    </div>
-                </article>
-
-                <!-- 5. Wikiabstrak + Wikigaleri -->
-                <article class="project-card" data-category="civic" id="waCard">
-                    <div>
-                        <div class="project-head">
-                            <div class="project-icon" aria-hidden="true">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
-                            </div>
-                            <span class="project-tag">Open Knowledge</span>
-                        </div>
-                        <h3 translate="no" class="project-title" data-i18n="p10Title">Wikilokal, Wikiabstrak, Wikigaleri &amp; Megacity</h3>
-                        <p class="project-desc" data-i18n="p10Desc">Search any place: get the top Wikidata item, Wikimedia Commons photos and a Wikivoyage travel guide, then open it in Wikilokal (nearby places), Wikiabstrak (abstracts and tools for contributing to Abstract Wikipedia), Wikigaleri (photo gallery) or Megacity (trip planner).</p>
-                    </div>
-                    <form class="cp-row wa-form" id="waForm" role="search" autocomplete="off">
-                        <label class="wa-field">
-                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5L14 14"/></svg>
-                            <input type="text" id="waInput" class="wa-input" placeholder="Search anything, e.g. Jakarta" data-ph="p10Ph" spellcheck="false" aria-label="Search" maxlength="120">
-                            <button type="button" class="wa-clear" id="waClear" aria-label="Clear" title="Clear" hidden>
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-                            </button>
-                        </label>
-                        <button type="submit" class="wk-go cp-go" id="waGo" title="Search">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                            <span class="sr-only">Search</span>
-                        </button>
-                    </form>
-                    <div class="wa-chips" id="waChips" role="group" aria-label="Popular cities">
-                        <button type="button" class="link-chip" data-q="Jakarta"><img src="https://flagcdn.com/id.svg" alt="" width="20" height="14" loading="lazy"><span>Jakarta</span></button>
-                        <button type="button" class="link-chip" data-q="Kuala Lumpur"><img src="https://flagcdn.com/my.svg" alt="" width="20" height="14" loading="lazy"><span>Kuala Lumpur</span></button>
-                        <button type="button" class="link-chip" data-q="Singapore"><img src="https://flagcdn.com/sg.svg" alt="" width="20" height="14" loading="lazy"><span>Singapore</span></button>
-                        <button type="button" class="link-chip" data-q="Manila"><img src="https://flagcdn.com/ph.svg" alt="" width="20" height="14" loading="lazy"><span>Manila</span></button>
-                        <button type="button" class="link-chip" data-q="Doha"><img src="https://flagcdn.com/qa.svg" alt="" width="20" height="14" loading="lazy"><span>Doha</span></button>
-                        <button type="button" class="link-chip" data-q="Bangkok"><img src="https://flagcdn.com/th.svg" alt="" width="20" height="14" loading="lazy"><span>Bangkok</span></button>
-                        <button type="button" class="link-chip" data-q="Bandar Seri Begawan"><img src="https://flagcdn.com/bn.svg" alt="" width="20" height="14" loading="lazy"><span>Bandar Seri Begawan</span></button>
-                    </div>
-                </article>
-
-                <!-- 5. Kongkow -->
-                <article class="project-card" data-category="ai">
-                    <div>
-                        <div class="project-head">
-                            <div class="project-icon" aria-hidden="true">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-                            </div>
-                            <span class="project-tag">AI Tourism</span>
-                        </div>
-                        <h3 class="project-title" data-i18n="p7Title">Kongkow</h3>
-                        <p class="project-desc" data-i18n="p7Desc">Contextual local tourism radar transforming mood, location, and budget into curated destination ideas.</p>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://kongkow.netlify.app" class="link-chip" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
-                    </div>
-                </article>
-
-                <!-- 6. Kurs Saldo -->
-                <article class="project-card" data-category="ai">
-                    <div>
-                        <div class="project-head">
-                            <div class="project-icon" aria-hidden="true">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                            </div>
-                            <span class="project-tag">Finance &amp; Data</span>
-                        </div>
-                        <h3 class="project-title" data-i18n="p2Title">Kurs Saldo</h3>
-                        <p class="project-desc" data-i18n="p2Desc">Real-time Indonesian Rupiah exchange rate aggregator paired with curated daily economic headlines.</p>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://kurs-saldo.netlify.app" class="link-chip" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
-                    </div>
-                </article>
-
-                <!-- 8. Pariwara (swapped with Rowot) -->
-                <article class="project-card" data-category="ai">
-                    <div>
-                        <div class="project-head">
-                            <div class="project-icon" aria-hidden="true">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
-                            </div>
-                            <span class="project-tag">AI Marketing</span>
-                        </div>
-                        <h3 class="project-title" data-i18n="p6Title">Pariwara</h3>
-                        <p class="project-desc" data-i18n="p6Desc">AI-powered advertising strategy and campaign advisor tailored for Indonesian creative economy MSMEs.</p>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://pariwara.netlify.app" class="link-chip" target="_blank" rel="noopener noreferrer">Launch App ↗</a>
-                    </div>
-                </article>
             </div>
         </section>
 
@@ -2719,7 +2897,7 @@
         <section class="section" id="experience">
             <div class="section-header">
                 <div>
-                    <span class="section-eyebrow">02 / Career Track</span>
+                    <span class="section-eyebrow">03 / Career Track</span>
                     <h2 class="section-title" data-i18n="expTitle">Experience</h2>
                     <p class="section-desc" data-i18n="expLead">Over 10 years shipping mobile apps, enterprise systems, and payment integrations.</p>
                 </div>
@@ -2849,7 +3027,7 @@
         <section class="section" id="skills">
             <div class="section-header">
                 <div>
-                    <span class="section-eyebrow">03 / Capabilities</span>
+                    <span class="section-eyebrow">04 / Capabilities</span>
                     <h2 class="section-title" data-i18n="skillsTitle">Skills &amp; Stack</h2>
                 </div>
             </div>
@@ -2883,8 +3061,8 @@
                         <li>Azure AI Engineer Associate</li>
                         <li>Azure OpenAI</li>
                         <li>Gemini API</li>
-                        <li>Cybersecurity</li>
-                        <li>Business Intelligence</li>
+                        <li>Cybersecurity (Google Certificate)</li>
+                        <li>Business Intelligence (Google Certificate)</li>
                     </ul>
                 </div>
 
@@ -2904,7 +3082,7 @@
         <section class="section" id="education">
             <div class="section-header">
                 <div>
-                    <span class="section-eyebrow">04 / Credentials</span>
+                    <span class="section-eyebrow">05 / Credentials</span>
                     <h2 class="section-title" data-i18n="eduAchTitle">Education &amp; Recognition</h2>
                 </div>
             </div>
@@ -2929,7 +3107,7 @@
                     <div class="award-list">
                         <div class="award-item">
                             <span class="award-icon" aria-hidden="true">✦</span>
-                            <span data-i18n="ach1">Microsoft Certified: Azure AI Engineer Associate (Jul 2025)</span>
+                            <a href="https://learn.microsoft.com/en-gb/users/affandymurad/credentials/1c4103a07bc5953f" target="_blank" rel="noopener noreferrer"><span data-i18n="ach1">Microsoft Certified: Azure AI Engineer Associate (Jul 2025)</span> ↗</a>
                         </div>
                         <div class="award-item">
                             <span class="award-icon" aria-hidden="true">✦</span>
@@ -2943,6 +3121,39 @@
                             <span class="award-icon" aria-hidden="true">✦</span>
                             <span data-i18n="ach4">Google Student Ambassador 2013–2014 — Representing Gunadarma University (1 of 136 in SEA)</span>
                         </div>
+                        <details class="earlier cert-more">
+                            <summary>
+                                <span class="when-closed">Show 6 more certificates</span>
+                                <span class="when-open">Hide certificates</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                            </summary>
+                            <div class="award-list" style="margin-top: 12px;">
+                            <div class="award-item">
+                                <span class="award-icon" aria-hidden="true">✦</span>
+                                <a href="https://www.coursera.org/account/accomplishments/specialization/GHW1OENRCVSD" target="_blank" rel="noopener noreferrer">Google Cybersecurity Certificate · Coursera (Sep 2024) ↗</a>
+                            </div>
+                            <div class="award-item">
+                                <span class="award-icon" aria-hidden="true">✦</span>
+                                <a href="https://www.coursera.org/account/accomplishments/specialization/WK45CMHJNUIT" target="_blank" rel="noopener noreferrer">Google Business Intelligence Certificate · Coursera ↗</a>
+                            </div>
+                            <div class="award-item">
+                                <span class="award-icon" aria-hidden="true">✦</span>
+                                <a href="https://www.coursera.org/account/accomplishments/specialization/X7J2VUQE2SKA" target="_blank" rel="noopener noreferrer">Google UX Design Certificate · Coursera (Jul 2024) ↗</a>
+                            </div>
+                            <div class="award-item">
+                                <span class="award-icon" aria-hidden="true">✦</span>
+                                <a href="https://www.coursera.org/account/accomplishments/professional-cert/ATTKFLN3X83R" target="_blank" rel="noopener noreferrer">Google Project Management Certificate · Coursera (Aug 2023) ↗</a>
+                            </div>
+                            <div class="award-item">
+                                <span class="award-icon" aria-hidden="true">✦</span>
+                                <a href="https://www.credential.net/5754d40b-45b8-4b4e-a115-dca6f8bbae86" target="_blank" rel="noopener noreferrer">Google Play Academy · Store Listing Certificate ↗</a>
+                            </div>
+                            <div class="award-item">
+                                <span class="award-icon" aria-hidden="true">✦</span>
+                                <span>INCO Academy · Green Digital Certificate 1.0 (Apr 2024)</span>
+                            </div>
+                            </div>
+                        </details>
                     </div>
                 </div>
             </div>
@@ -3159,13 +3370,14 @@
            ========================================================================== */
         const i18n = {
             EN: {
+                navApps: "Apps",
                 navPortfolio: "Portfolio",
                 navExperience: "Experience",
                 navSkills: "Skills",
                 navEducation: "Education",
                 navContact: "Contact",
                 statusBadge: "Available for opportunities",
-                heroBio: "<strong>The App Crafter.</strong> Building native iOS & Android experiences, enterprise digital workflows, and AI-powered tools from Jakarta, Indonesia.",
+                heroBio: "<strong>Mobile developer and IT supervisor in Jakarta.</strong> 10+ years building iOS & Android apps, enterprise systems and payment integrations. Today I lead internal software at Korindo Group, and build open web tools and AI apps on the side.",
                 ctaResume: "View Resume",
                 ctaContact: "Get in touch",
                 factNowLabel: "Current Role",
@@ -3173,20 +3385,21 @@
                 factFocusVal: "Mobile Apps, Cloud & AI",
                 factEduLabel: "Education",
                 portfolioTitle: "Portfolio",
-                portfolioLead: "Products, civic tools, and AI experiments crafted for real-world utility.",
+                portfolioLead: "Side projects you can try right now: Wikimedia tools, AI apps and everyday utilities. My professional app work (government, banking, retail) is under Apps.",
                 filterAll: "All",
-                filterAI: "AI & Tools",
-                filterCivic: "Civic & Culture",
+                filterWiki: "Wikimedia",
+                filterAI: "AI Apps",
+                filterTools: "Everyday Tools",
                 p1Title: "Public Holiday Calendar",
                 p1Desc: "Interactive public holiday calendar for 17 countries across ASEAN and East Asia, with long weekends and PDF export.",
                 p2Title: "Kurs Saldo",
-                p2Desc: "Real-time Indonesian Rupiah exchange rate aggregator paired with curated daily economic headlines.",
+                p2Desc: "Live Rupiah exchange rates, plus the day's key economic headlines in one place.",
                 p3Title: "Wikilokal",
                 wtSg: "Singapore",
                 wtMore: "More",
-                p10Title: "Wikilokal, Wikiabstrak, Wikigaleri & Megacity",
-                p10Desc: "Search any place: get the top Wikidata item, Wikimedia Commons photos and a Wikivoyage travel guide, then open it in Wikilokal (nearby places), Wikiabstrak (abstracts and tools for contributing to Abstract Wikipedia), Wikigaleri (photo gallery) or Megacity (trip planner).",
-                p10Ph: "Search anything, e.g. Jakarta",
+                p10Title: "Place Explorer",
+                p10Desc: "Search a city for a quick profile from Wikimedia, then continue in Wikilokal (nearby places), Wikigaleri (photos), Wikiabstrak or Megacity (trip planner).",
+                p10Ph: "Search any city, e.g. Jakarta",
                 p10Item: "Top item",
                 p10Photos: "Photos from Commons",
                 p10Inst: "Instance of / Description",
@@ -3194,7 +3407,7 @@
                 p10LoadWl: "Explore with Wikilokal",
                 p11Plan: "Plan a trip with Megacity",
                 p10LoadWg: "Load on Wikigaleri",
-                p12Desc: "Browser extension to search seven Wikimedia projects without leaving the page: select text on any site, right-click.",
+                p12Desc: "Browser extension for Chrome and Firefox, in 30 languages. Select text on any website, right-click, and look it up across seven Wikimedia projects without leaving the page.",
                 p11Desc: "Explore any city through Wikivoyage: type a city, preview its travel guide and nearby places, then dive into the interactive map.",
                 p11Ph: "Try a city, e.g. Jakarta",
                 p11About: "Travel Guide",
@@ -3208,16 +3421,17 @@
                 p10Load: "Searching…",
                 p10None: "Nothing found.",
                 p10Err: "Could not load results. Try again.",
-                p9Title: "World Time (300+ cities and time zones)",
+                p9Title: "World Time",
+                p9Desc: "Live clock for 300+ cities and time zones. Pick a zone or open the full world clock.",
                 p3Desc: "Location-based explorer surfacing nearby Wikipedia, Wikidata, Wikivoyage, Wiktionary, and OpenStreetMap entries within 3 km.",
                 p4Title: "Rowot Sasak Calendar",
-                p4Desc: "Interactive traditional Sasak calendar from Lombok, anchored on the rising of the Pleiades (Rowot): Hijri dates, the 12 mangse seasons, the 30-wuku cycle, and daily nage directions.",
+                p4Desc: "Traditional Sasak calendar from Lombok, built on the rising of the Pleiades (Rowot). Shows Hijri dates, the 12 seasons, the 30-week cycle and daily directions.",
                 p5Title: "Retrokarir",
                 p5Desc: "In-depth AI CV analyzer and career gap advisor aligned with Indonesian competency standards (SKKNI).",
                 p6Title: "Pariwara",
-                p6Desc: "AI-powered advertising strategy and campaign advisor tailored for Indonesian creative economy MSMEs.",
+                p6Desc: "AI advisor that drafts advertising strategy and campaign ideas for Indonesian creative small businesses.",
                 p7Title: "Kongkow",
-                p7Desc: "Contextual local tourism radar transforming mood, location, and budget into curated destination ideas.",
+                p7Desc: "Tell it your mood, location and budget, and get local destination ideas to match.",
                 expTitle: "Experience",
                 expMore: "Show 5 earlier roles",
                 expLess: "Hide earlier roles",
@@ -3659,25 +3873,19 @@
             const byCode = c => WK.find(x => x[0] === c);
 
             const READ = { id: 'Baca', en: 'Read', ms: 'Baca', ko: '읽기', es: 'Leer', fr: 'Lire', de: 'Lesen', ja: '読む', zh: '阅读', ar: 'اقرأ', nl: 'Lezen', ru: 'Читать', th: 'อ่าน', hi: 'पढ़ें', vi: 'Đọc', it: 'Leggi', pt: 'Ler', pl: 'Czytaj', tr: 'Oku', uk: 'Читати', he: 'קרא', sv: 'Läs', cs: 'Číst', fa: 'بخوانید', fi: 'Lue', hu: 'Olvasás', no: 'Les', ur: 'پڑھیں', bn: 'পড়ুন', el: 'Διαβάστε', uz: 'O‘qish' };
-            /* Wikikoran: one chip per edition; the title, tagline and read button follow the chosen edition */
+            /* Wikikoran: flag with prev/next arrows; the title, tagline and read button follow the chosen edition */
             (function () {
-                const box = $('wkChips'); if (!box) return;
-                let cur = 'en';
-                try { const v = localStorage.getItem('wikikoranLang'); if (byCode(v)) cur = v; } catch (_) {}
-                WK.forEach(w => {
-                    const b = document.createElement('button');
-                    b.type = 'button'; b.className = 'link-chip wt-chip wk-chip'; b.lang = w[0]; b.dataset.c = w[0];
-                    const f = document.createElement('img'); f.className = 'cp-flag'; f.src = 'https://flagcdn.com/' + (LANG_FLAG[w[0]] || 'un') + '.svg'; f.alt = ''; f.width = 18; f.height = 13; f.loading = 'lazy';
-                    const t = document.createElement('span'); t.textContent = w[1];
-                    b.append(f, t);
-                    if (RTL[w[0]]) b.dir = 'rtl';
-                    b.addEventListener('click', () => { cur = w[0]; try { localStorage.setItem('wikikoranLang', cur); } catch (_) {} paint(); });
-                    box.appendChild(b);
-                });
+                if (!$('wkFlag')) return;
+                let cur = 'en', saved = false;
+                try { const v = localStorage.getItem('wikikoranLang'); if (byCode(v)) { cur = v; saved = true; } } catch (_) {}
+                const step = d => { stop(); cur = WK[(WK.findIndex(x => x[0] === cur) + d + WK.length) % WK.length][0]; try { localStorage.setItem('wikikoranLang', cur); } catch (_) {} paint(); };
+                $('wkPrev').addEventListener('click', () => step(-1));
+                $('wkNext').addEventListener('click', () => step(1));
                 function paint() {
                     const w = byCode(cur);
-                    box.querySelectorAll('.wk-chip').forEach(b => { const on = b.dataset.c === cur; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+                    $('wkFlag').src = 'https://flagcdn.com/' + (LANG_FLAG[cur] || 'un') + '.svg'; $('wkFlag').title = w[1];
                     [$('wkTitle'), $('wkDesc'), $('wkGoText')].forEach(el => { el.lang = cur; el.dir = RTL[cur] ? 'rtl' : 'ltr'; });
+                    $('wkCur').textContent = w[1] === EN[cur] ? w[1] : w[1] + ' · ' + EN[cur];
                     $('wkTitle').textContent = w[2];
                     $('wkDesc').textContent = w[3];
                     $('wkGoText').textContent = READ[cur] || 'Read';
@@ -3685,6 +3893,30 @@
                     $('wkGo').title = w[2];
                 }
                 paint();
+
+                /* Auto-rotate editions until the visitor picks one (or already did on an earlier visit) */
+                const card = $('wkCard'), fade = [$('wkTitle'), $('wkDesc')];
+                let timer = 0, stopped = saved || window.matchMedia('(prefers-reduced-motion: reduce)').matches, hover = false, visible = true;
+                function stop() { stopped = true; clearTimeout(timer); fade.forEach(el => el.classList.remove('wk-out')); }
+                function next() {
+                    clearTimeout(timer);
+                    if (stopped) return;
+                    if (hover || !visible || document.hidden || card.contains(document.activeElement)) { timer = setTimeout(next, 600); return; }
+                    fade.forEach(el => el.classList.add('wk-out'));
+                    setTimeout(() => {
+                        if (stopped) return;
+                        cur = WK[(WK.findIndex(x => x[0] === cur) + 1) % WK.length][0];
+                        paint();
+                        fade.forEach(el => el.classList.remove('wk-out'));
+                    }, 220);
+                    timer = setTimeout(next, 3400);
+                }
+                if (!stopped) {
+                    card.addEventListener('pointerenter', () => { hover = true; });
+                    card.addEventListener('pointerleave', () => { hover = false; });
+                    if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(card);
+                    timer = setTimeout(next, 2600);
+                }
             })();
         })();
 
@@ -3787,7 +4019,8 @@
             const clr = document.getElementById('waClear');
             const syncClr = () => { clr.hidden = !i.value; };
             i.addEventListener('input', syncClr);
-            document.getElementById('waChips').addEventListener('click', e => {
+            const chipsBox = document.getElementById('waChips');
+            if (chipsBox) chipsBox.addEventListener('click', e => {
                 const c = e.target.closest('[data-q]');
                 if (!c) return;
                 i.value = c.dataset.q; syncClr();
@@ -3802,7 +4035,26 @@
             const T = k => { return i18n.EN[k] || ''; };
             const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
             const sec = (h) => { const d = el('div', 'wa-sec'); d.appendChild(el('div', 'wa-sec-h', h)); return d; };
-            const btn = (txt, href) => { const a = el('a', 'link-chip wa-load', txt + ' ↗'); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
+            const ICONS = {
+                abstract: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
+                local: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+                gallery: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+                trip: '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>'
+            };
+            const btn = (txt, href, icon) => {
+                const a = el('a', 'link-chip wa-load');
+                a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+                if (ICONS[icon]) {
+                    const ns = 'http://www.w3.org/2000/svg', sv = document.createElementNS(ns, 'svg');
+                    sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('width', '16'); sv.setAttribute('height', '16');
+                    sv.setAttribute('fill', 'none'); sv.setAttribute('stroke', 'currentColor'); sv.setAttribute('stroke-width', '2');
+                    sv.setAttribute('stroke-linecap', 'round'); sv.setAttribute('stroke-linejoin', 'round'); sv.setAttribute('aria-hidden', 'true');
+                    sv.innerHTML = ICONS[icon];
+                    a.appendChild(sv);
+                }
+                a.appendChild(document.createTextNode(txt + ' ↗'));
+                return a;
+            };
 
             f.addEventListener('submit', async e => {
                 e.preventDefault();
@@ -3849,13 +4101,13 @@
                         m.append(el('b', '', T('p10Inst') + ': '), document.createTextNode(top.description || '—'));
                         s1.appendChild(m);
                         const a1 = el('div', 'wa-actions');
-                        a1.appendChild(btn(T('p10LoadWa'), 'https://wikiabstrak.web.app/?lang=en&id=' + encodeURIComponent(top.id)));
+                        a1.appendChild(btn(T('p10LoadWa'), 'https://wikiabstrak.web.app/?lang=en&id=' + encodeURIComponent(top.id), 'abstract'));
                         /* Coordinates (P625) of the item, for Wikilokal */
                         try {
                             const cl = await fetch('https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&origin=*&property=P625&entity=' + encodeURIComponent(top.id)).then(r => r.json());
                             const v = cl.claims && cl.claims.P625 && cl.claims.P625[0].mainsnak.datavalue && cl.claims.P625[0].mainsnak.datavalue.value;
                             if (my !== token) return;
-                            if (v) a1.appendChild(btn(T('p10LoadWl'), 'https://wikilokal.web.app/location?ui=en&wiki=en&lat=' + v.latitude.toFixed(5) + '&lon=' + v.longitude.toFixed(5)));
+                            if (v) a1.appendChild(btn(T('p10LoadWl'), 'https://wikilokal.web.app/location?ui=en&wiki=en&lat=' + v.latitude.toFixed(5) + '&lon=' + v.longitude.toFixed(5), 'local'));
                         } catch (_) {}
                         s1.appendChild(a1);
                     } else {
@@ -3884,7 +4136,7 @@
                         s2.appendChild(el('p', 'wa-state', T('p10No360')));
                     }
                     const acts = el('div', 'wa-actions');
-                    acts.appendChild(btn(T('p10Pano'), 'https://wikigaleri.web.app/?q=' + encodeURIComponent(q)));
+                    acts.appendChild(btn(T('p10Pano'), 'https://wikigaleri.web.app/?q=' + encodeURIComponent(q), 'gallery'));
                     s2.appendChild(acts);
                     out.appendChild(s2);
 
@@ -3896,7 +4148,7 @@
                         s3.appendChild(el('div', 'wa-item-title', gp.title));
                         if (gp.extract) s3.appendChild(el('p', 'mc-sum', gp.extract));
                         const a3 = el('div', 'wa-actions');
-                        a3.appendChild(btn(T('p11Plan'), 'megacity/?wiki=en.wikivoyage.org&q=' + encodeURIComponent(gp.title) + '&radius=10'));
+                        a3.appendChild(btn(T('p11Plan'), 'megacity/?wiki=en.wikivoyage.org&q=' + encodeURIComponent(gp.title) + '&radius=10', 'trip'));
                         s3.appendChild(a3);
                     } else {
                         s3.appendChild(el('p', 'wa-state', T('p11None')));
@@ -3915,6 +4167,32 @@
             const sync = () => { go.href = 'rowot/' + y.value + '/'; go.title = 'Open ' + y.value + ' calendar'; };
             y.addEventListener('change', sync);
             sync();
+        })();
+    </script>
+    <script>
+        /* Place Explorer: placeholder that types and erases example places, paused while the field is in use */
+        (function () {
+            const i = document.getElementById('waInput');
+            if (!i || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const prefix = 'Search any city, e.g. ';
+            const places = ['Jakarta', 'Kuala Lumpur', 'Singapore', 'Manila', 'Bangkok', 'Bandar Seri Begawan', 'Hanoi', 'Vientiane', 'Phnom Penh', 'Naypyidaw', 'Dili'];
+            let n = 0, k = 0, dir = 1, timer = 0, visible = true;
+            const idle = () => i.value || document.activeElement === i || document.hidden || !visible;
+            function tick() {
+                clearTimeout(timer);
+                if (idle()) { timer = setTimeout(tick, 400); return; }
+                const word = places[n];
+                k += dir;
+                i.placeholder = prefix + word.slice(0, k) + (k < word.length || dir < 0 ? '▏' : '');
+                let wait = dir > 0 ? 75 + Math.random() * 60 : 32;
+                if (dir > 0 && k === word.length) { dir = -1; wait = 1700; i.placeholder = prefix + word; }
+                else if (dir < 0 && k === 0) { dir = 1; n = (n + 1) % places.length; wait = 350; }
+                timer = setTimeout(tick, wait);
+            }
+            i.addEventListener('focus', () => { i.placeholder = prefix + 'Jakarta'; });
+            i.addEventListener('blur', () => { if (!i.value) { k = 0; dir = 1; } });
+            if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(i);
+            tick();
         })();
     </script>
 </body>
