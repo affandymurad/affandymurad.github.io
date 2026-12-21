@@ -1053,6 +1053,10 @@
     .stat-grid b { display: block; font-size: 1.05rem; color: var(--text-primary); font-variant-numeric: tabular-nums; }
     .stat-grid span { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
     .map-panel h4 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin: 1rem 0 0.4rem; }
+    .prov-sum { border-bottom: 1px solid var(--border-color); margin-bottom: 0.9rem; padding-bottom: 0.9rem; --c: var(--accent-gold); }
+    .prov-sum h4 { font-family: var(--font-serif); font-size: 0.98rem; margin-bottom: 0.6rem; }
+    .prov-sum .stat-grid { grid-template-columns: repeat(4, 1fr); margin-bottom: 0.8rem; }
+    @media (max-width: 560px) { .prov-sum .stat-grid { grid-template-columns: repeat(2, 1fr); } }
     .fact-list { list-style: none; display: grid; gap: 0.4rem; }
     .fact-list li { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; padding-left: 1.1rem; position: relative; }
     .fact-list li::before { content: "★"; position: absolute; left: 0; color: var(--c); font-size: 0.75rem; top: 0.15em; }
@@ -3823,7 +3827,32 @@ p1c: "Preservation is not only a matter of regulation. <a href=\"#galeri\">Komun
       const val = { pop: (k) => ADMIN.kota[k].pop, area: (k) => ADMIN.kota[k].area, dens: (k) => kotaDens(k) };
       const max = Math.max(...KORDER.map((k) => val[mapMetric](k)));
       const rows = KORDER.slice().sort((a, b) => val[mapMetric](b) - val[mapMetric](a));
+      const sum = (f) => KORDER.reduce((a, k) => a + ADMIN.kota[k][f], 0);
+      const totPop = ADMIN.total.pop, totArea = sum("area");
+      const provFacts = L === "id" ? [
+        "Seluruh Jakarta hanya seluas sekitar 662 km², tetapi dihuni lebih dari 10,6 juta orang: rata-rata sekitar " + fmtNum(Math.round(totPop / totArea)) + " jiwa per km².",
+        "Berbeda dari provinsi lain, wilayahnya terdiri atas lima kota administrasi dan satu kabupaten administrasi (Kepulauan Seribu). Wali kotanya ditunjuk, sedangkan gubernurnya dipilih langsung.",
+        "Namanya berganti berkali-kali: Sunda Kelapa, Jayakarta (1527), Batavia, Djakarta, lalu Jakarta. Tanggal 22 Juni 1527 diperingati sebagai hari jadi kota.",
+        "Sejak UU No. 2 Tahun 2024, statusnya disiapkan menjadi Daerah Khusus Jakarta setelah ibu kota negara dipindahkan ke Nusantara.",
+        "Jakarta Timur terpadat penduduknya (" + fmtNum(ADMIN.kota.timur.pop / totPop * 100, 1) + "% warga DKI), sedangkan Kepulauan Seribu hanya sekitar " + fmtNum(ADMIN.kota.seribu.pop / totPop * 100, 2) + "%."
+      ] : [
+        "All of Jakarta covers only about 662 km², yet is home to over 10.6 million people: roughly " + fmtNum(Math.round(totPop / totArea)) + " people per km² on average.",
+        "Unlike other provinces, it is made up of five city administrations and one administrative regency (the Thousand Islands). Mayors are appointed, while the governor is directly elected.",
+        "The name changed many times: Sunda Kelapa, Jayakarta (1527), Batavia, Djakarta, then Jakarta. 22 June 1527 is celebrated as the city's anniversary.",
+        "Under Law No. 2 of 2024, it is set to become the Special Region of Jakarta once the national capital moves to Nusantara.",
+        "East Jakarta is the most populous (" + fmtNum(ADMIN.kota.timur.pop / totPop * 100, 1) + "% of DKI residents), while the Thousand Islands hold only about " + fmtNum(ADMIN.kota.seribu.pop / totPop * 100, 2) + "%."
+      ];
       document.getElementById("map-compare").innerHTML = `
+        <div class="prov-sum">
+          <h4>${L === "id" ? "DKI Jakarta secara keseluruhan" : "DKI Jakarta as a whole"}</h4>
+          <div class="stat-grid">
+            <div><b>${fmtNum(totPop)}</b><span>${T.pop}</span></div>
+            <div><b>${fmtNum(totArea, 2)}</b><span>${T.area}</span></div>
+            <div><b>${sum("kec")} / ${sum("kel")}</b><span>${T.kec} / ${T.kel}</span></div>
+            <div><b>${fmtNum(Math.round(totPop / totArea))}</b><span>${T.dens}</span></div>
+          </div>
+          <ul class="fact-list">${provFacts.map((f) => `<li>${f}</li>`).join("")}</ul>
+        </div>
         <div class="cmp-head"><strong>${T.cmpH}</strong><div class="cmp-btns">${["pop", "area", "dens"].map((m) => `<button type="button" class="cmp-btn ${m === mapMetric ? "active" : ""}" data-m="${m}">${T["m" + m[0].toUpperCase() + m.slice(1)]}</button>`).join("")}</div></div>
         ${rows.map((k) => `<div class="cmp-row ${k === mapSel.kota ? "active" : ""}" data-k="${k}" style="--c:${KCOLOR[k]}"><span class="cmp-name">${ADMIN.kota[k].name[L]}</span><div class="cmp-bar"><span style="width:${Math.max(1.5, val[mapMetric](k) / max * 100).toFixed(1)}%"></span></div><span class="cmp-val">${fmtNum(val[mapMetric](k), mapMetric === "area" ? 2 : 0)}</span></div>`).join("")}`;
     }
