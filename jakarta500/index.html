@@ -1740,7 +1740,7 @@
       <div class="mp-meta"><div class="mp-title" id="mp-title"></div><div class="mp-sub" id="mp-sub"></div></div>
       <div class="mp-seek"><span class="mp-time" id="mp-cur">0:00</span><input class="mp-range" id="mp-seek" type="range" min="0" max="1000" value="0" aria-label="Posisi lagu" /><span class="mp-time" id="mp-dur">--:--</span></div>
       <button class="mp-btn" id="mp-repeat" type="button" aria-pressed="false" aria-label="Ulangi otomatis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg></button>
-      <div class="mp-vol"><button class="mp-btn" id="mp-mute" type="button" aria-label="Bisukan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button><input class="mp-range" id="mp-vol" type="range" min="0" max="100" value="20" aria-label="Volume" /></div>
+      <div class="mp-vol"><button class="mp-btn" id="mp-mute" type="button" aria-label="Bisukan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button><input class="mp-range" id="mp-vol" type="range" min="0" max="100" value="15" aria-label="Volume" /></div>
       <button class="mp-btn" id="mp-infobtn" type="button" aria-expanded="false" aria-label="Tentang lagu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/></svg></button>
     </div>
     <audio id="mp-audio" preload="none" src="https://upload.wikimedia.org/wikipedia/commons/2/24/Lgm._Bunga_Teratai_-_Tania_Dewi_%28Seri_Album_Keroncong_Asli_Side_of_X%29.ogg"></audio>
@@ -3539,7 +3539,7 @@ p1c: "Preservation is not only a matter of regulation. <a href=\"#galeri\">Komun
           "<strong>Versi paling dikenal:</strong> dinyanyikan Sundari Soekotjo. Rekaman yang diputar di sini dibawakan Tania Dewi bersama Orkes Keroncong Side of X (Seri Album Keroncong Asli).",
           "<strong>Lagu lain berjudul sama:</strong> \"Taman bunga di tengah rawa...\" ciptaan Nining Yaimin, dibawakan Orkes Keroncong Cafrinho Tugu dari Kampung Tugu, Jakarta."
         ],
-        lic: "Domain publik · sumber: <a href=\"https://commons.wikimedia.org/wiki/File:Lgm._Bunga_Teratai_-_Tania_Dewi_(Seri_Album_Keroncong_Asli_Side_of_X).ogg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>. Musik tidak diputar otomatis; volume awal 20%."
+        lic: "Domain publik · sumber: <a href=\"https://commons.wikimedia.org/wiki/File:Lgm._Bunga_Teratai_-_Tania_Dewi_(Seri_Album_Keroncong_Asli_Side_of_X).ogg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>. Musik tidak diputar otomatis; volume awal 15%."
       },
       en: {
         title: "Lgm. Bunga Teratai", sub: "Tania Dewi · Orkes Keroncong Side of X",
@@ -3552,14 +3552,14 @@ p1c: "Preservation is not only a matter of regulation. <a href=\"#galeri\">Komun
           "<strong>Best-known version:</strong> sung by Sundari Soekotjo. The recording played here is performed by Tania Dewi with Orkes Keroncong Side of X (Seri Album Keroncong Asli).",
           "<strong>Another song with the same title:</strong> \"Taman bunga di tengah rawa...\" by Nining Yaimin, performed by Orkes Keroncong Cafrinho Tugu from Kampung Tugu, Jakarta."
         ],
-        lic: "Public domain · source: <a href=\"https://commons.wikimedia.org/wiki/File:Lgm._Bunga_Teratai_-_Tania_Dewi_(Seri_Album_Keroncong_Asli_Side_of_X).ogg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>. Music never autoplays; default volume 20%."
+        lic: "Public domain · source: <a href=\"https://commons.wikimedia.org/wiki/File:Lgm._Bunga_Teratai_-_Tania_Dewi_(Seri_Album_Keroncong_Asli_Side_of_X).ogg\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>. Music never autoplays; default volume 15%."
       }
     };
     (function () {
       const $ = (id) => document.getElementById(id);
       const audio = $("mp-audio"), wrap = $("music-player");
       const store = { get: (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
-      let lastVol = Number(store.get("jakarta500_vol20", "20"));
+      let lastVol = Number(store.get("jakarta500_vol15", "15"));
       let status = "";
       audio.volume = lastVol / 100;
       audio.loop = store.get("jakarta500_repeat", "1") === "1";
@@ -3607,10 +3607,10 @@ p1c: "Preservation is not only a matter of regulation. <a href=\"#galeri\">Komun
       $("mp-repeat").classList.toggle("on", audio.loop); $("mp-repeat").setAttribute("aria-pressed", String(audio.loop));
       $("mp-vol").addEventListener("input", (e) => {
         const v = Number(e.target.value); audio.muted = false; audio.volume = v / 100; if (v > 0) lastVol = v;
-        store.set("jakarta500_vol20", String(v)); fill(e.target); syncMute();
+        store.set("jakarta500_vol15", String(v)); fill(e.target); syncMute();
       });
       $("mp-mute").addEventListener("click", () => {
-        if (audio.muted || audio.volume === 0) { audio.muted = false; audio.volume = (lastVol || 20) / 100; $("mp-vol").value = lastVol || 20; }
+        if (audio.muted || audio.volume === 0) { audio.muted = false; audio.volume = (lastVol || 15) / 100; $("mp-vol").value = lastVol || 15; }
         else audio.muted = true;
         fill($("mp-vol")); syncMute();
       });
