@@ -97,6 +97,10 @@
     .kk-urlq li code { background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; }
     .mw-install { margin-top: 24px; padding: 16px 18px; background: var(--card); border: var(--bw) solid var(--ink); border-radius: var(--r); box-shadow: var(--shadow); }
     .mw-install a { color: var(--accent); font-weight: 600; }
+    .mw-install, .kk-about, .mw-install li, .mw-install p, .mw-install .note { min-width: 0; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; word-break: break-word; }
+    .mw-install a, .mw-install code { overflow-wrap: anywhere; word-break: break-all; }
+    .mw-install ol, .mw-install ul { padding-left: 20px; }
+    .mw-install pre { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
     .mw-install .inst-dd { margin-bottom: 14px; }
     @media (max-width: 768px) {
       img, table, pre { max-width: 100%; }
@@ -830,6 +834,7 @@
     ".wv-lb-chip-arr.show { display: block; }",
     "@media (hover: none) { .wv-lb-chip-arr.show { display: none; } }",
     ".wv-lb-chip { flex: none; }",
+    ".wv-lb-catsel { display: none; flex: none; max-width: 100%; padding: 6px 30px 6px 12px; border: var(--bw) solid var(--ink); border-radius: 999px; background: var(--card); color: var(--ink); font: inherit; font-weight: 700; font-size: 13.5px; box-shadow: 2px 2px 0 var(--ink); }",
     ".wv-lb-chip {",
     "  padding: 4px 10px;",
     "  border-radius: 14px;",
@@ -1195,6 +1200,9 @@
     "  #wv-lb-app.wv-lb-m-map .wv-lb-sidebar { bottom: auto; background: transparent; pointer-events: none; }",
     "  #wv-lb-app.wv-lb-m-map .wv-lb-sidebar > *:not(.wv-lb-filters) { display: none !important; }",
     "  #wv-lb-app.wv-lb-m-map .wv-lb-filters { pointer-events: auto; flex-wrap: nowrap; overflow-x: auto; background: transparent; border: 0; padding: 8px 10px; }",
+    "  #wv-lb-app .wv-lb-filters > .wv-lb-chip, #wv-lb-app .wv-lb-filters > .wv-lb-chip-arr { display: none !important; }",
+    "  #wv-lb-app .wv-lb-catsel { display: block; }",
+    "  #wv-lb-app:not(.wv-lb-m-map) .wv-lb-filters { flex-wrap: nowrap; overflow: visible; }",
     "  #wv-lb-app.wv-lb-m-map .wv-lb-chip { background: var(--card); box-shadow: 0 1px 4px rgba(0,0,0,0.25); flex: none; }",
     "  #wv-lb-app.wv-lb-m-map .wv-lb-chip.active { background: var(--accent); }",
     "  #wv-lb-app:not(.wv-lb-m-map) .wv-lb-map-wrap { visibility: hidden; }",
@@ -2179,7 +2187,29 @@
       c.classList.toggle('active', c.getAttribute('data-cat') === key);
     });
     revealActiveChip();
+    syncCatSelect();
+  }
+
+  // Mobile map mode: the category chips collapse into one dropdown
+  function syncCatSelect() {
     var fe = document.getElementById('wv-lb-filters');
+    var sel = fe && fe.querySelector('.wv-lb-catsel');
+    if (!sel) return;
+    var chips = fe.querySelectorAll('.wv-lb-chip');
+    var sig = '', active = state.activeCategory;
+    chips.forEach(function (c) { if (c.style.display !== 'none') sig += c.getAttribute('data-cat') + '=' + c.textContent + '|'; });
+    if (sel.getAttribute('data-sig') !== sig) {
+      sel.setAttribute('data-sig', sig);
+      sel.innerHTML = '';
+      chips.forEach(function (c) {
+        if (c.style.display === 'none') return;
+        var o = document.createElement('option');
+        o.value = c.getAttribute('data-cat');
+        o.textContent = c.textContent;
+        sel.appendChild(o);
+      });
+    }
+    sel.value = active;
   }
 
   // Mouse users: wheel scrolls the chip row sideways, and ‹ › buttons appear when chips are cut off
@@ -2697,6 +2727,7 @@
       c.style.display = only && !LANDMARK_CATS[c.getAttribute('data-cat')] ? 'none' : '';
     });
     if (only && !LANDMARK_CATS[state.activeCategory]) { state.activeCategory = 'all'; setChipActive('all'); }
+    syncCatSelect();
   }
 
   function updateOptBadge() {
@@ -4918,6 +4949,7 @@
     try {
       var appNode = document.getElementById('wv-lb-app');
       if (appNode && window.MutationObserver) new MutationObserver(function () { revealActiveChip(); }).observe(appNode, { attributes: true, attributeFilter: ['class'] });
+      if (appNode && window.MutationObserver) new MutationObserver(function () { syncCatSelect(); }).observe(appNode, { attributes: true, attributeFilter: ['class'] });
       window.addEventListener('resize', revealActiveChip);
     } catch (e) {}
 
@@ -4936,6 +4968,17 @@
       });
       filtersEl.appendChild(chip);
     });
+    var catSel = document.createElement('select');
+    catSel.className = 'wv-lb-catsel';
+    catSel.setAttribute('aria-label', 'Category');
+    catSel.addEventListener('change', function () {
+      state.activeCategory = catSel.value;
+      setChipActive(catSel.value);
+      renderCurrentView();
+      syncUrl();
+    });
+    filtersEl.appendChild(catSel);
+    syncCatSelect();
     revealActiveChip();
 
     // Options panel: radius, what to show, guide language
