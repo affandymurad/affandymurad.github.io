@@ -160,10 +160,20 @@
     .linkbtn:hover { background: var(--primary); color: var(--on-primary); }
     .linkbtn[hidden] { display: none; }
 
+    /* layar lebar: cari, lantai, departemen dalam satu baris */
+    @media (min-width: 1000px) {
+      .tools { grid-template-columns: minmax(0, 1fr) minmax(0, 560px); align-items: end; }
+      .filters { grid-template-columns: minmax(0, 200px) minmax(0, 1fr); }
+      .search input { height: 44px; border-radius: 12px; }
+      .legend { grid-column: 1 / -1; margin-top: 0; }
+    }
+
     /* ===== daftar departemen ===== */
     .departments { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
     @media (min-width: 720px) { .departments { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (min-width: 1100px) { .departments { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    /* susunan rapat (masonry): kartu mengisi celah di bawah kartu yang pendek; tinggi baris diatur lewat layoutCards() */
+    .departments.masonry { grid-auto-rows: 1px; grid-auto-flow: row dense; row-gap: 0; }
     .dept-card { background: var(--surface); border: 1px solid var(--line); border-inline-start: 5px solid var(--c, var(--band0)); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
     .dept-header { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 16px; background: var(--soft); border-bottom: 1px solid var(--line); }
     .dept-name { flex: 1; min-width: 0; font-size: 15px; font-weight: 800; letter-spacing: -.005em; overflow-wrap: anywhere; }
@@ -171,6 +181,7 @@
     .floor-pill { flex: none; padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--c, var(--line)); color: var(--c, var(--muted)); font-size: 12px; font-weight: 800; }
     .contact { width: 100%; min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 8px 16px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; transition: background .15s; }
     .contact:last-child { border-bottom: 0; }
+    @media (hover: hover) and (pointer: fine) { .contact { min-height: 44px; padding-block: 5px; } }
     div.contact { cursor: default; }
     button.contact:hover { background: var(--hover); }
     button.contact:active { background: var(--primary-soft); }
@@ -375,9 +386,26 @@
       const active = !!(state.q || state.floor || state.dept);
       resetBtns[0].hidden = !active || n === 0;
       container.hidden = n === 0; noResults.hidden = n !== 0;
+      layoutCards();
       resultInfo.textContent = n ? n.toLocaleString('id-ID') + ' kontak di ' + list.length + ' departemen' : '';
       syncUrl();
     }
+    // ---- susun kartu rapat: tiap kartu memakai baris grid sebanyak tingginya + jarak ----
+    function layoutCards() {
+      const cards = [...container.children];
+      container.classList.remove('masonry');
+      cards.forEach(c => c.style.gridRowEnd = '');
+      if (container.hidden || getComputedStyle(container).gridTemplateColumns.split(' ').length < 2) return;   // ponsel: satu kolom, biarkan biasa
+      container.classList.add('masonry');
+      const heights = cards.map(c => c.getBoundingClientRect().height);
+      cards.forEach((c, i) => c.style.gridRowEnd = 'span ' + Math.ceil(heights[i] + 14));
+    }
+    let lastWidth = 0;
+    new ResizeObserver(([entry]) => {                                        // hitung ulang hanya saat lebar berubah
+      const w = Math.round(entry.contentRect.width);
+      if (w !== lastWidth) { lastWidth = w; layoutCards(); }
+    }).observe(container);
+
     function reset() { state.q = state.floor = state.dept = ''; searchInput.value = ''; update(); searchInput.focus(); }
 
     // ---- salin ekstensi ----
