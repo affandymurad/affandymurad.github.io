@@ -224,7 +224,7 @@ window.KORINDO_DATA = [
       { name: "CICILIA", ext: "550" },
       { name: "SISCA", ext: "533" },
       { name: "INTAN", ext: "432" },
-      { name: "SAKA", ext: "567" },
+      { name: "IKHWAN", ext: "567" },
       { name: "YULLY", ext: "518" },
       { name: "JEANE / NITIKAH", ext: "536" },
       { name: "VANNY / STEFFI", ext: "519" },
