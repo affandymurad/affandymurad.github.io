@@ -7,24 +7,22 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <meta name="theme-color" content="#f6f1e7" />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#ffffff" />
   <style>
-    /* Gaya "stiker" (diambil dari proyek Kongkow): border tebal, bayangan keras, pastel */
+    /* Gaya "bento": tile membulat tanpa garis, warna cerah, ilustrasi stiker berkontur tebal */
     :root {
-      --paper: #f6f1e7; --card: #fffdf8; --ink: #231e17; --muted: #6e665a; --line: #ddd4c4;
-      --accent: #b4451f; --accent-dark: #8f3517; --leaf: #2f5d46; --soft: #fff0c4;
-      --butter: #ffe08a; --peach: #ffc3a6; --mint: #bfe6cc; --sky: #b8dcf6; --lilac: #dccbf7; --pink: #f9c6da;
-      --r: 14px; --bw: 2px; --shadow: 3px 3px 0 var(--ink);
-      --font-display: "Fraunces", Georgia, serif;
-      --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+      --paper: #eef0f4; --card: #ffffff; --ink: #17181c; --muted: #636773; --line: #e2e5eb;
+      --accent: #c4470c; --accent-dark: #9e3808; --leaf: #0f6e4f; --soft: #fff1c2;
+      --orange: #ff6b2c; --blue: #2e97dc;
+      --butter: #ffd447; --peach: #ffc7ad; --mint: #c3efd9; --sky: #cdeaff; --lilac: #e6dfff; --pink: #ffb6ca;
+      --r: 18px; --bw: 2px; --shadow: 0 8px 24px rgba(23,24,28,.10);
+      --font-display: "Figtree", ui-sans-serif, system-ui, sans-serif;
+      --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
     html { background: var(--paper); }
-    body {
-      margin: 0; padding: 0; color: var(--ink); font-family: var(--font-sans); line-height: 1.45; -webkit-font-smoothing: antialiased;
-      background: radial-gradient(circle at 1px 1px, rgba(35,30,23,.09) 1px, transparent 0) 0 0 / 22px 22px, var(--paper);
-    }
+    body { margin: 0; padding: 0; color: var(--ink); font-family: var(--font-sans); line-height: 1.45; -webkit-font-smoothing: antialiased; background: var(--paper); }
     button, input, select { font-family: inherit; }
     :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
@@ -34,7 +32,7 @@
     @media (min-width: 769px) { #wv-lb-app { height: 100vh !important; min-height: 560px; } }
     @media (max-width: 768px) { #wv-lb-app { height: 100vh !important; height: 100dvh !important; } }
 
-    #wv-lb-map .maplibregl-canvas { filter: sepia(.2) saturate(.85) contrast(.98); }
+    #wv-lb-map .maplibregl-canvas { filter: saturate(1.15); }
     /* ── Pemilih bahasa panduan ── */
     .wiki-switcher-host, .mw-first-heading { position: relative; z-index: 3000; }
     .wiki-switcher { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink); }
@@ -102,6 +100,26 @@
     .mw-install ol, .mw-install ul { padding-left: 20px; }
     .mw-install pre { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; }
     .mw-install .inst-dd { margin-bottom: 14px; }
+    /* ── Bento: isi dialog info ── */
+    .flag-dd-btn, .wiki-switcher select { border: 0; background: var(--paper); box-shadow: none; border-radius: 999px; }
+    .flag-dd-list { border: 0; border-radius: 16px; box-shadow: 0 12px 32px rgba(23,24,28,.2); }
+    .kk-about { padding: 20px 20px 62px; background: var(--orange); border: 0; box-shadow: none; border-radius: 22px; overflow: hidden; }
+    .kk-about h2 { font-weight: 900; font-size: 1.6em; letter-spacing: -.02em; }
+    .kk-about::before { content: ""; position: absolute; left: 20px; right: 20px; bottom: 16px; height: 30px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 9px, transparent 9px 11px, var(--ink) 11px 12px, transparent 12px 17px); }
+    .kk-urlq { border: 0; background: var(--paper); border-radius: 22px; }
+    .kk-urlq > code { border-radius: 14px; color: #fff; }
+    .kk-urlq li code { background: var(--card); border: 0; }
+    .wl-card { border: 0; box-shadow: none; background: var(--sky); border-radius: 22px; }
+    .wl-card .wl-icon { background: var(--card); }
+    .wl-card .wl-title { font-weight: 800; font-size: 19px; }
+    .wl-card .wl-desc, .wl-card .wl-tag { color: var(--ink); }
+    .wl-card .wl-btn { border: 0; box-shadow: none; border-radius: 999px; background: var(--ink); color: #fff; }
+    .wl-card .wl-btn:hover { background: var(--butter); color: var(--ink); }
+    .mw-install { border: 0; box-shadow: none; background: var(--paper); border-radius: 22px; }
+    .mw-install h2 { font-weight: 900; border-bottom: 0; }
+    .mw-install pre { border: 0; border-radius: 14px; }
+    .mw-install .copy { border: 0; background: var(--butter); border-radius: 999px; }
+    .mw-install .note { border: 0; background: var(--soft); border-radius: 14px; }
     @media (max-width: 768px) {
       img, table, pre { max-width: 100%; }
       body { overflow-x: hidden; }
@@ -1039,7 +1057,7 @@
     ".wv-lb-info-head h2 { margin: 0; padding: 0; border: 0; font-size: 22px; font-weight: 700; font-family: var(--font-display); letter-spacing: -.01em; }",
     ".wv-lb-info-close { width: 34px; height: 34px; border: 1px solid var(--ink); border-radius: 50%; background: var(--card); font-size: 20px; line-height: 1; cursor: pointer; }",
     ".wv-lb-info-close:hover { border-color: var(--accent); color: var(--accent); }",
-    ".wv-lb-info-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 18px 22px 28px; background: radial-gradient(circle at 1px 1px, rgba(35,30,23,.09) 1px, transparent 0) 0 0 / 22px 22px, var(--paper); }",
+    ".wv-lb-info-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 18px 22px 28px; background: var(--card); }",
     ".wv-lb-info-body .wv-lb-map-legend { position: static; max-width: none; margin: 0 0 18px; font-size: 13px; padding: 12px 16px; }",
     "html.wv-lb-info-open, html.wv-lb-info-open body { overflow: hidden; }",
     "@media (max-width: 768px) { .wv-lb-info-modal { padding: 0; } .wv-lb-info-dialog { width: 100%; height: 100%; border-radius: 0; } .wv-lb-info-body { padding: 12px; } }",
@@ -1361,7 +1379,7 @@
     "#wv-lb-app .maplibregl-popup { z-index: 20; }",
     ".wv-lb-cluster-wrap { z-index: 3; }",
     "#wv-lb-app button.wv-lb-ord-in { background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='white'/%3E%3C/svg%3E\"); background-repeat: no-repeat; background-position: right 8px center; background-size: 9px 5px; padding: 0 18px 0 12px; text-align: left; cursor: pointer; }",
-    "#wv-lb-app button.wv-lb-day-sel { margin-top: 4px; padding: 2px 22px 2px 8px; text-align: left; background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23231e17'/%3E%3C/svg%3E\"); background-repeat: no-repeat; background-position: right 7px center; background-size: 9px 5px; }",
+    "#wv-lb-app button.wv-lb-day-sel { margin-top: 4px; padding: 2px 22px 2px 8px; text-align: left; background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2317181c'/%3E%3C/svg%3E\"); background-repeat: no-repeat; background-position: right 7px center; background-size: 9px 5px; }",
     ".wv-lb-menu { position: fixed; z-index: 100002; max-height: 260px; overflow-y: auto; padding: 4px; background: var(--card); border: var(--bw) solid var(--ink); border-radius: 12px; box-shadow: var(--shadow); font-family: var(--font-sans); }",
     ".wv-lb-menu button { display: flex; align-items: center; width: 100%; min-height: 36px; padding: 6px 12px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: 700 14px/1.2 var(--font-sans); text-align: left; cursor: pointer; }",
     ".wv-lb-menu button:hover, .wv-lb-menu button:focus-visible { background: var(--butter); outline: none; }",
@@ -1444,7 +1462,135 @@
     "#wv-lb-app .wv-lb-addpanel { background: var(--lilac); border-bottom: var(--bw) solid var(--ink); }",
     "@media (max-width: 768px) {",
     "  #wv-lb-app.wv-lb-m-map .wv-lb-chip { box-shadow: 2px 2px 0 var(--ink); }",
-    "}"
+    "}",
+    "/* ===== Bento skin ===== */",
+    "#wv-lb-app { background: var(--paper); }",
+    "#wv-lb-app .wv-lb-topbar { background: var(--card); border-bottom: 0; }",
+    "#wv-lb-app .wv-lb-input, #wv-lb-app .wv-lb-filter-input, #wv-lb-app .wv-lb-select, #wv-lb-app .wv-lb-addpanel input, #wv-lb-app .wv-lb-ctx-name { border: 2px solid transparent; border-radius: 999px; background: var(--paper); font-weight: 500; }",
+    "#wv-lb-app .wv-lb-input:focus, #wv-lb-app .wv-lb-filter-input:focus { border-color: var(--ink); background: var(--card); outline: 0; }",
+    "#wv-lb-app .wv-lb-btn, #wv-lb-app .wv-lb-card-btn, #wv-lb-app .wv-lb-pincard .wv-lb-pc-acts button, #wv-lb-app .wv-lb-ctx-b button { border: 0; border-radius: 999px; background: var(--paper); box-shadow: none; font-weight: 700; }",
+    "#wv-lb-app .wv-lb-btn:hover:not(:disabled), #wv-lb-app .wv-lb-card-btn:hover { background: var(--butter); }",
+    "#wv-lb-app .wv-lb-btn:active, #wv-lb-app .wv-lb-card-btn:active { transform: scale(.96); box-shadow: none; }",
+    "#wv-lb-app .wv-lb-btn-primary, #wv-lb-app .wv-lb-btn-accent, #wv-lb-app .wv-lb-ctx-b button.p, #wv-lb-app .wv-lb-pincard .wv-lb-pc-acts .wv-lb-pc-detail { background: var(--orange); color: var(--ink); }",
+    "#wv-lb-app .wv-lb-btn-primary:hover:not(:disabled), #wv-lb-app .wv-lb-btn-accent:hover:not(:disabled) { background: var(--ink); color: #fff; }",
+    "#wv-lb-app .wv-lb-card-btn.saved, #wv-lb-app .wv-lb-pincard .wv-lb-pc-acts .saved { background: var(--mint); }",
+    "",
+    "/* Departure board */",
+    "#wv-lb-app .wv-lb-board { display: block; flex: 1 1 100%; min-width: 0; padding: 12px; border-radius: 18px; background: var(--ink); color: #fff; }",
+    "#wv-lb-app .wv-lb-board-name { display: flex; gap: 3px; min-width: 0; }",
+    "#wv-lb-app .wv-lb-flap { position: relative; flex: 1 1 0; max-width: 30px; min-width: 0; height: 36px; display: grid; place-items: center; border-radius: 5px; background: #2d2f36; font-weight: 800; font-size: 19px; line-height: 1; text-transform: uppercase; }",
+    "#wv-lb-app .wv-lb-flap::after { content: \"\"; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,.55); }",
+    "#wv-lb-app .wv-lb-board-sub { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }",
+    "#wv-lb-app .wv-lb-board-sub span:last-child { color: var(--butter); }",
+    "",
+    "/* Sidebar, tabs, status */",
+    "#wv-lb-app .wv-lb-sidebar { background: var(--card); border-right: 0; }",
+    "@media (min-width: 769px) {",
+    "  #wv-lb-app .wv-lb-sidebar { border: 0; border-radius: 26px; box-shadow: 0 14px 40px rgba(23,24,28,.22); }",
+    "  #wv-lb-app .wv-lb-sidebar > .wv-lb-topbar { border-radius: 26px 26px 0 0; border-bottom: 0; padding: 12px; }",
+    "  #wv-lb-app .wv-lb-sidebar > .wv-lb-list { border-radius: 0 0 26px 26px; }",
+    "}",
+    "#wv-lb-app .wv-lb-tabs { gap: 4px; margin: 0 12px 8px; padding: 4px; background: var(--ink); border: 0; border-radius: 999px; }",
+    "#wv-lb-app .wv-lb-tabs .wv-lb-tab { border: 0; border-radius: 999px; background: transparent; color: #fff; box-shadow: none; padding: 8px 6px; }",
+    "#wv-lb-app .wv-lb-tabs .wv-lb-tab:hover { background: #2d2f36; }",
+    "#wv-lb-app .wv-lb-tabs .wv-lb-tab.active { background: var(--butter); color: var(--ink); border: 0; box-shadow: none; }",
+    "#wv-lb-app .wv-lb-tabs .wv-lb-tab:active { transform: none; box-shadow: none; }",
+    "#wv-lb-app .wv-lb-status { margin: 0 12px; padding: 10px 14px; border: 0; border-radius: 16px; background: var(--sky); font-weight: 600; }",
+    "#wv-lb-app .wv-lb-filterbar { background: var(--card); }",
+    "#wv-lb-app .wv-lb-filters { border-bottom: 0; }",
+    "#wv-lb-app .wv-lb-catsel { border: 0; box-shadow: none; background: var(--paper); }",
+    "#wv-lb-app .wv-lb-planner-bar { border: 0; background: var(--soft); }",
+    "#wv-lb-app .wv-lb-list { background: var(--paper); gap: 8px; padding: 8px; }",
+    "",
+    "/* City tiles */",
+    "#wv-lb-app .wv-lb-list:has(> .wv-lb-city-card) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: max-content; align-content: start; }",
+    "#wv-lb-app .wv-lb-list:has(> .wv-lb-city-card) > :not(.wv-lb-city-card) { grid-column: 1 / -1; }",
+    "#wv-lb-app .wv-lb-city-card { position: relative; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; border: 0; border-radius: 20px; box-shadow: none; padding: 12px; background: var(--card); }",
+    "#wv-lb-app .wv-lb-city-card:nth-child(5n+2) { background: var(--butter); }",
+    "#wv-lb-app .wv-lb-city-card:nth-child(5n+4) { background: var(--sky); }",
+    "#wv-lb-app .wv-lb-city-card:nth-child(5n+5) { background: var(--pink); }",
+    "#wv-lb-app .wv-lb-city-card:hover { border: 0; box-shadow: var(--shadow); transform: translateY(-2px); }",
+    "#wv-lb-app .wv-lb-city-card:nth-child(5n+1):hover, #wv-lb-app .wv-lb-city-card:nth-child(5n+3):hover { background: var(--card); }",
+    "#wv-lb-app .wv-lb-city-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; }",
+    "#wv-lb-app .wv-lb-city-rank { padding: 2px 9px; border-radius: 999px; background: var(--ink); color: #fff; }",
+    "#wv-lb-app .wv-lb-city-name { margin-top: 10px; font-size: 19px; font-weight: 900; line-height: 1.1; letter-spacing: -.02em; overflow-wrap: anywhere; }",
+    "#wv-lb-app .wv-lb-city-country { font-size: 12.5px; font-weight: 600; }",
+    "#wv-lb-app .wv-lb-city-pop { margin-top: auto; padding-top: 8px; font-size: 11px; opacity: .75; }",
+    "#wv-lb-app .wv-lb-list > .wv-lb-city-card:first-child { grid-column: 1 / -1; min-height: 156px; padding: 16px; background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Cg stroke='%2317181c' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M32 3C16 3 6 14 6 27c0 12 14 22 20 28h12c6-6 20-16 20-28C58 14 48 3 32 3z' fill='%23ff6b2c'/%3E%3Cpath d='M32 3c-8 4-12 14-12 24s4 20 9 28h6c5-8 9-18 9-28S40 7 32 3z' fill='%23ffd447'/%3E%3Cpath d='M27 55l1 7M37 55l-1 7' fill='none'/%3E%3Crect x='25' y='61' width='14' height='9' rx='2' fill='%23ffb6ca'/%3E%3C/g%3E%3C/svg%3E\") right 18px center / auto 108px no-repeat, var(--orange); }",
+    "#wv-lb-app .wv-lb-list > .wv-lb-city-card:first-child > * { margin-right: 108px; }",
+    "#wv-lb-app .wv-lb-list > .wv-lb-city-card:first-child .wv-lb-city-top { justify-content: flex-start; gap: 10px; }",
+    "#wv-lb-app .wv-lb-list > .wv-lb-city-card:first-child .wv-lb-city-name { font-size: 32px; }",
+    "",
+    "/* Place rows and cards */",
+    "#wv-lb-app .wv-lb-card { border: 0; border-radius: 20px; box-shadow: none; }",
+    "#wv-lb-app .wv-lb-card:hover { border: 0; box-shadow: var(--shadow); transform: translateY(-1px); }",
+    "#wv-lb-app .wv-lb-row { box-shadow: none; border-radius: 20px; }",
+    "#wv-lb-app .wv-lb-row:hover { box-shadow: var(--shadow); background: var(--card); }",
+    "#wv-lb-app .wv-lb-row-thumb { border: 0; border-radius: 16px; }",
+    "#wv-lb-app .wv-lb-row-acts .wv-lb-card-btn { border-radius: 50%; }",
+    "#wv-lb-app .wv-lb-card-title { font-weight: 800; }",
+    "#wv-lb-app .wv-lb-badge, #wv-lb-app .wv-lb-order-badge { border: 0; }",
+    "#wv-lb-app .wv-lb-ord-in { border: 0; }",
+    "#wv-lb-app .wv-lb-row-sk, #wv-lb-app .wv-lb-row-sk:hover { box-shadow: none; }",
+    "#wv-lb-app .wv-lb-sk-thumb, #wv-lb-app .wv-lb-sk-btn { border: 0; }",
+    "#wv-lb-app .wv-lb-prow .wv-lb-day-sel { box-shadow: none; }",
+    "#wv-lb-app .wv-lb-dayhead { border-left: 0; border-radius: 999px; background: var(--soft); padding: 7px 14px; }",
+    "#wv-lb-app .wv-lb-days, #wv-lb-app .wv-lb-days button { border: 0; border-radius: 999px; }",
+    "#wv-lb-app .wv-lb-days button { background: var(--paper); }",
+    "#wv-lb-app .wv-lb-addpanel { border: 0; }",
+    "",
+    "/* Chips, arrows, map controls */",
+    "#wv-lb-app .wv-lb-chip-arr button, #wv-lb-app .wv-lb-collapse { border: 0; box-shadow: 0 4px 14px rgba(23,24,28,.2); border-radius: 999px; }",
+    "#wv-lb-app .wv-lb-layers button, #wv-lb-app .wv-lb-layers a.wv-lb-kk-btn { border: 0; border-radius: 999px; box-shadow: 0 4px 14px rgba(23,24,28,.18); font-weight: 700; padding: 6px 12px; }",
+    "#wv-lb-app .wv-lb-layers button.on { background: var(--ink); color: #fff; }",
+    "#wv-lb-app .wv-lb-layers a.wv-lb-kk-btn:active { transform: scale(.96); box-shadow: none; }",
+    "#wv-lb-app .wv-lb-layers .wv-lb-lstat, #wv-lb-app .wv-lb-tip { border: 0; box-shadow: var(--shadow); }",
+    "#wv-lb-app .wv-lb-map-legend { border: 0; }",
+    "#wv-lb-app .wv-lb-pin { border: 2px solid var(--ink); box-shadow: none; }",
+    ".wv-lb-cluster { box-shadow: none; }",
+    "#wv-lb-app .maplibregl-popup-content { border: 0; border-radius: 20px; box-shadow: 0 12px 32px rgba(23,24,28,.22); }",
+    "#wv-lb-app .maplibregl-popup-tip { filter: none; }",
+    "#wv-lb-app .maplibregl-ctrl-group { border: 0; border-radius: 18px; box-shadow: 0 4px 14px rgba(23,24,28,.2); }",
+    "#wv-lb-app .maplibregl-ctrl-group button + button { border-top: 1px solid var(--line); }",
+    "#wv-lb-app .maplibregl-ctrl-scale { border: 2px solid var(--ink); border-top: 0; }",
+    "",
+    "/* Menus, dialogs, pin card */",
+    "#wv-lb-app .wv-lb-sugg, #wv-lb-app .wv-lb-langdd-list, #wv-lb-app .wv-lb-optpanel, .wv-lb-menu { border: 0; border-radius: 18px; box-shadow: 0 12px 32px rgba(23,24,28,.2); }",
+    "#wv-lb-app .wv-lb-optpanel { background: var(--paper); box-shadow: none; }",
+    "#wv-lb-app .wv-lb-optpanel .wv-lb-select { background-color: var(--card); }",
+    ".wv-lb-info-dialog, .wv-lb-modal { border: 0 !important; border-radius: 28px !important; box-shadow: 0 24px 70px rgba(23,24,28,.35) !important; }",
+    ".wv-lb-info-head, .wv-lb-wl-head { background: var(--card) !important; border-bottom: 1px solid var(--line) !important; }",
+    ".wv-lb-info-close { border: 0 !important; background: var(--paper) !important; border-radius: 999px !important; }",
+    "#wv-lb-app .wv-lb-pincard { border: 0; border-radius: 22px; box-shadow: 0 12px 32px rgba(23,24,28,.24); }",
+    "#wv-lb-app .wv-lb-modebadge { border: 0; }",
+    "",
+    "/* Phone */",
+    "@media (max-width: 768px) {",
+    "  #wv-lb-app .wv-lb-board { padding: 8px; border-radius: 14px; }",
+    "  #wv-lb-app .wv-lb-flap { height: 28px; font-size: 15px; }",
+    "  #wv-lb-app .wv-lb-board-sub { margin-top: 5px; font-size: 10px; }",
+    "  #wv-lb-app.wv-lb-m-map .wv-lb-board { display: none; }",
+    "  #wv-lb-app .wv-lb-sidebar { background: var(--paper); }",
+    "  #wv-lb-app .wv-lb-status { margin: 8px 8px 0; }",
+    "  #wv-lb-app .wv-lb-mnav { gap: 4px; margin: 6px 8px; margin-bottom: calc(6px + env(safe-area-inset-bottom)); padding: 5px; background: var(--ink); border: 0; border-radius: 999px; }",
+    "  #wv-lb-app .wv-lb-mnav button { flex-direction: row; justify-content: center; gap: 6px; padding: 8px 4px; border-radius: 999px; color: #fff; font-size: 13px; font-weight: 700; }",
+    "  #wv-lb-app .wv-lb-mnav button.on { background: var(--butter); color: var(--ink); }",
+    "  #wv-lb-app.wv-lb-m-map .wv-lb-sidebar { background: transparent; }",
+    "  #wv-lb-app.wv-lb-m-map .wv-lb-chip { box-shadow: 0 4px 14px rgba(23,24,28,.2); }",
+    "}",
+    "@media (max-width: 360px) { #wv-lb-app .wv-lb-list:has(> .wv-lb-city-card) { grid-template-columns: minmax(0, 1fr); } }",
+    "#wv-lb-app .wv-lb-board-sub span:last-child::before { content: \"\"; display: inline-block; width: 15px; height: 15px; margin-right: 6px; vertical-align: -3px; background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg stroke='%2317181c' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M32 4v7M32 53v7M4 32h7M53 32h7M12 12l5 5M47 47l5 5M52 12l-5 5M17 47l-5 5' fill='none'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%23ffd447'/%3E%3C/g%3E%3C/svg%3E\") center / contain no-repeat; filter: drop-shadow(0 0 1px #fff); }",
+    "/* Category dropdown */",
+    "#wv-lb-app .wv-lb-catsel { display: none; }",
+    "#wv-lb-app .wv-lb-catbtn { display: inline-flex; flex: none; align-items: center; gap: 14px; max-width: 100%; min-height: 40px; padding: 5px 5px 5px 18px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: 800 14px/1.2 var(--font-sans); white-space: nowrap; cursor: pointer; }",
+    "#wv-lb-app .wv-lb-catbtn::after { content: \"\"; width: 30px; height: 30px; flex: none; border-radius: 50%; background: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2317181c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\") center / 12px 8px no-repeat var(--butter); transition: transform .15s; }",
+    "#wv-lb-app .wv-lb-catbtn[aria-expanded=\"true\"]::after { transform: rotate(180deg); }",
+    ".wv-lb-menu { padding: 6px; }",
+    ".wv-lb-menu button { border-radius: 999px; padding: 6px 14px; }",
+    ".wv-lb-menu button[aria-selected=true] { background: var(--ink); color: #fff; }",
+    ".wv-lb-menu button[aria-selected=true]::after { color: var(--butter); }",
+    ".wv-lb-menu button:hover, .wv-lb-menu button:focus-visible { background: var(--butter); color: var(--ink); }",
+    "@media (max-width: 768px) { #wv-lb-app.wv-lb-m-map .wv-lb-catbtn { box-shadow: 0 4px 14px rgba(23,24,28,.3); } }"
   ].join('\n');
 
   // The 85 largest cities in the world (> 5 million people; based on Wikipedia: List of largest cities, UN 2025)
@@ -2210,6 +2356,8 @@
       });
     }
     sel.value = active;
+    var btn = fe.querySelector('.wv-lb-catbtn'), opt = sel.options[sel.selectedIndex];
+    if (btn && opt && btn.textContent !== opt.textContent) btn.textContent = opt.textContent;
   }
 
   // Mouse users: wheel scrolls the chip row sideways, and ‹ › buttons appear when chips are cut off
@@ -3459,8 +3607,8 @@
       map.on('resize', scheduleCluster);
       map.on('load', function () {
         map.addSource('radius', { type: 'geojson', data: state.geo.radius || EMPTY_FC });
-        map.addLayer({ id: 'radius-fill', type: 'fill', source: 'radius', paint: { 'fill-color': '#b4451f', 'fill-opacity': 0.07 } });
-        map.addLayer({ id: 'radius-line', type: 'line', source: 'radius', paint: { 'line-color': '#b4451f', 'line-width': 1.5 } });
+        map.addLayer({ id: 'radius-fill', type: 'fill', source: 'radius', paint: { 'fill-color': '#ff6b2c', 'fill-opacity': 0.07 } });
+        map.addLayer({ id: 'radius-line', type: 'line', source: 'radius', paint: { 'line-color': '#e4561a', 'line-width': 1.5 } });
         map.addSource('route', { type: 'geojson', data: state.geo.route || EMPTY_FC });
         map.addLayer({
           id: 'route-line', type: 'line', source: 'route',
@@ -3668,7 +3816,7 @@
     if (!state.center) {
       // Default mode: show pins for the 85 largest cities
       LARGEST_CITIES.forEach(function (city) {
-        var el = makePin(city.rank, '#8f3517');
+        var el = makePin(city.rank, '#17181c');
         el.title = city.name;
         el.addEventListener('click', function () { selectCity(city); });
 
@@ -3701,7 +3849,7 @@
         item.approx ? '<div style="font-size:11px;color:#9a5b00;margin-bottom:6px;">≈ Approximate location (no exact coordinates, so the centre of the area is used)</div>' : '',
         item.phone ? '<div style="font-size:12px;margin-bottom:4px;">☏ ' + esc(item.phone) + '</div>' : '',
         item.description ? '<div style="font-size:12px;margin-bottom:8px;line-height:1.35;">' + esc(item.description.slice(0, 140)) + (item.description.length > 140 ? '...' : '') + '</div>' : '',
-        '<a href="' + esc(url) + '" target="_blank" rel="noopener" style="display:inline-block;padding:4px 9px;background:#b4451f;color:#fff;border:2px solid #231e17;border-radius:8px;text-decoration:none;font-size:12px;font-weight:600;">Open article ↗</a>',
+        '<a href="' + esc(url) + '" target="_blank" rel="noopener" style="display:inline-block;padding:4px 9px;background:#ff6b2c;color:#17181c;border:0;border-radius:999px;text-decoration:none;font-size:12px;font-weight:600;">Open article ↗</a>',
         ' <button type="button" class="wv-lb-pop-add" style="padding:4px 9px;border-radius:4px;border:1px solid ' + (isSaved(item.id) ? '#2e7d32' : '#d97706') + ';background:' + (isSaved(item.id) ? '#e8f5e9' : '#fff') + ';color:' + (isSaved(item.id) ? '#2e7d32' : '#b45309') + ';font-size:12px;font-weight:600;cursor:pointer;">' + (isSaved(item.id) ? '✓ Added' : '+ Add to plan') + '</button>',
         '<div style="margin-top:8px;"><a href="' + esc(gmapsPlaceUrl(item)) + '" target="_blank" rel="noopener" style="padding:4px 9px;border-radius:4px;border:1px solid #a2a9b1;background:#fff;color:#202122;text-decoration:none;font-size:12px;font-weight:600;cursor:pointer;display:inline-block;">🗺️ Google Maps ↗</a></div>',
         '</div>'
@@ -3813,7 +3961,7 @@
     } else if (mode === 'explore') {
       legendEl.innerHTML =
         '<strong>Map legend (Search Results):</strong><br>' +
-        '<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#b4451f;margin-right:6px;vertical-align:middle;"></span>Category icon = location • Circle = ' + state.radiusKm + ' km radius • Dashed border = approximate';
+        '<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#ff6b2c;margin-right:6px;vertical-align:middle;"></span>Category icon = location • Circle = ' + state.radiusKm + ' km radius • Dashed border = approximate';
     } else {
       legendEl.innerHTML =
         '<strong>Map legend (Largest Cities):</strong><br>' +
@@ -4006,7 +4154,7 @@
     });
     document.body.appendChild(el);
     var r = btn.getBoundingClientRect(), h = el.offsetHeight, below = window.innerHeight - r.bottom - 8;
-    el.style.minWidth = Math.max(r.width, 72) + 'px';
+    el.style.minWidth = Math.max(r.width, btn.className.indexOf('catbtn') < 0 ? 72 : 190) + 'px';
     el.style.left = Math.max(8, Math.min(r.left, window.innerWidth - el.offsetWidth - 8)) + 'px';
     el.style.top = (h > below && r.top > below ? Math.max(8, r.top - h - 4) : r.bottom + 4) + 'px';
     btn.setAttribute('aria-expanded', 'true');
@@ -4131,6 +4279,7 @@
   }
 
   function renderCurrentView() {
+    updateBoard();
     var listEl = document.getElementById('wv-lb-list');
     if (!listEl) return;
     listEl.innerHTML = '';
@@ -4241,11 +4390,10 @@
         var cityRow = document.createElement('div');
         cityRow.className = 'wv-lb-city-card';
         cityRow.innerHTML =
-          '<div>' +
-            '<div style="font-weight:700;font-size:14px;color:#202122;">#' + city.rank + ' ' + esc(city.name) + ' <span style="font-weight:400;color:#54595d;">(' + esc(city.country) + ')</span></div>' +
-            '<div style="font-size:12px;color:#54595d;">Population (UN 2025): ~' + esc(city.pop) + '</div>' +
-          '</div>' +
-          '<span style="font-size:12px;color:#b4451f;font-weight:700;">Explore →</span>';
+          '<div class="wv-lb-city-top"><span class="wv-lb-city-rank">#' + city.rank + '</span><span>Explore →</span></div>' +
+          '<div class="wv-lb-city-name">' + esc(city.name) + '</div>' +
+          '<div class="wv-lb-city-country">' + esc(city.country) + '</div>' +
+          '<div class="wv-lb-city-pop">Population (UN 2025): ~' + esc(city.pop) + '</div>';
 
         cityRow.addEventListener('click', function () {
           selectCity(city);
@@ -4856,10 +5004,34 @@
     });
   }
 
+  // Split-flap "departure board" above the search box: shows where you are
+  function updateBoard() {
+    var board = document.getElementById('wv-lb-board');
+    if (!board) return;
+    var c = state.center;
+    var name = c ? String(c.label || '').split(',')[0].trim() : 'Megacity';
+    var sub = c ? state.radiusKm + ' km' : LARGEST_CITIES.length + ' cities';
+    var mood = state.loading ? 'Boarding' : 'On time';
+    var key = name + '|' + sub + '|' + mood;
+    if (board.getAttribute('data-key') === key) return;
+    board.setAttribute('data-key', key);
+    board.setAttribute('aria-label', name + ', ' + sub);
+    var chars = Array.from(name);
+    // scripts that join or stack letters cannot be cut into flaps
+    var whole = /[^\u0000-\u024F\u0370-\u04FF\u1E00-\u1EFF\u2010-\u203A]/.test(name);
+    if (chars.length > 12) chars = chars.slice(0, 11).concat('…');
+    while (chars.length < 12) chars.push(' ');
+    board.innerHTML = '<div class="wv-lb-board-name">' + (whole
+      ? '<span class="wv-lb-flap" style="max-width:none;padding:0 8px;">' + esc(name) + '</span>'
+      : chars.map(function (ch) { return '<span class="wv-lb-flap">' + esc(ch) + '</span>'; }).join('')) +
+      '</div><div class="wv-lb-board-sub"><span>' + esc(sub) + '</span><span>' + mood + '</span></div>';
+  }
+
   function buildUI(root) {
     root.innerHTML =
       '<div id="wv-lb-app">' +
         '<div class="wv-lb-topbar">' +
+          '<div class="wv-lb-board" id="wv-lb-board" dir="ltr" role="img"></div>' +
           '<form class="wv-lb-search-box" id="wv-lb-search-form">' +
             '<div class="wv-lb-input-wrap">' +
               '<input type="text" class="wv-lb-input" id="wv-lb-search-input" value="" placeholder="Search a city, attraction or coordinates (leave empty for the largest cities)...">' +
@@ -4978,6 +5150,21 @@
       syncUrl();
     });
     filtersEl.appendChild(catSel);
+    var catBtn = document.createElement('button');
+    catBtn.type = 'button';
+    catBtn.className = 'wv-lb-catbtn';
+    catBtn.setAttribute('aria-haspopup', 'listbox');
+    catBtn.setAttribute('aria-expanded', 'false');
+    catBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var opts = [].slice.call(catSel.options);
+      openMenu(catBtn, opts.map(function (o) { return o.textContent; }), catSel.selectedIndex, function (i) {
+        catSel.selectedIndex = i;
+        catSel.dispatchEvent(new Event('change'));
+        syncCatSelect();
+      });
+    });
+    filtersEl.appendChild(catBtn);
     syncCatSelect();
     revealActiveChip();
 
@@ -5143,7 +5330,7 @@
    * PDF export of the Trip Planner (jsPDF + autoTable, loaded on first use)
    * ------------------------------------------------------------------ */
 
-  var PDF_C = { brand: [180, 69, 31], ink: [35, 30, 23], muted: [110, 102, 90], line: [221, 212, 196], soft: [255, 240, 196], zebra: [250, 246, 238], paper: [246, 241, 231], butter: [255, 224, 138], white: [255, 255, 255] };
+  var PDF_C = { brand: [196, 71, 12], ink: [23, 24, 28], muted: [99, 103, 115], line: [226, 229, 235], paper: [238, 240, 244], flap: [45, 47, 54], orange: [255, 107, 44], butter: [255, 212, 71], sky: [205, 234, 255], pink: [255, 182, 202], white: [255, 255, 255] };
   var NONLATIN = /[^\u0000-ɏḀ-ỿ -⁯]/;
   var PDF_MAP_W = 1100, PDF_MAP_H = 440;
 
@@ -5216,7 +5403,7 @@
       var src = m.getCanvas(), cv = document.createElement('canvas');
       cv.width = src.width; cv.height = src.height;
       var cx = cv.getContext('2d'), k = src.width / PDF_MAP_W;
-      cx.fillStyle = '#f6f1e7'; cx.fillRect(0, 0, cv.width, cv.height);
+      cx.fillStyle = '#eef0f4'; cx.fillRect(0, 0, cv.width, cv.height);
       var drawn = new Promise(function (res) {
         var done = false;
         var fin = function () { if (!done) { done = true; res(); } };
@@ -5237,7 +5424,7 @@
         var g = byDay[d], col = dayColor(d);
         if (g.length > 1) {
           var path = function () { cx.beginPath(); g.forEach(function (p, i) { var q = P([p.lng, p.lat]); if (i) cx.lineTo(q[0], q[1]); else cx.moveTo(q[0], q[1]); }); cx.stroke(); };
-          cx.strokeStyle = '#231e17'; cx.globalAlpha = 0.9; cx.lineWidth = 8 * k; cx.setLineDash([12 * k, 10 * k]); path();
+          cx.strokeStyle = '#17181c'; cx.globalAlpha = 0.9; cx.lineWidth = 8 * k; cx.setLineDash([12 * k, 10 * k]); path();
           cx.strokeStyle = col; cx.lineWidth = 5 * k; path();
           cx.setLineDash([]); cx.globalAlpha = 1;
         }
@@ -5246,7 +5433,7 @@
         byDay[d].forEach(function (p, i) {
           var q = P([p.lng, p.lat]), r = 13 * k;
           cx.beginPath(); cx.arc(q[0], q[1], r, 0, 7); cx.fillStyle = dayColor(d); cx.fill();
-          cx.lineWidth = 2.5 * k; cx.strokeStyle = '#231e17'; cx.stroke();
+          cx.lineWidth = 2.5 * k; cx.strokeStyle = '#17181c'; cx.stroke();
           cx.fillStyle = '#fff'; cx.font = '700 ' + (r * 1.05) + 'px Arial,sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
           cx.fillText(String(i + 1), q[0], q[1] + k);
         });
@@ -5255,7 +5442,7 @@
       cx.font = (11 * k) + 'px Arial,sans-serif'; cx.textAlign = 'right'; cx.textBaseline = 'alphabetic';
       var tw = cx.measureText(at).width;
       cx.fillStyle = 'rgba(255,255,255,.8)'; cx.fillRect(cv.width - tw - 14 * k, cv.height - 18 * k, tw + 14 * k, 18 * k);
-      cx.fillStyle = '#231e17'; cx.fillText(at, cv.width - 7 * k, cv.height - 5 * k);
+      cx.fillStyle = '#17181c'; cx.fillText(at, cv.width - 7 * k, cv.height - 5 * k);
       return { data: cv.toDataURL('image/jpeg', 0.84), w: cv.width, h: cv.height };
     } finally {
       try { if (m) m.remove(); } catch (e) {}
@@ -5282,6 +5469,21 @@
       img.onerror = function () { end(null); };
       img.src = url;
     });
+  }
+
+  function pdfSticker() {
+    if (!window.Path2D) return null;
+    var cv = document.createElement('canvas');
+    cv.width = 256; cv.height = 288;
+    var x = cv.getContext('2d');
+    x.scale(4, 4);
+    x.lineWidth = 3; x.lineJoin = 'round'; x.lineCap = 'round'; x.strokeStyle = '#17181c';
+    var shape = function (d, col) { var p = new Path2D(d); if (col) { x.fillStyle = col; x.fill(p); } x.stroke(p); };
+    shape('M32 3C16 3 6 14 6 27c0 12 14 22 20 28h12c6-6 20-16 20-28C58 14 48 3 32 3z', '#ff6b2c');
+    shape('M32 3c-8 4-12 14-12 24s4 20 9 28h6c5-8 9-18 9-28S40 7 32 3z', '#ffd447');
+    shape('M27 55l1 7M37 55l-1 7');
+    shape('M25 61h14v9H25z', '#ffb6ca');
+    return cv.toDataURL('image/png');
   }
 
   async function buildPdf() {
@@ -5323,26 +5525,54 @@
     var fnt = function (s, z) { doc.setFont('helvetica', s); doc.setFontSize(z); };
     var today = new Date().toISOString().slice(0, 10);
 
-    // header in the Kongkow "sticker" style: paper band, thick ink rule, serif title, butter pill
-    fill(C.paper); doc.rect(0, 0, W, 36, 'F');
-    doc.setDrawColor.apply(doc, C.ink); doc.setLineWidth(0.9); doc.line(0, 36, W, 36);
-    txt(C.ink); doc.setFont('times', 'bold'); doc.setFontSize(26); doc.text('Megacity trip plan', M, 17);
-    var tw0 = doc.getTextWidth('Megacity trip plan');
-    txt(C.brand); doc.text('.', M + tw0 + 0.4, 17);
-    fill(C.butter); doc.setLineWidth(0.5); doc.roundedRect(W - M - 30, 8.5, 30, 8.5, 4.2, 4.2, 'FD');
-    txt(C.ink); fnt('bold', 8); doc.text('TRIP PLAN', W - M - 15, 14, { align: 'center' });
-    txt(C.muted); fnt('normal', 10);
-    doc.text(plan.length + ' stops  ·  ' + (state.days > 1 ? state.days + ' days  ·  ' : '') + '~' + formatKm(currentPlanLength()) + ' km straight-line route  ·  ' + today, M, 28);
-    var y = 46;
+    // "bento" page: grey sheet, departure board, coloured stat tiles, white rounded cards
+    var painted = {};
+    var paintPage = function () {
+      var no = doc.internal.getCurrentPageInfo().pageNumber;
+      if (painted[no]) return;
+      painted[no] = true;
+      fill(C.paper); doc.rect(0, 0, W, H, 'F');
+    };
+    var tile = function (x, y0, w0, h0, col, r) { fill(col); doc.roundedRect(x, y0, w0, h0, r || 4, r || 4, 'F'); };
+    paintPage();
+
+    // departure board
+    var CW = W - 2 * M;
+    tile(M, 12, CW, 34, C.ink, 5);
+    'MEGACITY'.split('').forEach(function (ch, i) {
+      var fx = M + 6 + i * 11.2;
+      tile(fx, 17, 10, 14, C.flap, 1.6);
+      txt(C.white); fnt('bold', 22); doc.text(ch, fx + 5, 26.8, { align: 'center' });
+      doc.setDrawColor.apply(doc, C.ink); doc.setLineWidth(0.3); doc.line(fx, 24, fx + 10, 24);
+    });
+    fnt('bold', 9); txt(C.white); doc.text('TRIP PLAN', M + 6, 40, { charSpace: 1.2 });
+    txt(C.butter); doc.text(today, W - M - 26, 40, { align: 'right', charSpace: 0.6 });
+    var sticker = pdfSticker();
+    if (sticker) doc.addImage(sticker, 'PNG', W - M - 21, 15, 16, 18);
+
+    // stat tiles
+    var stats = [
+      [String(plan.length), plan.length === 1 ? 'stop' : 'stops', C.orange],
+      [String(state.days), state.days === 1 ? 'day' : 'days', C.butter],
+      ['~' + formatKm(currentPlanLength()) + ' km', 'straight-line route', C.sky]
+    ];
+    var tx = M, tws = [(CW - 8) * 0.28, (CW - 8) * 0.28, (CW - 8) * 0.44];
+    stats.forEach(function (st, i) {
+      tile(tx, 50, tws[i], 20, st[2], 4);
+      txt(C.ink); fnt('bold', 20); doc.text(st[0], tx + 5, 61);
+      fnt('normal', 8.5); doc.text(st[1], tx + 5, 66.5);
+      tx += tws[i] + 4;
+    });
+    var y = 74;
 
     var shot = null;
     try { shot = await pdfMapShot(plan); } catch (e) { if (window.console) console.warn('PDF map skipped:', e); }
     if (shot) {
-      var w = W - 2 * M, h = w * shot.h / shot.w;
-      doc.setFont('times', 'bold'); doc.setFontSize(14); txt(C.ink); doc.text('Trip map', M, y + 2);
-      doc.addImage(shot.data, 'JPEG', M, y + 5, w, h);
-      doc.setDrawColor.apply(doc, C.ink); doc.setLineWidth(0.6); doc.roundedRect(M, y + 5, w, h, 1.5, 1.5, 'S');
-      y += h + 12;
+      var w = CW - 6, h = w * shot.h / shot.w;
+      tile(M, y, CW, h + 14, C.white, 5);
+      txt(C.ink); fnt('bold', 13); doc.text('Trip map', M + 4, y + 7.5);
+      doc.addImage(shot.data, 'JPEG', M + 3, y + 11, w, h);
+      y += h + 18;
     }
 
     var body = [], rowItems = [];
@@ -5351,7 +5581,7 @@
         var km = g.length > 1 ? pathLength(g.map(function (_, i) { return i; }), buildDistanceMatrix(g)) : 0;
         var rgb = dayColor(gi + 1).match(/[0-9a-f]{2}/gi).map(function (h) { return parseInt(h, 16); });
         body.push([{ content: 'Day ' + (gi + 1) + '  ·  ' + (g.length ? g.length + (g.length === 1 ? ' stop' : ' stops') + (g.length > 1 ? '  ·  ~' + formatKm(km) + ' km' : '') : 'no stops'),
-          colSpan: 4, styles: { fillColor: rgb, textColor: C.white, fontStyle: 'bold', fontSize: 10 } }]);
+          colSpan: 4, dayRgb: rgb, styles: { textColor: C.white, fontStyle: 'bold', fontSize: 10, cellPadding: { top: 2.6, right: 4, bottom: 4.2, left: 6 } } }]);
         rowItems.push(null);
       }
       g.forEach(function (it, k) {
@@ -5367,16 +5597,26 @@
     });
 
     doc.autoTable({
-      startY: y, margin: { left: M, right: M, top: 20, bottom: 18 }, theme: 'plain', rowPageBreak: 'avoid',
+      startY: y, margin: { left: M, right: M, top: 14, bottom: 20 }, theme: 'plain', rowPageBreak: 'avoid',
       head: [['No', 'Place', 'Details', 'To next']],
       body: body,
-      styles: { font: 'helvetica', fontSize: 9.5, textColor: C.ink, cellPadding: 2.4, lineColor: C.line, lineWidth: { bottom: 0.3 }, valign: 'top' },
-      headStyles: { fillColor: C.ink, textColor: C.paper, fontStyle: 'bold', fontSize: 9 },
-      columnStyles: { 0: { cellWidth: 12, halign: 'center', textColor: C.paper }, 1: { cellWidth: 62 }, 2: { cellWidth: 'auto' }, 3: { cellWidth: 22, textColor: C.muted } },
+      styles: { font: 'helvetica', fontSize: 9.5, textColor: C.ink, fillColor: false, cellPadding: { top: 3.2, right: 2.4, bottom: 4.4, left: 2.4 }, valign: 'top' },
+      headStyles: { textColor: C.white, fontStyle: 'bold', fontSize: 9 },
+      columnStyles: { 0: { cellWidth: 14, halign: 'center' }, 1: { cellWidth: 62 }, 2: { cellWidth: 'auto' }, 3: { cellWidth: 22, textColor: C.muted } },
+      willDrawPage: paintPage,
       didParseCell: function (h) {
         if (h.section === 'body' && rowItems[h.row.index] && NONLATIN.test(String(h.cell.raw || ''))) h.cell.nonlatin = true;
       },
       willDrawCell: function (h) {
+        if (h.column.index === 0) { // one rounded card behind the whole row
+          if (h.section === 'head') tile(M, h.cell.y, CW, h.row.height - 1.6, C.ink, 3.5);
+          else {
+            var raw = h.row.raw && h.row.raw[0];
+            tile(M, h.cell.y, CW, h.row.height - 1.6, (raw && raw.dayRgb) || C.white, raw && raw.dayRgb ? 4 : 3.5);
+          }
+          // jsPDF keeps one fill colour for shapes and text, so the text colour has to be set again
+          var tc = h.cell.styles.textColor; txt(Array.isArray(tc) ? tc : C.ink);
+        }
         if (h.cell.nonlatin && h.section === 'body') { h.cell.nl = h.cell.text.slice(); h.cell.text = ['']; }
         if (h.section === 'body' && h.column.index === 0 && rowItems[h.row.index]) { h.cell.no = h.cell.text[0]; h.cell.text = ['']; }
       },
@@ -5385,9 +5625,9 @@
         if (h.cell.nonlatin && h.cell.nl) canvasText(doc, h.cell, h.cell.nl, C.white);
         if (h.column.index === 0 && h.cell.no) { // numbered pin in the day colour with an ink ring
           var itn = rowItems[h.row.index], rgbn = dayColor(itn.day || 1).match(/[0-9a-f]{2}/gi).map(function (q) { return parseInt(q, 16); });
-          var cxn = h.cell.x + h.cell.width / 2, cyn = h.cell.y + 2.4 + 3.2;
-          doc.setFillColor.apply(doc, rgbn); doc.setDrawColor.apply(doc, C.ink); doc.setLineWidth(0.4);
-          doc.circle(cxn, cyn, 3.3, 'FD');
+          var cxn = h.cell.x + h.cell.width / 2, cyn = h.cell.y + 3.2 + 3.2;
+          doc.setFillColor.apply(doc, rgbn); doc.setDrawColor.apply(doc, C.ink); doc.setLineWidth(0.6);
+          doc.circle(cxn, cyn, 3.6, 'FD');
           doc.setTextColor.apply(doc, C.white); doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5);
           doc.text(String(h.cell.no), cxn, cyn + 1.15, { align: 'center' });
         }
@@ -5397,7 +5637,7 @@
           var th = it && thumbs[it.id];
           if (th) {
             var k0 = Math.min(16 / th.w, 16 / th.h), iw = th.w * k0, ih = th.h * k0;
-            doc.addImage(th.data, 'JPEG', h.cell.x + h.cell.width - 18 + (16 - iw) / 2, h.cell.y + 1.5 + (16 - ih) / 2, iw, ih);
+            doc.addImage(th.data, 'JPEG', h.cell.x + h.cell.width - 18 + (16 - iw) / 2, h.cell.y + 1.8 + (14.6 - ih) / 2, iw, ih);
           }
         }
       }
@@ -5406,7 +5646,7 @@
     var n = doc.getNumberOfPages();
     for (var p = 1; p <= n; p++) {
       doc.setPage(p);
-      fnt('normal', 8); txt(C.muted); doc.setDrawColor.apply(doc, C.line); doc.line(M, H - 13, W - M, H - 13);
+      fnt('normal', 8); txt(C.muted);
       doc.text('Made with Megacity · data: ' + (hasWv || !hasWd ? 'Wikivoyage (CC BY-SA 4.0)' : '') + (hasWv && hasWd ? ', ' : '') + (hasWd ? 'Wikidata (CC0) · photos: Wikimedia Commons' : ''), M, H - 9);
       doc.text('Page ' + p + ' of ' + n, W - M, H - 9, { align: 'right' });
       fnt('normal', 7.6);
