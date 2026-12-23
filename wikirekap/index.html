@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wikirekap — Analisis Dampak Per Proyek Wikimedia</title>
+    <title>Wikirekap — Wikimedia Impact Analysis per Project</title>
     <style>
         /* Wikirekap — gaya "biru dongker muda": token warna, header kaca, langkah bernomor, kartu 24px, tile proyek, tabel bersih */
         :root {
@@ -354,14 +354,14 @@
                 Wikirekap
             </a>
             <nav class="links" aria-label="Menu">
-                <a href="/"><span aria-hidden="true">←</span> <span data-i18n="backHome">Kembali ke Affandy Murad</span></a>
+                <a href="/"><span aria-hidden="true">←</span> <span data-i18n="backHome">Back to Affandy Murad</span></a>
                 <a href="../wiki/index.html" data-i18n="wikiKategori">Wiki</a>
                 <a href="../wikiperingkat/">WikiPeringkat</a>
                 <a href="../wikilokal/">Wikilokal</a>
             </nav>
             <div class="tools">
                 <button class="lang switch" id="themeBtn" type="button" role="switch" aria-checked="false" aria-label="Mode gelap / Dark mode" title="Mode gelap / Dark mode"><i></i><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span></button>
-                <button class="lang switch" id="langBtn" type="button" role="switch" aria-checked="false" aria-label="Bahasa / Language: ID | EN"><i></i><span>ID</span><span>EN</span></button>
+                <button class="lang switch" id="langBtn" type="button" role="switch" aria-checked="true" aria-label="Language: ID | EN"><i></i><span>ID</span><span>EN</span></button>
             </div>
         </div>
     </header>
@@ -369,53 +369,51 @@
     <main id="top" class="wrap">
         <!-- HERO -->
         <section class="hero">
-            <a class="crumb" href="/"><span aria-hidden="true">←</span>&nbsp;<span data-i18n="backHome">Kembali ke Affandy Murad</span></a>
-            <div><span class="badge">● <span data-i18n="heroBadge">Gratis · tanpa login · langsung di browser</span></span></div>
-            <h1><span data-i18n="heroTitle">Rekap dampak kontribusi Wikimedia</span> <em data-i18n="heroTitleEm">per proyek.</em></h1>
-            <p class="lead" data-i18n="heroLead">Masukkan username dan pilih proyek serta periode. Wikirekap menghitung artikel yang kamu sentuh, jumlah edit, byte yang ditambahkan, dan berapa kali halamannya dibaca.</p>
+            <a class="crumb" href="/"><span aria-hidden="true">←</span>&nbsp;<span data-i18n="backHome">Back to Affandy Murad</span></a>
+            <div><span class="badge">● <span data-i18n="heroBadge">Free · no login · right in your browser</span></span></div>
+            <h1><span data-i18n="heroTitle">Wikimedia contribution impact</span> <em data-i18n="heroTitleEm">per project.</em></h1>
+            <p class="lead" data-i18n="heroLead">Enter a username, pick a project and a period. Wikirekap counts the articles you touched, edits, bytes added, and how often those pages were read.</p>
             <div class="chips">
-                <span data-i18n="chipEdits">Edit &amp; byte</span>
+                <span data-i18n="chipEdits">Edits &amp; bytes</span>
                 <span data-i18n="chipPageviews">Pageviews</span>
-                <span data-i18n="chipFileUsage">Penggunaan file (Commons)</span>
-                <span data-i18n="chipExport">Ekspor PDF &amp; JSON</span>
+                <span data-i18n="chipFileUsage">File usage (Commons)</span>
+                <span data-i18n="chipExport">PDF, CSV &amp; JSON export</span>
             </div>
         </section>
 
         <!-- FORM -->
         <section class="form-section" id="analisis">
             <div class="form-head">
-                <div class="eyebrow" data-i18n="formEyebrow">Mulai analisis</div>
-                <h2 data-i18n="formTitle">Empat langkah singkat</h2>
-                <p data-i18n="formLead">Isi sesuai urutan. Semua pengaturan hanya dipakai di browser ini.</p>
+                <div class="eyebrow" data-i18n="formEyebrow">Start analysing</div>
+                <h2 data-i18n="formTitle">Four quick steps</h2>
+                <p data-i18n="formLead">Fill them in order. Settings are only used in this browser.</p>
             </div>
 
             <div class="form-group">
-                <label for="usernameInput" data-i18n="username">Username Wikimedia</label>
-                <div class="field-info" data-i18n="usernameInfo">
-                    Anda dapat memasukkan lebih dari satu username, pisahkan dengan koma (,) atau baris baru (Enter).
-                </div>
+                <label for="usernameInput" data-i18n="username">Wikimedia Username</label>
+                <div class="field-info" data-i18n="usernameInfo">You can enter more than one username, separated by commas (,) or new lines (Enter).</div>
                 <div class="chip-input-container" id="usernameChipContainer">
                     <div class="chip-list" id="usernameChipList"></div>
                     <input type="text" id="usernameInput" autocomplete="username"
-                        data-i18n-placeholder="examplePlaceholder" placeholder="Contoh: Example1, Example2">
+                        data-i18n-placeholder="examplePlaceholder" placeholder="Example: Example1, Example2">
                 </div>
             </div>
 
             <div class="form-group">
-                <label for="project" data-i18n="project">Proyek Wikimedia</label>
-                <div class="field-info" data-i18n="projectInfo">Klik salah satu proyek di bawah. Untuk Wikipedia dan sejenisnya, kamu akan diminta memilih kode bahasa (mis. id, en).</div>
-                <span class="sub-label" data-i18n="currentChoice">Pilihan saat ini</span>
+                <label for="project" data-i18n="project">Wikimedia project</label>
+                <div class="field-info" data-i18n="projectInfo">Click a project below. For Wikipedia and similar projects you will be asked for a language code (e.g. id, en). Choose Global to search every project at once.</div>
+                <span class="sub-label" data-i18n="currentChoice">Current choice</span>
                 <input type="text" id="project" data-i18n-placeholder="projectPlaceholder"
-                    placeholder="id.wikipedia.org (Klik proyek wikimedia di bawah)" readonly>
+                    placeholder="id.wikipedia.org (Click the wikimedia project below)" readonly>
 
                 <div class="wiki-buttons-container" id="wikiButtons">
-                    <div class="global-hint" id="globalHint" data-i18n="globalHint">Mode Global: kontribusi dicari di semua proyek Wikimedia tempat akun punya suntingan. Klik Global lagi untuk memilih proyek tertentu.</div>
+                    <div class="global-hint" id="globalHint" data-i18n="globalHint">Global mode: contributions are searched on every Wikimedia project where the account has edits. Click Global again to pick a specific project.</div>
                     <!-- Global: semua proyek sekaligus -->
                     <div class="wiki-button wiki-global" data-global="true" title="Global">
                         <img class="favicon-placeholder" alt="Global" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a6fd0' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M2.5 12h19M12 2.5c2.8 2.7 4.2 5.9 4.2 9.5s-1.4 6.8-4.2 9.5c-2.8-2.7-4.2-5.9-4.2-9.5S9.2 5.2 12 2.5z'/%3E%3C/svg%3E">
                         <span class="label">Global</span>
                     </div>
-                    <div class="wb-title" data-i18n="wbLang">Proyek per bahasa (kamu akan memilih kode bahasa)</div>
+                    <div class="wb-title" data-i18n="wbLang">Language projects (you will pick a language code)</div>
                     <div class="wiki-button" data-project="wikipedia" data-needs-lang="true"
                         data-domain-base="wikipedia.org" title="Wikipedia">
                         <img class="favicon-placeholder" alt="Wikipedia">
@@ -462,7 +460,7 @@
                         <span class="label">Wikimedia</span>
                     </div>
 
-                    <div class="wb-title" data-i18n="wbGlobal">Proyek global (tanpa kode bahasa)</div>
+                    <div class="wb-title" data-i18n="wbGlobal">Global projects (no language code)</div>
                     <div class="wiki-button" data-domain="species.wikimedia.org" title="Wikispecies">
                         <img class="favicon-placeholder" alt="Wikispecies">
                         <span class="label">Wikispecies</span>
@@ -511,7 +509,7 @@
                         <img class="favicon-placeholder" alt="Test Wikipedia">
                         <span class="label">Test Wikipedia</span>
                     </div>
-                    <button type="button" class="wb-toggle" id="wbToggle" aria-expanded="false" data-i18n="wbMore">Tampilkan proyek lainnya</button>
+                    <button type="button" class="wb-toggle" id="wbToggle" aria-expanded="false" data-i18n="wbMore">Show more projects</button>
                 </div>
 
                 <!-- Language Modal -->
@@ -531,38 +529,34 @@
             </div>
 
             <div class="form-group">
-                <label data-i18n="dateRange">Periode</label>
-                <div class="field-info" data-i18n="dateRangeInfo">
-                    Semakin besar rentang tanggalnya, semakin lama proses analisisnya.
-                </div>
-                <div class="presets" id="datePresets" role="group" aria-label="Periode cepat">
-                    <button type="button" class="preset" data-preset="7" data-i18n="preset7">7 hari</button>
-                    <button type="button" class="preset" data-preset="30" data-i18n="preset30">30 hari</button>
-                    <button type="button" class="preset" data-preset="90" data-i18n="preset90">90 hari</button>
-                    <button type="button" class="preset" data-preset="year" data-i18n="presetYear">Tahun ini</button>
-                    <button type="button" class="preset" data-preset="all" data-i18n="presetAll">Semua waktu</button>
+                <label data-i18n="dateRange">Period</label>
+                <div class="field-info" data-i18n="dateRangeInfo">The wider the date range, the longer the analysis will take.</div>
+                <div class="presets" id="datePresets" role="group" aria-label="Quick periods">
+                    <button type="button" class="preset" data-preset="7" data-i18n="preset7">7 days</button>
+                    <button type="button" class="preset" data-preset="30" data-i18n="preset30">30 days</button>
+                    <button type="button" class="preset" data-preset="90" data-i18n="preset90">90 days</button>
+                    <button type="button" class="preset" data-preset="year" data-i18n="presetYear">This year</button>
+                    <button type="button" class="preset" data-preset="all" data-i18n="presetAll">All time</button>
                 </div>
                 <div class="date-grid">
                     <div>
-                        <label class="sub-label" for="dateFrom" data-i18n="dateFrom">Dari</label>
+                        <label class="sub-label" for="dateFrom" data-i18n="dateFrom">From</label>
                         <input type="date" id="dateFrom">
                     </div>
                     <div>
-                        <label class="sub-label" for="dateTo" data-i18n="dateTo">Sampai</label>
+                        <label class="sub-label" for="dateTo" data-i18n="dateTo">To</label>
                         <input type="date" id="dateTo">
                     </div>
                 </div>
-                <div class="field-info" id="pvEraNote" data-i18n="pvEraNote" style="display:none; margin: 10px 0 0;">
-                    Pageviews per artikel hanya tersedia mulai 1 Juli 2015; periode sebelumnya dihitung 0.
-                </div>
+                <div class="field-info" id="pvEraNote" data-i18n="pvEraNote" style="display:none; margin: 10px 0 0;">Per-article pageviews are only available from 1 July 2015; earlier periods count as 0.</div>
             </div>
 
             <div class="form-group">
-                <label data-i18n="filterOptions">Opsi filter</label>
-                <div class="field-info" data-i18n="filterInfo">Opsional. Biarkan kosong untuk menghitung semua kontribusi.</div>
-                <label class="check-row">
-                    <input type="checkbox" id="mainNamespaceOnly">
-                    <span data-i18n="mainNamespaceOnly">Main namespace only (exclude talk, user pages, etc.)</span>
+                <label data-i18n="filterOptions">Filter Options</label>
+                <div class="field-info" data-i18n="filterInfo">Optional. Leave empty to count every contribution.</div>
+                <label class="check-row" id="includeOtherNsRow">
+                    <input type="checkbox" id="includeOtherNs">
+                    <span data-i18n="includeOtherNs">Include talk pages, user pages, etc.</span>
                 </label>
                 <label class="check-row">
                     <input type="checkbox" id="newPagesOnly">
@@ -571,6 +565,19 @@
                 <label class="check-row">
                     <input type="checkbox" id="existingPagesOnly">
                     <span data-i18n="existingPagesOnly">Existing pages only (improvements)</span>
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label data-i18n="dataOptions">Extra data</label>
+                <div class="field-info" data-i18n="dataOptionsInfo">Unticked data is not fetched, so the analysis is faster.</div>
+                <label class="check-row">
+                    <input type="checkbox" id="loadPageviews" checked>
+                    <span data-i18n="loadPageviews">Pageviews (slowest: fetched page by page)</span>
+                </label>
+                <label class="check-row" id="loadFileUsageRow" style="display:none">
+                    <input type="checkbox" id="loadFileUsage" checked>
+                    <span data-i18n="loadFileUsage">File usage across all projects (Commons)</span>
                 </label>
             </div>
 
@@ -587,7 +594,7 @@
 
             <button class="icon-btn" id="cancelBtn" type="button"
                 style="display:none; width:100%; margin-top:12px;">
-                <span data-i18n="cancel">Batal</span>
+                <span data-i18n="cancel">Cancel</span>
             </button>
         </section>
 
@@ -619,8 +626,8 @@
             <div class="card-header" role="button" tabindex="0" onclick="toggleCollapse('result')" aria-expanded="true"
                 aria-controls="resultContent">
                 <div>
-                    <div class="eyebrow" data-i18n="resultsEyebrow">Hasil</div>
-                    <h2 data-i18n="contributions">Your Contributions</h2>
+                    <div class="eyebrow" data-i18n="resultsEyebrow">Results</div>
+                    <h2 data-i18n="contributions">Analysis results</h2>
                 </div>
                 <span class="collapse-icon" id="resultCollapseIcon" aria-hidden="true">▼</span>
             </div>
@@ -629,14 +636,18 @@
                 <div class="result-actions" id="exportButtons">
                     <button class="icon-btn" id="exportPDFBtn" type="button" disabled>
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" /><path d="M14 3v5h5" /></svg>
-                        <span data-i18n="exportPDF">Ekspor PDF</span>
+                        <span data-i18n="exportPDF">Export PDF</span>
+                    </button>
+                    <button class="icon-btn" id="exportCSVBtn" type="button" disabled>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z" /><path d="M4 10h16M4 15h16M10 5v14" /></svg>
+                        <span data-i18n="exportCSV">Export CSV</span>
                     </button>
                     <button class="icon-btn" id="exportJSONBtn" type="button" disabled>
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1" /></svg>
                         <span data-i18n="exportJSON">Export JSON</span>
                     </button>
                     <span class="spacer"></span>
-                    <span class="fine" data-i18n="exportHint">PDF mengikuti urutan dan pencarian di tabel; JSON berisi data lengkap.</span>
+                    <span class="fine" data-i18n="exportHint">The PDF follows the table order and search (up to 5,000 rows); CSV and JSON hold the complete data.</span>
                 </div>
 
                 <div class="alert alert-warning" id="pdfLimitNote" role="note" style="display:none; margin-bottom: 18px;"></div>
@@ -650,7 +661,7 @@
 
                 <div class="table-tools">
                     <input type="search" id="tableSearch" data-i18n-placeholder="searchPlaceholder"
-                        placeholder="Cari artikel, label, atau username..." autocomplete="off">
+                        placeholder="Search articles, labels, or usernames..." autocomplete="off">
                     <span class="table-tools-count" id="searchCount"></span>
                     <span class="table-tools-count" id="enrichStatus"></span>
                 </div>
@@ -673,7 +684,7 @@
 
     <footer>
         <div class="wrap row">
-            <div>© <span id="yr">2026</span> Wikirekap · <span data-i18n="footerNote">Alat independen, bukan produk resmi Wikimedia Foundation.</span></div>
+            <div>© <span id="yr">2026</span> Wikirekap · <span data-i18n="footerNote">Independent tool, not an official Wikimedia Foundation product.</span></div>
             <div>
                 <a href="../wikiperingkat/">WikiPeringkat</a> ·
                 <a href="../wikilokal/">Wikilokal</a> ·
@@ -685,12 +696,12 @@
     </footer>
 
     <script>
-        let currentLang = localStorage.getItem('language');
+        // English by default. Only an explicit choice via the language switch is remembered.
+        let currentLang = localStorage.getItem('wikirekapLang');
 
         // Defensive language selection
         if (!['id', 'en'].includes(currentLang)) {
-            currentLang = 'id';
-            localStorage.setItem('language', currentLang);
+            currentLang = 'en';
         }
 
         const translations = {
@@ -707,9 +718,18 @@
                 dateTo: 'Sampai',
                 errorDateRange: 'Rentang tanggal tidak valid',
                 filterOptions: 'Opsi Filter',
-                mainNamespaceOnly: 'Hanya namespace utama (tidak termasuk pembicaraan, halaman pengguna, dll.)',
+                mainNamespaceOnly: 'Hanya namespace utama',
+                includeOtherNs: 'Sertakan halaman pembicaraan, halaman pengguna, dll.',
                 newPagesOnly: 'Hanya entri baru (artikel yang baru dibuat)',
                 existingPagesOnly: 'Hanya halaman yang sudah ada (perbaikan)',
+                dataOptions: 'Data tambahan',
+                dataOptionsInfo: 'Data yang tidak dicentang tidak diambil, sehingga analisis lebih cepat.',
+                loadPageviews: 'Pageviews (paling lama: diambil per halaman)',
+                loadFileUsage: 'Penggunaan file di semua proyek (Commons)',
+                enrichPv: 'pageviews',
+                enrichFiles: 'penggunaan file',
+                enrichLabels: 'label',
+                and: 'dan',
                 newPagesCount: 'Halaman Baru',
                 improvedPagesCount: 'Halaman Diperbaiki',
                 warning: 'Menganalisis banyak username membutuhkan waktu dan request API lebih banyak',
@@ -762,7 +782,7 @@
                 errorGlobalNone: 'Tidak ditemukan akun global yang punya suntingan untuk username tersebut.',
                 currentProject: 'Proyek Saat Ini',
                 wikiKategori: 'Wiki',
-                truncatedWarning: 'Baru {loaded} edit yang termuat (satu pemuatan maksimal {n} edit, atau dibatalkan). Masih ada data berikutnya yang belum dimuat. Ekspor PDF/JSON saat ini hanya berisi data yang sudah dimuat.',
+                truncatedWarning: 'Baru {loaded} edit yang termuat (satu pemuatan maksimal {n} edit, atau dibatalkan). Masih ada data berikutnya yang belum dimuat. Ekspor PDF/CSV/JSON saat ini hanya berisi data yang sudah dimuat.',
                 newBadge: 'Baru',
                 loadMore: 'Muat berikutnya',
                 loadAllLimit: 'Pemuatan dihentikan di {n} baris agar browser tetap lancar. Klik "Muat berikutnya" bila ingin melanjutkan.',
@@ -779,7 +799,7 @@
                 chipEdits: 'Edit & byte',
                 chipPageviews: 'Pageviews',
                 chipFileUsage: 'Penggunaan file (Commons)',
-                chipExport: 'Ekspor PDF & JSON',
+                chipExport: 'Ekspor PDF, CSV & JSON',
                 formEyebrow: 'Mulai analisis',
                 currentChoice: 'Pilihan saat ini', wbLang: 'Proyek per bahasa (kamu akan memilih kode bahasa)', wbGlobal: 'Proyek global (tanpa kode bahasa)', wbMore: 'Tampilkan proyek lainnya', wbLess: 'Sembunyikan proyek lainnya',
                 sumTitle: 'Yang akan dianalisis', sumUsers: '{n} username', sumNone: 'belum diisi', sumNoProj: 'belum dipilih',
@@ -793,7 +813,8 @@
                 presetYear: 'Tahun ini',
                 presetAll: 'Semua waktu',
                 resultsEyebrow: 'Hasil',
-                exportHint: 'PDF mengikuti urutan dan pencarian di tabel; JSON berisi data lengkap.',
+                exportCSV: 'Ekspor CSV',
+                exportHint: 'PDF mengikuti urutan dan pencarian di tabel (maks. 5.000 baris); CSV dan JSON berisi data lengkap.',
                 footerNote: 'Alat independen, bukan produk resmi Wikimedia Foundation.',
                 pdfOverview: 'Ringkasan per username',
                 pdfContributions: 'Analisis kontribusi',
@@ -815,23 +836,22 @@
                 pdfNoFilter: 'Tidak ada (semua kontribusi)',
                 pdfPartial: 'Data parsial: baru {n} edit yang dimuat; masih ada data berikutnya.',
                 pdfMissingViews: 'Pageviews belum dimuat untuk {n} dari {total} artikel yang tercantum; ditampilkan "-".',
-                pdfTruncated: 'Menampilkan {max} baris pertama dari {total}. Gunakan ekspor JSON untuk data lengkap.',
-                pdfLimitNote: 'Daftar di tabel berisi {n} baris, sedangkan PDF dibatasi {max} baris pertama (mengikuti urutan dan pencarian di tabel). Untuk data lengkap gunakan Ekspor JSON, atau persempit daftar dengan pencarian lalu ekspor PDF.',
+                pdfTruncated: 'Menampilkan {max} baris pertama dari {total}. Gunakan ekspor CSV atau JSON untuk data lengkap.',
+                pdfLimitNote: 'Daftar di tabel berisi {n} baris, sedangkan PDF dibatasi {max} baris pertama (mengikuti urutan dan pencarian di tabel) karena PDF dibuat di browser kamu dan berkas yang sangat besar bisa membuatnya macet. Untuk semua data gunakan Ekspor CSV (bisa dibuka di Excel) atau Ekspor JSON.',
                 pdfGenerated: 'Dibuat',
-                pdfSources: 'Sumber data: API Wikimedia (kontribusi, pageviews, penggunaan file). Angka pageviews dihitung pada periode yang dipilih.',
+                pdfSources: 'Sumber data: API Wikimedia.',
+                pdfSourcesPv: 'Angka pageviews dihitung pada periode yang dipilih.',
                 pdfGeneratedBy: 'laporan dibuat otomatis',
                 pdfPage: 'Halaman {p} dari {n}',
                 loadAll: 'Muat semua',
                 loadAllData: 'Muat semua data',
                 loadingPage: 'Memuat data halaman ini...',
                 loadFailed: 'Gagal dimuat',
-                enrichBar: 'Data pageviews{extra} baru dimuat untuk {loaded} dari {total} artikel (halaman yang tampil dimuat otomatis). Muat semua diperlukan untuk total, pengurutan menurut kolom tersebut, dan ekspor yang lengkap.',
-                enrichExtraFiles: ' dan penggunaan file',
-                enrichExtraLabels: ' dan label',
+                enrichBar: 'Data {what} baru dimuat untuk {loaded} dari {total} artikel (halaman yang tampil dimuat otomatis). Muat semua diperlukan untuk total, pengurutan menurut kolom tersebut, dan ekspor yang lengkap.',
                 pvEraNote: 'Pageviews per artikel hanya tersedia mulai 1 Juli 2015; periode sebelumnya dihitung 0.',
                 confirmSort: 'Mengurutkan menurut kolom ini memerlukan data {n} artikel yang belum dimuat ({eta}). Muat semua sekarang?',
                 confirmExportLoad: 'Data pelengkap (pageviews, dst.) belum dimuat untuk {n} artikel. OK = muat semua dulu lalu ekspor ({eta}). Batal = ekspor apa adanya; kolom yang belum dimuat dikosongkan.',
-                confirmPdfLimit: 'Data berisi {n} baris. PDF dibatasi {max} baris pertama; gunakan Ekspor JSON untuk data lengkap. Lanjutkan?',
+                confirmPdfLimit: 'Data berisi {n} baris. PDF dibatasi {max} baris pertama; gunakan Ekspor CSV atau JSON untuk data lengkap. Lanjutkan?',
                 searchPlaceholder: 'Cari artikel, label, atau username...',
                 noResults: 'Tidak ada hasil yang cocok',
                 ofTotal: 'dari',
@@ -854,9 +874,18 @@
                 dateTo: 'To',
                 errorDateRange: 'Invalid date range',
                 filterOptions: 'Filter Options',
-                mainNamespaceOnly: 'Main namespace only (exclude talk, user pages, etc.)',
+                mainNamespaceOnly: 'Main namespace only',
+                includeOtherNs: 'Include talk pages, user pages, etc.',
                 newPagesOnly: 'New pages only (article creations)',
                 existingPagesOnly: 'Existing pages only (improvements)',
+                dataOptions: 'Extra data',
+                dataOptionsInfo: 'Unticked data is not fetched, so the analysis is faster.',
+                loadPageviews: 'Pageviews (slowest: fetched page by page)',
+                loadFileUsage: 'File usage across all projects (Commons)',
+                enrichPv: 'pageviews',
+                enrichFiles: 'file usage',
+                enrichLabels: 'labels',
+                and: 'and',
                 newPagesCount: 'New Pages',
                 improvedPagesCount: 'Improved Pages',
                 warning: 'Analyzing multiple usernames will take more time and API requests',
@@ -909,7 +938,7 @@
                 errorGlobalNone: 'No global account with edits was found for that username.',
                 currentProject: 'Current Project',
                 wikiKategori: 'Wiki',
-                truncatedWarning: 'Only {loaded} edits are loaded so far (a single load fetches at most {n} edits, or it was cancelled). More data has not been loaded yet. PDF/JSON export currently contains only the data loaded so far.',
+                truncatedWarning: 'Only {loaded} edits are loaded so far (a single load fetches at most {n} edits, or it was cancelled). More data has not been loaded yet. PDF/CSV/JSON export currently contains only the data loaded so far.',
                 newBadge: 'New',
                 loadMore: 'Load more',
                 loadAllLimit: 'Loading stopped at {n} rows to keep the browser responsive. Click "Load more" to continue if needed.',
@@ -926,7 +955,7 @@
                 chipEdits: 'Edits & bytes',
                 chipPageviews: 'Pageviews',
                 chipFileUsage: 'File usage (Commons)',
-                chipExport: 'PDF & JSON export',
+                chipExport: 'PDF, CSV & JSON export',
                 formEyebrow: 'Start analysing',
                 currentChoice: 'Current choice', wbLang: 'Language projects (you will pick a language code)', wbGlobal: 'Global projects (no language code)', wbMore: 'Show more projects', wbLess: 'Hide more projects',
                 sumTitle: 'What will be analysed', sumUsers: '{n} username(s)', sumNone: 'not entered yet', sumNoProj: 'not chosen yet',
@@ -940,7 +969,8 @@
                 presetYear: 'This year',
                 presetAll: 'All time',
                 resultsEyebrow: 'Results',
-                exportHint: 'The PDF follows the table order and search; JSON holds the complete data.',
+                exportCSV: 'Export CSV',
+                exportHint: 'The PDF follows the table order and search (up to 5,000 rows); CSV and JSON hold the complete data.',
                 footerNote: 'Independent tool, not an official Wikimedia Foundation product.',
                 pdfOverview: 'Usernames overview',
                 pdfContributions: 'Contributions analysis',
@@ -962,23 +992,22 @@
                 pdfNoFilter: 'None (all contributions)',
                 pdfPartial: 'Partial data: only {n} edits were loaded; more data is available.',
                 pdfMissingViews: 'Pageviews are not loaded for {n} of {total} listed articles; shown as "-".',
-                pdfTruncated: 'Showing the first {max} of {total} rows. Use the JSON export for the complete data.',
-                pdfLimitNote: 'The table list has {n} rows, but the PDF is limited to the first {max} rows (following the table order and search). For the complete data use JSON export, or narrow the list with search and then export the PDF.',
+                pdfTruncated: 'Showing the first {max} of {total} rows. Use the CSV or JSON export for the complete data.',
+                pdfLimitNote: 'The table list has {n} rows, but the PDF is limited to the first {max} rows (following the table order and search) because it is built in your browser, and a very large file can freeze it. To get all the data, use Export CSV (opens in Excel) or Export JSON.',
                 pdfGenerated: 'Generated',
-                pdfSources: 'Data source: Wikimedia APIs (contributions, pageviews, file usage). Pageviews are counted over the selected period.',
+                pdfSources: 'Data source: Wikimedia APIs.',
+                pdfSourcesPv: 'Pageviews are counted over the selected period.',
                 pdfGeneratedBy: 'report generated automatically',
                 pdfPage: 'Page {p} of {n}',
                 loadAll: 'Load all',
                 loadAllData: 'Load all data',
                 loadingPage: 'Loading data for this page...',
                 loadFailed: 'Failed to load',
-                enrichBar: 'Pageviews{extra} are loaded for {loaded} of {total} articles (the visible page loads automatically). Load all is required for totals, sorting by those columns, and a complete export.',
-                enrichExtraFiles: ' and file usage',
-                enrichExtraLabels: ' and labels',
+                enrichBar: 'Data ({what}) is loaded for {loaded} of {total} articles (the visible page loads automatically). Load all is required for totals, sorting by those columns, and a complete export.',
                 pvEraNote: 'Per-article pageviews are only available from 1 July 2015; earlier periods count as 0.',
                 confirmSort: 'Sorting by this column needs data for {n} articles that are not loaded yet ({eta}). Load everything now?',
                 confirmExportLoad: 'Supplementary data (pageviews, etc.) is not loaded for {n} articles. OK = load everything first, then export ({eta}). Cancel = export as is; unloaded columns are left empty.',
-                confirmPdfLimit: 'The data has {n} rows. The PDF is limited to the first {max} rows; use JSON export for the full data. Continue?',
+                confirmPdfLimit: 'The data has {n} rows. The PDF is limited to the first {max} rows; use CSV or JSON export for the full data. Continue?',
                 searchPlaceholder: 'Search articles, labels, or usernames...',
                 noResults: 'No matching results',
                 ofTotal: 'of',
@@ -1034,11 +1063,11 @@
         // Language functions
         function toggleLanguage() {
             currentLang = currentLang === 'id' ? 'en' : 'id';
-            localStorage.setItem('language', currentLang);
+            localStorage.setItem('wikirekapLang', currentLang);
             updateLanguage();
             updateTruncationUI();
             if (tableState.rows.length) {
-                updateTableHeaders(tableState.isCommons);
+                updateTableHeaders();
                 tableState.rows.forEach(syncRow); // label Wikidata mengikuti bahasa antarmuka
                 refreshSummary();
                 showPage();
@@ -1439,7 +1468,8 @@
                     ucend: startISO,
                     ...continueParams
                 });
-                if (filters.mainNamespaceOnly && !isCommons) params.set('ucnamespace', '0');
+                // Di Wikidata, Property (120) dan Lexeme (146) juga halaman konten, jadi ikut dihitung
+                if (filters.mainNamespaceOnly && !isCommons) params.set('ucnamespace', isWikidataProject(proj) ? '0|120|146' : '0');
                 if (filters.newPagesOnly) params.set('ucshow', 'new');
                 else if (filters.existingPagesOnly) params.set('ucshow', '!new');
 
@@ -1677,7 +1707,7 @@
             const BOTTOM = pageH - 18;        // batas bawah konten (di atas footer)
             let yPos = 0;
 
-            const isCommons = isCommonsProject(exportData.project);
+            const { showPv, showFu } = tableState;
             const text = (rgb) => doc.setTextColor(rgb[0], rgb[1], rgb[2]);
             const fill = (rgb) => doc.setFillColor(rgb[0], rgb[1], rgb[2]);
             const font = (style, size) => { doc.setFont(pdfFont, style); doc.setFontSize(size); };
@@ -1762,7 +1792,7 @@
                 note(fmtT('pdfPartial', { n: exportData.summary.totalEdits.toLocaleString() }));
             }
             const listedArticles = pdfLimit.users.flatMap(g => g.articles);
-            const missingViews = listedArticles.filter(a => a.pageviews == null).length;
+            const missingViews = showPv ? listedArticles.filter(a => a.pageviews == null).length : 0;
             if (missingViews > 0) {
                 note(fmtT('pdfMissingViews', { n: missingViews.toLocaleString(), total: listedArticles.length.toLocaleString() }));
             }
@@ -1771,14 +1801,14 @@
             }
 
             // ---------- kartu ringkasan ----------
-            const incomplete = exportData.summary.pageviewsLoaded < exportData.summary.totalArticles;
+            const incomplete = showPv && exportData.summary.pageviewsLoaded < exportData.summary.totalArticles;
             const tiles = [
                 [exportData.summary.totalUsers, t.totalUsers],
                 [exportData.summary.totalEdits, t.totalEdits],
                 [exportData.summary.totalArticles, t.totalArticles],
                 [exportData.summary.newPages, t.newPagesCount],
                 [exportData.summary.improvedPages, t.improvedPagesCount],
-                [exportData.summary.totalViews, t.totalViews + (incomplete ? ' *' : '')]
+                ...(showPv ? [[exportData.summary.totalViews, t.totalViews + (incomplete ? ' *' : '')]] : [])
             ];
             const gap = 5;
             const tileW = (contentW - gap * (tiles.length - 1)) / tiles.length;
@@ -1822,12 +1852,12 @@
                 heading(t.pdfOverview);
                 doc.autoTable({
                     ...tableStyle,
-                    head: [['Username', t.article, t.edits, t.pageviews]],
+                    head: [['Username', t.article, t.edits, ...(showPv ? [t.pageviews] : [])]],
                     body: exportData.users.map(g => [
                         g.username,
                         g.summary.articles.toLocaleString(),
                         g.summary.edits.toLocaleString(),
-                        g.summary.views.toLocaleString()
+                        ...(showPv ? [g.summary.views.toLocaleString()] : [])
                     ]),
                     startY: yPos,
                     columnStyles: { 1: { halign: 'right' }, 2: { halign: 'right' }, 3: { halign: 'right' } }
@@ -1839,8 +1869,9 @@
             heading(t.pdfContributions, 44); // judul + baris username + header tabel + satu baris
 
             const headers = [[
-                '#', t.article, t.edits, t.bytes, t.lastEdited, t.pageviews,
-                ...(isCommons ? [t.fileUsage] : [])
+                '#', t.article, t.edits, t.bytes, t.lastEdited,
+                ...(showPv ? [t.pageviews] : []),
+                ...(showFu ? [t.fileUsage] : [])
             ]];
 
             // Lebar badge "Baru/New" (digambar manual di sel judul; ruangnya dicadangkan lewat padding)
@@ -1862,7 +1893,7 @@
                     font('normal', 8.5);
                     text(C.muted);
                     doc.text(
-                        `${group.summary.articles.toLocaleString()} ${t.article}  |  ${t.edits}: ${group.summary.edits.toLocaleString()}  |  ${t.pageviews}: ${group.summary.views.toLocaleString()}`,
+                        `${group.summary.articles.toLocaleString()} ${t.article}  |  ${t.edits}: ${group.summary.edits.toLocaleString()}${showPv ? `  |  ${t.pageviews}: ${group.summary.views.toLocaleString()}` : ''}`,
                         pageW - M - 3.5, yPos + 0.8, { align: 'right' }
                     );
                     yPos += 6.5;
@@ -1879,10 +1910,10 @@
                         article.edits,
                         article.bytes.toLocaleString(),
                         `${dt.text} ${dt.tz}`,
-                        article.pageviews == null ? '-' : article.pageviews.toLocaleString()
+                        ...(showPv ? [article.pageviews == null ? '-' : article.pageviews.toLocaleString()] : [])
                     ];
 
-                    if (isCommons) {
+                    if (showFu) {
                         // Font bawaan jsPDF tidak punya simbol "≥", jadi dipakai ">="
                         const topProjects = (article.fileUsageProjects || []).slice(0, 3)
                             .map(p => `${p.label} ${p.count}`).join(', ');
@@ -1903,7 +1934,7 @@
                         1: { cellWidth: 64 },
                         3: { halign: 'right' },
                         5: { halign: 'right' },
-                        6: isCommons ? { halign: 'right' } : {}
+                        6: showPv && showFu ? { halign: 'right' } : {}
                     },
                     showHead: 'everyPage',
                     rowPageBreak: 'avoid', // jangan memecah satu baris di dua halaman (badge wiki dan badge Baru ada di sel itu)
@@ -1986,7 +2017,7 @@
             text(C.muted);
             doc.text(`${t.pdfGenerated}: ${new Date().toLocaleString(currentLang === 'id' ? 'id-ID' : 'en-US', { dateStyle: 'long', timeStyle: 'short' })} (${utcOffsetLabel(new Date())})`, M, yPos);
             yPos += 4.6;
-            doc.text(t.pdfSources, M, yPos);
+            doc.text(showPv ? `${t.pdfSources} ${t.pdfSourcesPv}` : t.pdfSources, M, yPos);
             yPos += 4.6;
             text(C.brand);
             doc.textWithLink(exportData.pageUrl, M, yPos, { url: exportData.pageUrl });
@@ -2028,6 +2059,45 @@
             downloadFile(json, `wikimedia-impact-${sanitizeFilenamePart(exportData.usernames.join('_'))}-${Date.now()}.json`, 'application/json');
         }
 
+        // Sel CSV: dikutip bila perlu. Teks yang diawali = + - @ diberi apostrof agar tidak dijalankan sebagai rumus
+        // oleh Excel/Sheets (judul halaman bisa diawali karakter itu).
+        function csvCell(value) {
+            if (value == null) return '';
+            let s = String(value);
+            if (typeof value === 'string' && /^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+            return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+        }
+
+        // Semua baris (tidak mengikuti pencarian/urutan). Data yang belum dimuat dibiarkan kosong.
+        function exportCSV() {
+            if (!exportData.users || !exportData.users.length) {
+                alert(translations[currentLang].noDataToExport);
+                return;
+            }
+            const { showPv, showFu, isGlobal, hasEntities } = tableState;
+            const columns = [
+                ['username', a => a.username],
+                ...(isGlobal ? [['wiki', a => a.wiki]] : []),
+                ['title', a => a.title],
+                ...(hasEntities ? [['label', a => a.label]] : []),
+                ['url', a => a.url],
+                ['edits', a => a.edits],
+                ['bytes_added', a => a.bytes],
+                ['last_edited_utc', a => a.lastEdited],
+                ['is_new', a => a.isNew ? 'yes' : 'no'],
+                ...(showPv ? [['pageviews', a => a.pageviews]] : []),
+                ...(showFu ? [
+                    ['file_usage', a => a.fileUsage],
+                    ['file_usage_is_minimum', a => a.fileUsagePartial ? 'yes' : 'no'],
+                    ['file_usage_projects', a => (a.fileUsageProjects || []).map(p => `${p.label}: ${p.count}`).join('; ')]
+                ] : [])
+            ];
+            const lines = [columns.map(c => c[0]).join(',')];
+            exportData.users.forEach(g => g.articles.forEach(a => lines.push(columns.map(c => csvCell(c[1](a))).join(','))));
+            // BOM agar Excel membaca UTF-8 dengan benar
+            downloadFile('\uFEFF' + lines.join('\r\n'), `wikimedia-impact-${sanitizeFilenamePart(exportData.usernames.join('_'))}-${Date.now()}.csv`, 'text/csv;charset=utf-8');
+        }
+
         function sanitizeFilenamePart(text) {
             return text.replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 100);
         }
@@ -2045,7 +2115,7 @@
         }
 
         // Table functions
-        function updateTableHeaders(isCommons) {
+        function updateTableHeaders() {
             const t = translations[currentLang] || translations['en'];
             const th = (col, label) => `
             <th onclick="sortTable(${col})" data-col="${col}">
@@ -2060,8 +2130,8 @@
             ${th(1, t.edits)}
             ${th(2, t.bytes)}
             ${th(3, t.lastEdited)}
-            ${th(4, t.pageviews)}
-            ${isCommons ? th(5, t.fileUsage) : ''}
+            ${tableState.showPv ? th(4, t.pageviews) : ''}
+            ${tableState.showFu ? th(5, t.fileUsage) : ''}
         </tr>`;
         }
 
@@ -2100,7 +2170,8 @@
             view: [],        // rows setelah diurutkan (sama dengan rows jika belum diurutkan)
             groups: {},      // ringkasan per username
             byTitle: new Map(), // judul -> baris (satu judul bisa dimiliki beberapa username)
-            isCommons: false,
+            showPv: true,    // kolom pageviews diambil dan ditampilkan
+            showFu: false,   // kolom penggunaan file (hanya Commons)
             isWikidata: false,
             hasEntities: false, // ada baris Wikidata/Abstract Wikipedia/Wikifunctions yang bernama entitas
             isGlobal: false,
@@ -2246,7 +2317,7 @@
             updatePdfLimitNote();
             const { total, pages, start, slice } = pageSlice();
             const sorted = s.sortCol >= 0;
-            const totalCols = s.isCommons ? 7 : 6; // termasuk kolom nomor
+            const totalCols = 5 + s.showPv + s.showFu; // termasuk kolom nomor
 
             // Urutan default: baris header per username (diulang di awal halaman agar konteks tidak hilang).
             // Setelah diurutkan tampilan rata, jadi username ditampilkan di bawah judul jika lebih dari satu.
@@ -2260,8 +2331,8 @@
                         <td colspan="${totalCols}">
                             <strong>${escapeHtml(a.username)}</strong>
                             &nbsp;&mdash;&nbsp;${g.articles.toLocaleString()} ${t.article},
-                            ${g.edits.toLocaleString()} ${t.edits},
-                            ${g.views.toLocaleString()} ${t.pageviews}
+                            ${g.edits.toLocaleString()} ${t.edits}${s.showPv ? `,
+                            ${g.views.toLocaleString()} ${t.pageviews}` : ''}
                         </td>
                     </tr>`);
                 }
@@ -2273,8 +2344,8 @@
                     <td>${a.edits}</td>
                     <td>${a.bytes.toLocaleString()}</td>
                     <td><a href="${a.diff}" target="_blank">${dt.text}</a> <span class="tz">${dt.tz}</span></td>
-                    ${pageviewsCellHtml(a)}
-                    ${s.isCommons ? fileUsageCellHtml(a) : ''}
+                    ${s.showPv ? pageviewsCellHtml(a) : ''}
+                    ${s.showFu ? fileUsageCellHtml(a) : ''}
                 </tr>`);
             });
 
@@ -2380,10 +2451,10 @@
                     <div class="summary-value">${nImproved.toLocaleString()}</div>
                     <div class="summary-label">${translations[currentLang].improvedPagesCount}</div>
                 </div>
-                <div class="summary-item">
+                ${tableState.showPv ? `<div class="summary-item">
                     <div class="summary-value">${totalViews.toLocaleString()}</div>
                     <div class="summary-label">${translations[currentLang].totalViews}${viewsNote}</div>
-                </div>
+                </div>` : ''}
             `;
         }
 
@@ -2403,16 +2474,17 @@
             const newKeys = new Set(), allKeys = new Set();
             ts.rows.forEach(r => { allKeys.add(r.pk); if (r.isNew) newKeys.add(r.pk); });
             updateSummary(s.contribs.length, total, views, ts.userCount,
-                loaded < total ? ` (${loaded.toLocaleString()}/${total.toLocaleString()})` : '',
+                ts.showPv && loaded < total ? ` (${loaded.toLocaleString()}/${total.toLocaleString()})` : '',
                 newKeys.size, allKeys.size - newKeys.size);
 
             const pending = pendingCount();
             const bar = document.getElementById('enrichBar');
             bar.style.display = pending ? 'flex' : 'none';
             if (pending) {
-                const extra = ts.isCommons ? t.enrichExtraFiles : (ts.hasEntities ? t.enrichExtraLabels : '');
+                const parts = [ts.showPv && t.enrichPv, ts.showFu && t.enrichFiles, ts.hasEntities && t.enrichLabels].filter(Boolean);
+                const what = parts.join(` ${t.and} `);
                 document.getElementById('enrichBarText').textContent = t.enrichBar
-                    .replace('{extra}', extra)
+                    .replace('{what}', what)
                     .replace('{loaded}', (total - pending).toLocaleString())
                     .replace('{total}', total.toLocaleString());
                 document.getElementById('enrichAllBtn').textContent = t.loadAllData;
@@ -2840,7 +2912,7 @@
         function syncRow(row) {
             const s = session, ts = tableState;
             row.pageviews = row.pk in s.pvCache ? s.pvCache[row.pk] : null;
-            if (ts.isCommons) {
+            if (ts.showFu) {
                 if (isCommonsFile(row.title)) {
                     const u = s.fuCache[row.title];
                     row.fileUsage = u ? u.count : null;
@@ -2863,8 +2935,8 @@
         // Apakah judul masih butuh dimuat? (kegagalan sebelumnya tidak diulang otomatis; lihat retryFailed)
         function titlePending(title, kind) {
             const s = session;
-            if ((!kind || kind === 'pageviews') && !(title in s.pvCache) && !s.pvErr.has(title)) return true;
-            if ((!kind || kind === 'fileUsage') && tableState.isCommons && isCommonsFile(title)
+            if ((!kind || kind === 'pageviews') && tableState.showPv && !(title in s.pvCache) && !s.pvErr.has(title)) return true;
+            if ((!kind || kind === 'fileUsage') && tableState.showFu && isCommonsFile(title)
                 && !(title in s.fuCache) && !s.fuErr.has(title)) return true;
             if (!kind) {
                 const e = s.entityOf[title];
@@ -2892,8 +2964,11 @@
         }
 
         function etaText(n) {
-            const requestsPerTitle = Math.max(1, session.pvPlan.length);
-            const minutes = Math.max(1, Math.round(n * requestsPerTitle * 0.8 / pvThrottle.limit / 60));
+            // Tanpa pageviews hanya tersisa request berkelompok (per 50 judul) yang berurutan
+            const seconds = tableState.showPv
+                ? n * Math.max(1, session.pvPlan.length) * 0.8 / pvThrottle.limit
+                : n / FU_BATCH;
+            const minutes = Math.max(1, Math.round(seconds / 60));
             const id = currentLang === 'id';
             if (minutes < 90) return id ? `sekitar ${minutes} menit` : `about ${minutes} min`;
             const hours = Math.round(minutes / 60);
@@ -2934,9 +3009,9 @@
                 }
             });
             const labelItems = [...labelOwners.values()];
-            const fuTodo = tableState.isCommons
+            const fuTodo = tableState.showFu
                 ? titles.filter(t => isCommonsFile(t) && !(t in s.fuCache) && !s.fuErr.has(t)) : [];
-            const pvTodo = titles.filter(t => !(t in s.pvCache) && !s.pvErr.has(t));
+            const pvTodo = tableState.showPv ? titles.filter(t => !(t in s.pvCache) && !s.pvErr.has(t)) : [];
 
             const total = labelItems.length + fuTodo.length + pvTodo.length;
             if (!total) return;
@@ -3086,6 +3161,7 @@
             updateTruncationUI();
 
             commitPendingUsernameInput();
+            syncDataOptions();
             const users = [...usernameChips];
             const projectInput = document.getElementById('project').value.trim();
             const dateFromVal = document.getElementById('dateFrom').value;
@@ -3129,10 +3205,12 @@
                 days: Math.max(1, Math.round((end - start) / 86400000)),
                 // Filter disimpan saat Analyze agar "Muat berikutnya" memakai filter yang sama
                 filters: {
-                    mainNamespaceOnly: document.getElementById('mainNamespaceOnly').checked,
+                    mainNamespaceOnly: !isCommonsProject(proj) && !document.getElementById('includeOtherNs').checked,
                     newPagesOnly: document.getElementById('newPagesOnly').checked,
                     existingPagesOnly: document.getElementById('existingPagesOnly').checked && !document.getElementById('newPagesOnly').checked
                 },
+                withPv: document.getElementById('loadPageviews').checked,
+                withFu: isCommonsProject(proj) && document.getElementById('loadFileUsage').checked,
                 pvErr: new Set(),   // judul yang pageviews-nya gagal dimuat
                 fuErr: new Set(),   // judul yang penggunaan file-nya gagal dimuat
                 pvPlan: planPageviewRanges(dateFromVal, dateToVal),
@@ -3203,7 +3281,7 @@
         async function executeAnalysis(fetchStep, afterStep = renderSession) {
             const errorEl = document.getElementById('error');
             const statusEl = document.getElementById('status');
-            const ids = ['analyzeBtn', 'loadMoreBtn', 'loadAllBtn', 'enrichAllBtn', 'pvRetryBtn', 'exportPDFBtn', 'exportJSONBtn'];
+            const ids = ['analyzeBtn', 'loadMoreBtn', 'loadAllBtn', 'enrichAllBtn', 'pvRetryBtn', 'exportPDFBtn', 'exportCSVBtn', 'exportJSONBtn'];
             const btn = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
             const cancelBtn = document.getElementById('cancelBtn');
 
@@ -3268,7 +3346,6 @@
                 return;
             }
 
-            const isCommons = isCommonsProject(proj);
             const isWikidata = isWikidataProject(proj);
             const rowMap = new Map();
 
@@ -3338,7 +3415,8 @@
                 rows,
                 groups,
                 byTitle,
-                isCommons,
+                showPv: session.withPv,
+                showFu: session.withFu,
                 isWikidata,
                 hasEntities: rows.some(r => r.entity),
                 isGlobal,
@@ -3350,7 +3428,7 @@
             rows.forEach(syncRow); // memakai cache dari pemuatan sebelumnya (mis. setelah "Muat berikutnya")
 
             statusEl.textContent = '';
-            updateTableHeaders(isCommons);
+            updateTableHeaders();
             applyView();
             refreshSummary();
             renderTable();
@@ -3373,8 +3451,8 @@
                 isNew: r.isNew,
                 ...(r.entity ? { label: r.label || '' } : {}),
                 ...(ts.isGlobal ? { wiki: r.wikiLabel, wikiUrl: r.proj } : {}),
-                pageviews: r.pageviews,
-                ...(ts.isCommons ? {
+                ...(ts.showPv ? { pageviews: r.pageviews } : {}),
+                ...(ts.showFu ? {
                     fileUsage: r.fileUsage,
                     fileUsageProjects: r.fileUsageProjects,
                     fileUsagePartial: r.fileUsagePartial
@@ -3436,19 +3514,18 @@
                 totalEdits: s.contribs.length,
                 totalArticles: ts.byTitle.size,
                 totalUsers: s.users.length,
-                totalViews: views,
+                ...(ts.showPv ? { totalViews: views } : {}),
                 newPages: newKeys.size,
                 improvedPages: allKeys.size - newKeys.size,
-                pageviewsLoaded: loaded,
-                pageviewsFailed: s.pvErr.size,
-                ...(ts.isCommons ? { fileUsageFailed: s.fuErr.size } : {})
+                ...(ts.showPv ? { pageviewsLoaded: loaded, pageviewsFailed: s.pvErr.size } : {}),
+                ...(ts.showFu ? { fileUsageFailed: s.fuErr.size } : {})
             };
             exportData.users = [...byUser].map(([username, articles]) => ({
                 username,
                 summary: {
                     edits: articles.reduce((n, a) => n + a.edits, 0),
                     articles: articles.length,
-                    views: articles.reduce((n, a) => n + (a.pageviews || 0), 0)
+                    ...(ts.showPv ? { views: articles.reduce((n, a) => n + (a.pageviews || 0), 0) } : {})
                 },
                 articles
             }));
@@ -3497,11 +3574,27 @@
             refreshSummary();
             buildExportData();
             if (kind === 'pdf') await exportPDF();
+            else if (kind === 'csv') exportCSV();
             else exportJSON();
         }
 
+        // Pilihan data tambahan. Di Commons pageviews nonaktif secara default (hanya menghitung kunjungan
+        // halaman file, bukan tampilan gambarnya), kecuali pengguna sudah memilih sendiri.
+        let pvTouched = false;
+        const isCommonsSelected = () => !isGlobalSelected()
+            && isCommonsProject(document.getElementById('project').value.trim().toLowerCase());
+        function syncDataOptions() {
+            const commons = isCommonsSelected();
+            document.getElementById('loadFileUsageRow').style.display = commons ? '' : 'none';
+            document.getElementById('includeOtherNsRow').style.display = commons ? 'none' : ''; // filter namespace tidak berlaku di Commons
+            if (!pvTouched) document.getElementById('loadPageviews').checked = !commons;
+            if (!document.getElementById('loadPageviews').checked) document.getElementById('pvEraNote').style.display = 'none';
+            else updatePvEraNote();
+        }
+        document.getElementById('loadPageviews').addEventListener('change', () => { pvTouched = true; });
+
         // URL Query: user (pisahkan dengan koma), project (domain atau "global"), period (7|30|90|year|all)
-        // atau from/to (YYYY-MM-DD), main=1, new=1, lang (id|en). Bila user dan project ada, analisis langsung dijalankan.
+        // atau from/to (YYYY-MM-DD), all=1 (semua namespace), new=1, pv=0|1, files=0, lang (id|en). Bila user dan project ada, analisis langsung dijalankan.
         function syncUrl() {
             const parts = [];
             if (usernameChips.length) parts.push('user=' + usernameChips.map(encodeURIComponent).join(','));
@@ -3515,9 +3608,11 @@
                 if (from) parts.push('from=' + from);
                 if (to) parts.push('to=' + to);
             }
-            if (document.getElementById('mainNamespaceOnly').checked) parts.push('main=1');
+            if (!isCommonsSelected() && document.getElementById('includeOtherNs').checked) parts.push('all=1');
             if (document.getElementById('newPagesOnly').checked) parts.push('new=1');
             else if (document.getElementById('existingPagesOnly').checked) parts.push('old=1');
+            if (pvTouched) parts.push('pv=' + (document.getElementById('loadPageviews').checked ? 1 : 0));
+            if (isCommonsSelected() && !document.getElementById('loadFileUsage').checked) parts.push('files=0');
             parts.push('lang=' + currentLang);
             try { history.replaceState(null, '', location.pathname + '?' + parts.join('&') + location.hash); } catch (e) { }
         }
@@ -3555,9 +3650,15 @@
                 updatePvEraNote();
             }
             const on = v => ['1', 'true', 'yes'].includes((p.get(v) || '').toLowerCase());
-            document.getElementById('mainNamespaceOnly').checked = on('main');
+            document.getElementById('includeOtherNs').checked = on('all');
             document.getElementById('newPagesOnly').checked = on('new');
             document.getElementById('existingPagesOnly').checked = on('old') && !on('new');
+            if (p.has('pv')) {
+                pvTouched = true;
+                document.getElementById('loadPageviews').checked = on('pv');
+            }
+            if (p.get('files') === '0') document.getElementById('loadFileUsage').checked = false;
+            syncDataOptions();
             return users.length > 0 && p.has('project');
         }
 
@@ -3604,6 +3705,7 @@
 
             // ringkasan: apa yang akan dianalisis, dan apa yang masih kurang
             function updateSetupSummary() {
+                syncDataOptions();
                 const tr = translations[currentLang] || {};
                 const pending = document.getElementById('usernameInput').value.trim();
                 const n = usernameChips.length + (pending ? 1 : 0);
@@ -3629,6 +3731,7 @@
             if (autoRun) document.getElementById('analyzeBtn').click();
 
             document.getElementById('exportPDFBtn').addEventListener('click', () => requestExport('pdf'));
+            document.getElementById('exportCSVBtn').addEventListener('click', () => requestExport('csv'));
             document.getElementById('exportJSONBtn').addEventListener('click', () => requestExport('json'));
 
             document.getElementById('langBtn').addEventListener('click', toggleLanguage);
