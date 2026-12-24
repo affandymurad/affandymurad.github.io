@@ -1499,7 +1499,7 @@
     "#wv-lb-app .wv-lb-filterbar { background: var(--card); }",
     "#wv-lb-app .wv-lb-filters { border-bottom: 0; }",
     "#wv-lb-app .wv-lb-catsel { border: 0; box-shadow: none; background: var(--paper); }",
-    "#wv-lb-app .wv-lb-planner-bar { border: 0; background: var(--soft); }",
+    "#wv-lb-app .wv-lb-planner-bar { margin: 8px 12px; border: 0; border-radius: 16px; background: var(--soft); }",
     "#wv-lb-app .wv-lb-list { background: var(--paper); gap: 8px; padding: 8px; }",
     "",
     "/* City tiles */",
@@ -1564,6 +1564,12 @@
     "#wv-lb-app .wv-lb-pincard { border: 0; border-radius: 22px; box-shadow: 0 12px 32px rgba(23,24,28,.24); }",
     "#wv-lb-app .wv-lb-modebadge { border: 0; }",
     "",
+    "/* Search, Near me, Options, language and (i) stay on one row */",
+    "#wv-lb-app .wv-lb-search-box, #wv-lb-app .wv-lb-sidebar .wv-lb-search-box { column-gap: 4px; }",
+    "#wv-lb-app .wv-lb-search-box > .wv-lb-btn:not(.wv-lb-info-btn), #wv-lb-app .wv-lb-langdd-btn { padding-left: 9px; padding-right: 9px; }",
+    "#wv-lb-app .wv-lb-langdd-btn { gap: 4px; }",
+    "#wv-lb-app .wv-lb-info-btn { min-width: 30px; width: 30px; padding-left: 0; padding-right: 0; }",
+    "",
     "/* Phone */",
     "@media (max-width: 768px) {",
     "  #wv-lb-app .wv-lb-board { padding: 8px; border-radius: 14px; }",
@@ -1572,6 +1578,7 @@
     "  #wv-lb-app.wv-lb-m-map .wv-lb-board { display: none; }",
     "  #wv-lb-app .wv-lb-sidebar { background: var(--paper); }",
     "  #wv-lb-app .wv-lb-status { margin: 8px 8px 0; }",
+    "  #wv-lb-app .wv-lb-planner-bar { margin: 8px; }",
     "  #wv-lb-app .wv-lb-mnav { gap: 4px; margin: 6px 8px; margin-bottom: calc(6px + env(safe-area-inset-bottom)); padding: 5px; background: var(--ink); border: 0; border-radius: 999px; }",
     "  #wv-lb-app .wv-lb-mnav button { flex-direction: row; justify-content: center; gap: 6px; padding: 8px 4px; border-radius: 999px; color: #fff; font-size: 13px; font-weight: 700; }",
     "  #wv-lb-app .wv-lb-mnav button.on { background: var(--butter); color: var(--ink); }",
@@ -2050,7 +2057,7 @@
     if (!dd) return;
     var cur = UI_LANGS.filter(function (l) { return l[0] === UI_LANG; })[0] || UI_LANGS[1];
     var btn = dd.querySelector('.wv-lb-langdd-btn');
-    btn.innerHTML = '<img alt="" src="https://flagcdn.com/w40/' + cur[2] + '.png" width="20" height="15"><span>' + cur[0].toUpperCase() + '</span><span aria-hidden="true">▾</span>';
+    btn.innerHTML = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg><img alt="" src="https://flagcdn.com/w40/' + cur[2] + '.png" width="20" height="15"><span>' + cur[0].toUpperCase() + '</span><span aria-hidden="true">▾</span>';
     Array.prototype.forEach.call(dd.querySelectorAll('li'), function (li) { li.setAttribute('aria-selected', li.getAttribute('data-ul') === UI_LANG ? 'true' : 'false'); });
     var rootEl = document.getElementById(ROOT_ID);
     if (rootEl) rootEl.setAttribute('dir', UI_LANG === 'he' ? 'rtl' : 'ltr');
