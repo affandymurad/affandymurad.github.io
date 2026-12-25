@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>5 Abad Jakarta (1527–2027) — Dari Sunda Kelapa Menuju Kota Global</title>
+  <title>5 Centuries of Jakarta (1527–2027) — From Sunda Kelapa to a Global City</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
@@ -1539,22 +1539,22 @@
         <!-- Metrics Strip -->
         <div class="metrics-strip">
           <div class="metric-card">
-            <span class="metric-value">41,9 Juta</span>
+            <span class="metric-value" data-i18n="m1_val">41,9 Juta</span>
             <div class="metric-title" data-i18n="m1_title">Populasi Aglomerasi</div>
             <div class="metric-sub" data-i18n="m1_sub">UN DESA World Urbanization Prospects 2025</div>
           </div>
           <div class="metric-card">
-            <span class="metric-value">16,61%</span>
+            <span class="metric-value" data-i18n="m2_val">16,61%</span>
             <div class="metric-title" data-i18n="m2_title">Kontribusi PDB Nasional</div>
             <div class="metric-sub" data-i18n="m2_sub">BPS Provinsi DKI Jakarta (PDRB Makro)</div>
           </div>
           <div class="metric-card">
-            <span class="metric-value">#15 Dunia</span>
+            <span class="metric-value" data-i18n="m3_val">#15 Dunia</span>
             <div class="metric-title" data-i18n="m3_title">Transportasi Publik Terbaik</div>
             <div class="metric-sub" data-i18n="m3_sub">Time Out Global Survey 2026 (Skor 79,2%)</div>
           </div>
           <div class="metric-card">
-            <span class="metric-value">41 Rujukan</span>
+            <span class="metric-value" data-i18n="m4_val">41 Rujukan</span>
             <div class="metric-title" data-i18n="m4_title">Regulasi & Indeks Global</div>
             <div class="metric-sub" data-i18n="m4_sub">Sejarah, Manusia, Ekologi, Digital, AI & TOD</div>
           </div>
@@ -1802,6 +1802,7 @@
         hero_narrative_html: `Ikuti perkembangan program resmi perayaan melalui portal utama <a href="https://5centuries.jakarta.go.id/" target="_blank" rel="noopener">5centuries.jakarta.go.id</a> dan kalender agenda lintas komunitas di <a href="https://jakarta500.id/events" target="_blank" rel="noopener">jakarta500.id/events</a>, atau telusuri langsung <a href="#direktori">41 dokumen dan indeks resmi</a> di bawah ini. Kenali tuan rumahnya lewat <a href="https://bew.wikipedia.org/wiki/Bal%C3%A9-bal%C3%A9" target="_blank" rel="noopener">Wikipédi Betawi</a>, Wikipedia berbahasa Betawi yang dirawat <a href="#galeri">Komunitas Wikimedia Jakarta</a>.`,
         hero_img_cap: "Lanskap urban Jakarta modern sebagai pusat perekonomian nasional dan kota global.",
         hero_ondel: "Ondel-ondel · ikon budaya Betawi",
+        m1_val: "41,9 Juta", m2_val: "16,61%", m3_val: "#15 Dunia", m4_val: "41 Rujukan",
         m1_title: "Populasi Aglomerasi",
         m1_sub: "UN DESA World Urbanization Prospects 2025",
         m2_title: "Kontribusi PDB Nasional",
@@ -1879,6 +1880,7 @@
         hero_narrative_html: `Follow official celebration programs on the main portal <a href="https://5centuries.jakarta.go.id/" target="_blank" rel="noopener">5centuries.jakarta.go.id</a> and community event schedules at <a href="https://jakarta500.id/events" target="_blank" rel="noopener">jakarta500.id/events</a>, or explore the <a href="#direktori">41 verified official sources</a> below. Meet the city's hosts through <a href="https://bew.wikipedia.org/wiki/Bal%C3%A9-bal%C3%A9" target="_blank" rel="noopener">Wikipédi Betawi</a>, the Betawi-language Wikipedia tended by <a href="#galeri">Komunitas Wikimedia Jakarta</a>.`,
         hero_img_cap: "Modern urban skyline of Jakarta as Indonesia's economic hub and emerging global city.",
         hero_ondel: "Ondel-ondel · Betawi cultural icon",
+        m1_val: "41.9 Million", m2_val: "16.61%", m3_val: "#15 Worldwide", m4_val: "41 Sources",
         m1_title: "Agglomeration Population",
         m1_sub: "UN DESA World Urbanization Prospects 2025",
         m2_title: "National GDP Share",
@@ -2781,7 +2783,7 @@
     ];
 
     // State Management
-    let currentLang = localStorage.getItem("jakarta500_lang") || "id";
+    let currentLang = localStorage.getItem("jakarta500_lang_choice") || "en";
     let currentTheme = localStorage.getItem("jakarta500_theme") ||
       (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     let activeEraFilter = "all";
@@ -2849,7 +2851,6 @@
     // Apply Language
     function applyLanguage(lang) {
       currentLang = lang;
-      localStorage.setItem("jakarta500_lang", lang);
       document.documentElement.lang = lang;
       document.getElementById("lang-toggle").textContent = lang === "id" ? "EN" : "ID";
 
@@ -3543,6 +3544,7 @@ p1c: "Preservation is not only a matter of regulation. <a href=\"#galeri\">Komun
 
     document.getElementById("lang-toggle").addEventListener("click", () => {
       applyLanguage(currentLang === "id" ? "en" : "id");
+      localStorage.setItem("jakarta500_lang_choice", currentLang);
     });
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
