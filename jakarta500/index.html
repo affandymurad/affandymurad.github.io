@@ -1123,6 +1123,26 @@
         padding: 3rem 0;
       }
     }
+    /* Lampiran (collapsible) */
+    .appendix-head h3 { margin: 0; }
+    .appendix-toggle { display: inline-flex; align-items: center; gap: 0.75rem; background: none; border: 0; padding: 0; margin-bottom: 0.35rem; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+    .appendix-toggle svg { flex: none; width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2.5; transition: transform 0.25s ease; }
+    .appendix-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .appendix-body[hidden] { display: none; }
+    .appendix-slot { display: none; }
+    .appendix-head.open .appendix-slot { display: block; }
+
+    /* Ondel-ondel yang berpindah antar section */
+    .ondel-slot { float: right; width: 86px; height: 110px; margin: 0 0 0.5rem 1rem; }
+    .ondel-fly { position: fixed; left: 0; top: 0; z-index: 900; height: 250px; pointer-events: none; transform-origin: 0 0; will-change: transform; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35)); }
+    .ondel-flying .ondel-pair, .ondel-flying .ondel-footer { visibility: hidden; }
+    /* zig-zag di layar lebar; di HP semua persinggahan tetap di kanan */
+    @media (min-width: 561px) {
+      .section-header:has(> .ondel-slot) { max-width: none; }
+      .section-header:has(> .ondel-slot) > :not(.ondel-slot) { max-width: 760px; }
+      .ondel-slot.left { float: left; margin: 0 1.25rem 0.5rem 0; }
+    }
+    @media (max-width: 560px) { .ondel-slot { width: 62px; height: 80px; margin-left: 0.6rem; } }
   </style>
 </head>
 <body>
@@ -1653,6 +1673,8 @@
 
         <div id="dir-appendix-head" class="appendix-head"></div>
 
+        <div id="appendix-body" class="appendix-body" hidden>
+
         <div class="directory-controls">
           <div class="filter-tabs" role="tablist" aria-label="Filter Babak">
             <button class="tab-btn active" data-era="all" data-i18n="tab_all">Semua (41)</button>
@@ -1688,6 +1710,7 @@
             </thead>
             <tbody id="sources-tbody"></tbody>
           </table>
+        </div>
         </div>
       </div>
     </section>
@@ -2115,9 +2138,10 @@
           id: "Jantung finansial, korporasi multinasional, dan ekonomi digital yang menopang >16,6% PDB nasional.",
           en: "Financial, multinational corporate, and digital economy core generating over 16.6% of national GDP."
         },
-        commonsFile: "File:Semanggi_Interchange,_2019.jpg",
-        commonsHint: "Semanggi Interchange",
-        commonsUrl: "https://commons.wikimedia.org/wiki/File:Semanggi_Interchange,_2019.jpg",
+        commonsFile: "File:Jakarta_skyline_at_night_--_Business_District_area_at_Jalan_Jenderal_Sudirman,_Central_Jakarta,_as_seen_from_Kuningan_District,_South_Jakarta,_Indonesia.jpg",
+        commonsHint: "Jakarta skyline Sudirman night",
+        commonsWidth: 1920, // foto panorama: minta lebih lebar agar tetap tajam setelah dipotong
+        commonsUrl: "https://commons.wikimedia.org/wiki/File:Jakarta_skyline_at_night_--_Business_District_area_at_Jalan_Jenderal_Sudirman,_Central_Jakarta,_as_seen_from_Kuningan_District,_South_Jakarta,_Indonesia.jpg",
         wikivoyageUrl: {
           id: "https://id.wikivoyage.org/wiki/Jakarta/Pusat",
           en: "https://en.wikivoyage.org/wiki/Jakarta/Central"
@@ -2788,7 +2812,7 @@
     }
 
     // Resolve: 1) direct Special:FilePath  2) keyword search on Commons  3) SVG placeholder
-    function resolveCommonsImage(imgEl, fileTitle, fallbackLabel, hint) {
+    function resolveCommonsImage(imgEl, fileTitle, fallbackLabel, hint, width = 960) {
       if (!imgEl) return;
       let stage = 0;
       imgEl.referrerPolicy = "no-referrer";
@@ -2803,7 +2827,7 @@
         imgEl.onerror = null;
         imgEl.src = buildFallbackSvg(fallbackLabel);
       };
-      imgEl.src = commonsFilePathUrl(fileTitle, 960);
+      imgEl.src = commonsFilePathUrl(fileTitle, width);
     }
 
     // Apply Theme
@@ -3058,7 +3082,7 @@
 
       galleryItems.forEach((item, idx) => {
         const imgEl = document.getElementById(`gal-img-${idx}`);
-        resolveCommonsImage(imgEl, item.commonsFile, item.title[currentLang], item.commonsHint);
+        resolveCommonsImage(imgEl, item.commonsFile, item.title[currentLang], item.commonsHint, item.commonsWidth);
       });
 
       container.querySelectorAll(".gallery-card").forEach((card) => {
@@ -3470,10 +3494,24 @@ p1c: "Preservation is not only a matter of regulation. <a href=\"#galeri\">Komun
         <div class="art-note" style="margin-top:.4rem">${total} ${currentLang === "id" ? "dokumen" : "documents"}</div>
       `;
       const ap = document.getElementById("dir-appendix-head");
-      if (ap) ap.innerHTML = `<h3>${T.apxH}</h3><p>${T.apxP}</p>`;
+      if (ap) ap.innerHTML = `<div class="ondel-slot appendix-slot" aria-hidden="true"></div><h3><button type="button" class="appendix-toggle" aria-expanded="false" aria-controls="appendix-body"><span>${T.apxH}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><p>${T.apxP}</p>`;
+      setAppendix(!document.getElementById("appendix-body").hidden);
     }
 
+    function setAppendix(open) {
+      document.getElementById("appendix-body").hidden = !open;
+      const head = document.getElementById("dir-appendix-head");
+      head.classList.toggle("open", open);
+      const btn = head.querySelector(".appendix-toggle");
+      if (btn) btn.setAttribute("aria-expanded", String(open));
+      window.dispatchEvent(new Event("resize"));
+    }
+    document.getElementById("dir-appendix-head").addEventListener("click", (e) => {
+      if (e.target.closest(".appendix-toggle")) setAppendix(document.getElementById("appendix-body").hidden);
+    });
+
     function jumpToDirectory(opts) {
+      setAppendix(true);
       document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.era === (opts.era || "all")));
       activeEraFilter = opts.era || "all";
       activeCatFilter = "all";
@@ -3906,6 +3944,113 @@ p1c: "Preservation is not only a matter of regulation. <a href=\"#galeri\">Komun
       c.querySelectorAll("[id]").forEach((n) => { n.id = "f" + n.id; });
       c.querySelectorAll("[clip-path]").forEach((n) => { n.setAttribute("clip-path", n.getAttribute("clip-path").replace("url(#", "url(#f")); });
       host.appendChild(c);
+    })();
+
+    // Ondel-ondel sebagai shared element: hero → judul tiap section → footer
+    (function () {
+      const hero = document.querySelector(".ondel-pair");
+      const foot = document.querySelector(".ondel-footer");
+      const nav = document.querySelector("header");
+      if (!hero || !foot || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      const slots = [hero];
+      document.querySelectorAll("main section[id] .section-header").forEach((h, n) => {
+        const d = document.createElement("div");
+        d.className = n % 2 ? "ondel-slot left" : "ondel-slot";
+        d.setAttribute("aria-hidden", "true");
+        h.prepend(d);
+        slots.push(d);
+      });
+
+      const fly = hero.cloneNode(true);
+      fly.setAttribute("class", "ondel-fly");
+      fly.setAttribute("aria-hidden", "true");
+      fly.querySelectorAll("[id]").forEach((n) => { n.id = "y" + n.id; });
+      fly.querySelectorAll("[clip-path]").forEach((n) => { n.setAttribute("clip-path", n.getAttribute("clip-path").replace("url(#", "url(#y")); });
+      document.body.appendChild(fly);
+      document.documentElement.classList.add("ondel-flying");
+
+      const RATIO = 222 / 285, BASE = 250;
+      const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const ease = (t) => t * t * (3 - 2 * t);
+      let pos = null, raf = 0, last = 0;
+
+      // Posisi dan jadwal tiap persinggahan, dalam koordinat dokumen
+      function measure() {
+        const sy = window.scrollY, vh = window.innerHeight;
+        const top = nav.offsetHeight + 12, land = vh * 0.45;
+        const max = document.documentElement.scrollHeight - vh;
+        const apx = document.querySelector(".appendix-head.open .appendix-slot");
+        const list = apx ? slots.concat(apx, foot) : slots.concat(foot);
+        const stops = list.map((el) => {
+          const r = el.getBoundingClientRect();
+          // gambar dipasang "contain" di dalam slot
+          const h = Math.min(r.height, r.width / RATIO) || r.height;
+          return { x: r.left + (r.width - h * RATIO) / 2, y: r.top + sy + r.height - h, h };
+        });
+        let prev = 0;
+        stops.forEach((s, i) => {
+          s.arrive = i ? clamp(s.y - land, prev + 80, Math.max(prev + 80, max - 2)) : 0;
+          s.leave = i === stops.length - 1 ? Infinity : Math.max(s.y - top, s.arrive);
+          prev = s.leave;
+        });
+        return { stops, sy, top, land };
+      }
+
+      function frame(now) {
+        const { stops, sy, top, land } = measure();
+        let target = stops.length - 1;
+        for (let i = 0; i < stops.length - 1; i++) {
+          if (sy < stops[i + 1].arrive) {
+            const a = stops[i].leave, b = stops[i + 1].arrive;
+            target = i + clamp((sy - a) / Math.max(1, b - a), 0, 1);
+            break;
+          }
+        }
+        // redam progres (bukan koordinat) supaya saat diam tetap menempel pada halaman
+        const dt = last ? Math.min(64, now - last) : 16;
+        last = now;
+        pos = pos === null ? target : pos + (target - pos) * (1 - Math.exp(-dt / 90));
+        if (Math.abs(target - pos) < 0.001) pos = target;
+        pos = clamp(pos, 0, stops.length - 1);
+
+        const i = Math.min(Math.floor(pos), stops.length - 2), f = pos - i;
+        const A = stops[i], B = stops[i + 1];
+        // lintasan: menepi di sisi asal → ikut turun → menyeberang lewat celah di atas judul tujuan
+        const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+        const len = Math.max(1, B.arrive - A.leave);
+        const out = ease(clamp(f / Math.min(0.25, (vh * 0.4) / len), 0, 1));
+        const w = Math.min(0.5, (vh * 0.65) / len);
+        const c = clamp((f - (1 - w)) / w, 0, 1), m = ease(c), arc = Math.sin(Math.PI * c);
+        const sideA = A.x + (A.h * RATIO) / 2 < vw / 2 ? -1 : 1;
+        const sideB = B.x + (B.h * RATIO) / 2 < vw / 2 ? -1 : 1;
+        const cross = sideA !== sideB;
+
+        const small = Math.min(A.h, B.h) * 0.7;
+        const h = f < 0.5 ? lerp(A.h, small, out) : lerp(small, B.h, m);
+        const wd = h * RATIO;
+        const edge = sideA < 0 ? 4 : vw - wd - 4;
+        const x = lerp(lerp(A.x, edge, out), B.x, m);
+        const ay = f > 0 ? Math.max(A.y - sy, top) : A.y - sy;
+        const ride = lerp(ay, land, ease(f));
+        const lift = cross ? arc * (h + 40) : 0;
+        let y = lerp(ride, B.y - sy - lift, m);
+        if (f > 0 && f < 1) y = clamp(y, top, vh - h - 90);
+
+        const bounce = cross ? -Math.abs(Math.sin(c * Math.PI * 4)) * 8 * arc : 0;
+        const tilt = cross ? (sideB - sideA) * 6 * arc : Math.sin(f * Math.PI * 4) * 4 * Math.sin(Math.PI * f);
+        fly.style.opacity = 1 - 0.3 * (cross ? arc : 0) - 0.1 * out * (1 - m);
+        fly.style.transform = `translate3d(${x + wd / 2}px, ${y + h + bounce}px, 0) rotate(${tilt}deg) scale(${h / BASE}) translate(-50%, -100%)`;
+
+        if (pos !== target) raf = requestAnimationFrame(frame);
+        else { raf = 0; last = 0; }
+      }
+      const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+      addEventListener("scroll", kick, { passive: true });
+      addEventListener("resize", kick);
+      new ResizeObserver(kick).observe(document.body);
+      kick();
     })();
 
     // Initialize App
